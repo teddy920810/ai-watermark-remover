@@ -5,7 +5,7 @@ for (const width of [1440, 390]) test(`SEO page identity and breadcrumbs match v
   test.setTimeout(90_000);
   await page.setViewportSize({ width, height: 900 });
   for (const path of ['/', '/gemini-watermark-remover', '/tiktok-watermark-remover', '/pdf-watermark-remover', '/blog/page/2', '/blog/how-to-remove-powerdirector-watermark', '/pricing', '/privacy']) {
-    const response = await page.goto(path, { waitUntil: 'domcontentloaded' });
+    const response = await page.goto(path, { waitUntil: 'load' });
     expect(response?.status(), path).toBe(200);
     const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes => nodes.map(node => JSON.parse(node.textContent ?? '{}')));
     if (path === '/') {

@@ -18,7 +18,7 @@
 | 定价 | WebPage 关联应用，Home → Pricing。Offer 仅在请求中的支付目录为 live 且启用时输出，名称、金额、币种与可见购买组件来自同一个 public catalog |
 | 法律页 | WebPage 引用 WebSite；当前没有可见面包屑，因此不额外声明 BreadcrumbList |
 
-可见导航和 BreadcrumbList 必须使用同一 `Breadcrumb[]`。姓名、顺序、路径和当前页一致，不能分别维护两套数组。
+可见导航和 BreadcrumbList 必须使用同一 `Breadcrumb[]`。姓名、顺序、路径和当前页一致，不能分别维护两套数组。 移动端工具页在面包屑之后减少 Hero 顶部留白，保留可见导航并确保主上传按钮仍在首屏；按钮和上传区尺寸不缩小。
 
 ## CMS 与内容维护
 

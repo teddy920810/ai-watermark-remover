@@ -109,7 +109,8 @@ test('focused tool launchers keep the designed upload target and workspace entry
       { route: '/gemini-watermark-remover', kind: 'image' },
       { route: '/video-watermark-remover', kind: 'video' },
     ]) {
-      await page.goto(route, { waitUntil: 'domcontentloaded' });
+      await page.goto(route, { waitUntil: 'load' });
+      await page.evaluate(() => document.fonts.ready);
       const launcher = page.locator('.tool-landing #tool .media-launcher');
       const isFreeGemini = route === '/gemini-watermark-remover';
       await expect(launcher).toHaveAttribute('data-media-launcher', 'auto');
