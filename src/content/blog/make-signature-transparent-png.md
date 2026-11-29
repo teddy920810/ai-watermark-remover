@@ -40,6 +40,8 @@ WatermarkGemini has separate operations for removing backgrounds and removing vi
 
 The background-removal page describes transparent PNG output and optional background colors. Those controls make it relevant when you want an image of your signature for a colored letterhead or a presentation closing slide. A second practical use is a reusable initials graphic for documents you are authorized to sign. In both cases, the acceptance test is complete handwriting, not merely a background that looks clean.
 
+See also [choosing JPG, PNG, or WebP for an image](https://www.watermarkgemini.com/blog/jpg-png-webp-image-format-guide).
+
 ### Step 1 Open the background operation and choose the source
 
 ![Current workspace with Remove background selected before file upload.](/uploads/blog-20261114/make-signature-transparent-png/figure-1.jpg)
@@ -118,6 +120,8 @@ Keep the project if you expect revisions, and export a separate delivery PNG. Re
 Insert the PNG using the document editor’s image command. Place it temporarily over a pale blue rectangle or a dark slide. The page color should show through the blank areas around the signature and inside open letter shapes. A white box indicates that the background was retained or flattened during export or insertion.
 
 Check the edge at its intended size. A light fringe can be unobtrusive on white and obvious on dark blue; a heavily thinned stroke can disappear on a printed page. Test one actual print if the signature will appear in printed material. Keep the image’s proportions locked when resizing so the handwriting is not stretched.
+
+See also [adding a signature watermark to your photo](https://www.watermarkgemini.com/blog/how-to-add-watermark-to-photo).
 
 Store the reusable file somewhere controlled and give it a clear name such as signature-transparent.png. Do not confuse a PNG signature image with a verified electronic-signature process, an audit trail or a cryptographic digital signature. Use the signing method required for the document you are completing.
 

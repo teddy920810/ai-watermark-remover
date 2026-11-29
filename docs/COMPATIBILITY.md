@@ -1,5 +1,9 @@
 # 兼容实现与退出条件
 
+## SEO 截图来源更新（本地迭代）
+
+所有者：内容/SEO 维护者。旧 `public/uploads/blog-20261118/how-to-remove-powerdirector-watermark/figure-1.jpg` 由 `public/uploads/seo-20261129/powerdirector-quick-edit.webp` 替代；新图来自图注所引 CyberLink 英文 Quick Edit 教程。原图字节保留，不自动删除。复核阶段：本地修改与验收，未发布。退出证据：后续授权发布后的最终 HTML 不再引用旧图、缓存与外部引用复核完成、内容负责人明确批准退出。本记录不授权清理其他旧资源或已逾期的历史工作树。
+
 ## 第四批精简记录
 
 所有者：验收与发布维护者；替代：CreditsAcceptanceBudget 和 processing-acceptance.mjs 的统一授权入口。用户授权移除无正式调用的旧 AcceptanceBudget 执行类、声明和专属测试；历史账本、原预算记录与本机恢复资料保留原样。当前聚合的并发预留、审阅账户/会话/环境绑定、原单位核对及失败/UNKNOWN不释放预算继续生效。生产 smoke 工作流只保留公开检查，背景/物体命令别名委托统一收费验收入口。本地红绿测试和完整验证已完成；发布须通过必需 CI，并分别核对部署版本、公开检查与原任务只读恢复。本轮不发放或消费线上 Credits，生产状态以本轮验收记录为准。

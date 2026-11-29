@@ -51,11 +51,15 @@ This route gives you actual recorded detail rather than an estimate of the old a
 
 Do not replace a good original with a Facebook download simply because the download is easier to find. A social copy may contain both the filter and additional compression. If the clean source is too small for the intended use, locate a higher-resolution backup before upscaling or making further edits.
 
+See also [finding the original Facebook photo or video](https://www.watermarkgemini.com/blog/find-original-facebook-photo-video).
+
 ## Method 2: revert a preserved edit in Apple Photos
 
 Apple Photos can retain an original alongside reversible edits. The important condition is that you are opening the actual editable library item. Importing a filtered Facebook download into Photos does not give Photos the editing history of the app that created that download.
 
 On the iPhone version documented by Apple, open the edited photo, use the More menu and choose Revert to Original. Other versions may expose Revert from the editing screen. Read the available control in your installed version rather than assuming a screenshot from an older iOS release is exact.
+
+See also [removing an object from an iPhone photo](https://www.watermarkgemini.com/blog/remove-objects-from-photos-on-iphone).
 
 On a Mac, Apple documents Image > Revert to Original in Photos. Make sure the selected item is the one whose adjustments you intend to discard. If you want to preserve the filtered look too, duplicate or export that version before reverting the editable item.
 

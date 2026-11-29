@@ -29,6 +29,8 @@ This guide shows how to remove a CapCut watermark on iPhone, Android, PC and Mac
 
 Before trying a remover, compare the imported source, the CapCut timeline and the exported file. A logo that exists as a separate timeline object should be handled in the project; a mark baked into video pixels may require reconstruction or cropping.
 
+See also [CapCut’s Editing Made Easy label on TikTok](https://www.watermarkgemini.com/blog/capcut-editing-made-easy-tiktok-label).
+
 ![CapCut web editor timeline showing a selected video clip and editing track](/uploads/how-to-remove-capcut-watermark/image2.png)
 
 | **What you see** | **Most likely cause** | **Best first action** |
@@ -102,6 +104,8 @@ For the most reliable steps, follow [CapCut's template watermark instructions](h
 ## Method 3: Remove a CapCut Watermark from an Exported Video Online with WatermarkGemini
 
 What if your only copy is an MP4 you already exported, and the CapCut logo appears **inside the video frame** rather than as a removable ending? This is where a video watermark remover becomes relevant. Reopening a missing project is not always possible, and cropping a corner might cut off a person, a product or subtitles.
+
+See also [fixing a CapCut export that looks different from the preview](https://www.watermarkgemini.com/blog/capcut-export-not-matching-preview).
 
 [WatermarkGemini Video Watermark Remover](https://www.watermarkgemini.com/video-watermark-remover) is a browser-based tool for cleaning visible marks from videos you own or have permission to modify. It is a **general video watermark tool**, not CapCut's built-in editor and not a dedicated CapCut-specific feature. Its separate CapCut-branded tool is currently listed as coming soon.
 

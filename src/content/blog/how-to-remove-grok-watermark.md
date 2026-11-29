@@ -17,6 +17,8 @@ bodyHtml: <p></p>
 ---
 If you are searching how to remove Grok watermark, the current official answer is different from a normal editing tutorial. xAI says Grok-generated images and videos include a provenance watermark, there is no setting to turn it off, and removing, altering, or obscuring that signal is prohibited. A grok watermark remover therefore cannot be recommended as a normal cleanup tool for Grok-generated media.
 
+See also [checking AI provenance with Google’s SynthID Detector](https://www.watermarkgemini.com/blog/google-synthid-detector).
+
 > **Bottom line: There is no compliant Grok watermark remover workflow to recommend for Grok-generated images or videos. The safe options are to keep the provenance visible, regenerate with the layout in mind, edit only layers you added yourself, or use a different authorized source.**
 
 > **Current product status:** WatermarkGemini currently uses a Mock Provider that returns a copy of the uploaded image and does not currently remove watermarks. Product-specific steps below describe the intended authorized still-image workflow; do not treat the current output as a cleaned result.
@@ -24,6 +26,8 @@ If you are searching how to remove Grok watermark, the current official answer i
 ## Grok Watermark: Quick Answer
 
 Do not use a technical workaround to remove Grok watermark from Grok-generated media. If the watermark conflicts with a headline, CTA, face, or product, regenerate or redesign the composition around visible attribution. If you need an unmarked deliverable, replace the Grok asset with another authorized source whose origin and license support that use.
+
+See also [checking Grok text watermarks](https://www.watermarkgemini.com/blog/grok-text-watermark).
 
 ![Separate the Grok provenance mark from elements you are actually allowed to edit.](/uploads/how-to-remove-grok-watermark-figure-1.png)
 

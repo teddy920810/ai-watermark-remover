@@ -12,6 +12,7 @@ import { creditPolicy, legacyImageUsesCopy } from '../lib/credits/credit-policy'
 import { sortBlogEntries } from '../lib/content/entries';
 import { splitFeatureCopy } from '../lib/content/feature-copy';
 import { visibleItems } from '../lib/content/item-visibility';
+import { buildHomeSchemas } from '../lib/content/seo-schema';
 import { pageRecommendation } from '../lib/client/media-recommendation';
 import { ArrowLeft, ArrowRight, BadgeDollarSign, CircleCheck, Clock3, Link2, Plus, ShieldCheck } from '@lucide/astro';
 
@@ -42,9 +43,11 @@ const faqSchema = visibleFaqItems.length > 0 ? {
     acceptedAnswer: { '@type': 'Answer', text: item.answer },
   })),
 } : undefined;
+const schemas = buildHomeSchemas(site, { name: home.title, description: home.description });
+if (faqSchema) schemas.push(faqSchema);
 ---
 
-<SiteLayout title={home.title} description={home.description} image={home.shareImage} schema={faqSchema}>
+<SiteLayout title={home.title} description={home.description} image={home.shareImage} schema={schemas}>
   <div class="home-blueprint">
   <section class="hero home-hero">
     <div class="hero-inner">

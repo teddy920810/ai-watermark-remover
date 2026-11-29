@@ -1,7 +1,7 @@
 ---
 slug: chatgpt-image-2-6-gif
 title: How to Make a GIF with ChatGPT Images 2.6
-seoTitle: How to Make a GIF with ChatGPT Images 2.6
+seoTitle: "【2026 Guide】 How to Make a GIF with ChatGPT Images 2.6"
 description: Learn how to make a GIF with ChatGPT Images 2.6, including motion
   prompts, the native API route, frame timing, loop checks, and common export
   problems.
@@ -130,6 +130,8 @@ Simplify the movement and describe the reference details that must remain unchan
 
 A still repair to one frame does not fix the remaining animation. Repeated frame-by-frame cleanup can create flicker if each frame is reconstructed differently. Prefer a better animation request or a tool designed to edit the full sequence when consistency is the issue.
 
+See also [fixing GPT Image 2.6 GIF flicker](https://www.watermarkgemini.com/blog/fix-gpt-image-2-6-gif-flicker).
+
 ### The result plays too fast or too slowly
 
 Change the duration deliberately. Increasing milliseconds per frame slows the sequence, while decreasing it speeds playback. If the motion lacks enough intermediate positions, simply slowing it may reveal choppiness. Adjust the action or frame count within supported limits and review again.
@@ -168,6 +170,8 @@ No. API identifiers and ChatGPT controls belong to different interfaces. Use the
 ### Is a contact sheet an animated GIF
 
 No. A contact sheet displays several poses in one still image. A GIF needs a frame sequence with timing information that plays as animation.
+
+See also [cleaning a GIF watermark while preserving animation](https://www.watermarkgemini.com/blog/how-to-remove-watermark-from-gif).
 
 ### Why does Word show only one frame
 

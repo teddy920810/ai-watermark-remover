@@ -17,6 +17,8 @@ bodyHtml: <p></p>
 ---
 AI video garbled text can look convincing for a moment, then become unreadable as the clip plays. A shop sign changes spelling, a package invents extra letters, or a logo melts when the camera turns. Adding sharper export settings cannot correct words that were already drawn incorrectly in the generated frames.
 
+For this workflow, see [video logo removal](https://www.watermarkgemini.com/remove-logo-from-video).
+
 The most controllable repair is to separate the scene from the typography. Generate or keep a usable background, remove or cover the bad lettering when appropriate, and add exact words or an approved logo as an editable layer. If that layer must sit on a moving surface, track the surface and inspect the result over time.
 
 For a small garbled overlay fixed in screen space, WatermarkGemini can be a cleanup step before retyping. It does not infer the intended spelling, replace your text layer, or guarantee a stable repair across a moving sign.
@@ -52,6 +54,8 @@ For important prices, addresses, product names, and instructions, favor an edita
 ## Part 2. Rebuild reliable text as an editable layer
 
 Use this route for titles, captions, product callouts, and other words that can sit above the scene. Your output is a normal edited video with a separate typography layer, rather than a new attempt to make the generator draw each character perfectly.
+
+For this workflow, see [burned-in subtitle removal](https://www.watermarkgemini.com/remove-subtitle-from-video).
 
 ### Step 1. Prepare a background with room for words
 

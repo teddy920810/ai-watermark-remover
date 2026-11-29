@@ -17,6 +17,8 @@ bodyHtml: <p></p>
 ---
 Yes, Meta has documented both visible and invisible watermarking for images created with its AI tools. But “watermark” can mean several different things: a mark drawn into the picture, an invisible signal embedded in the media, provenance metadata, or an AI info label displayed by Facebook. These are separate layers, and one layer’s absence does not prove the others are absent.
 
+See also [checking AI provenance with Google’s SynthID Detector](https://www.watermarkgemini.com/blog/google-synthid-detector).
+
 The exact behavior depends on the Meta tool, generation date and sharing route. A statement about an older Imagine workflow is not proof that every current Meta model or partner interface exports the same badge. Inspect your actual downloaded file and the documentation for the service that produced it.
 
 ## What kind of Meta AI watermark are you looking for?
@@ -81,6 +83,8 @@ For a team handoff, request the original file, generation service, creation date
 No such conclusion follows. A visible badge can be altered while invisible information remains. A file can also lose some metadata during an ordinary export without becoming a camera photograph. Different mechanisms require different evidence; changing one does not prove that the whole provenance chain has been erased.
 
 This distinction also matters for Facebook AI info. Meta says it uses supported signals and self-disclosure to label AI content. A clean corner does not guarantee an unlabeled post. Even if a specific upload appears without a disclosure, that observation does not certify the image’s origin or establish a reliable future method.
+
+See also [what the Facebook AI Info label means](https://www.watermarkgemini.com/blog/facebook-ai-info-label).
 
 Avoid tutorials promising “undetectable Meta AI images.” A failed detection may reflect an unsupported format, unsupported model, damaged signal or detector limitation. It is not a universal finding that the image contains no AI-generated content. Keep an accurate description of the creation process wherever that context matters.
 

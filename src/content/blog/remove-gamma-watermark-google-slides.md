@@ -23,6 +23,8 @@ Google Slides can edit presentation objects, but importing a PPTX does not guara
 
 A Gamma link, an uploaded .pptx and a native Google Slides presentation are different items. Confirm which one is open before editing. If you upload a PowerPoint file and work in Office editing mode, the file may remain a PowerPoint file in Drive. Saving a native Google Slides copy creates a separate item with its own sharing settings.
 
+See also [handling a Gamma watermark in PowerPoint](https://www.watermarkgemini.com/blog/remove-gamma-watermark-powerpoint).
+
 Use a name that distinguishes the source upload from the native working copy. For example, keep project-source.pptx and Project Slides working copy separate. Do not send collaborators the original uploaded file when all of your changes were made in the native copy.
 
 | What is available | Best place to start | Why |
@@ -47,6 +49,8 @@ Gamma also has account-dependent export options that can appear in its web inter
 ### Step 2 Open or convert the file in Drive
 
 Upload the PPTX to the appropriate Google Drive folder and open it with Google Slides. Inspect the file type shown in the interface. If you need a native Slides presentation, use the available Save as Google Slides command and verify that a new native copy was created.
+
+See also [exporting Gamma to Google Slides](https://www.watermarkgemini.com/blog/export-gamma-to-google-slide).
 
 Check an actual heading and table cell by selecting them. Do not assume that the entire deck is editable because one text box is. Charts, embedded content and pictures can be transferred differently. If the import looks wrong, compare against the source before beginning watermark edits.
 

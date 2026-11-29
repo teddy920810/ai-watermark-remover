@@ -41,6 +41,8 @@ The Google SynthID AI content detector is intended to identify supported waterma
 
 For example, a positive result on a heavily edited image can mean that an AI model was used during part of its creation or editing. It does not tell you who owns the image, whether the caption is accurate, or whether every element is AI-generated.
 
+See also [assessing whether a photo is AI-generated](https://www.watermarkgemini.com/blog/how-to-tell-if-photo-is-ai-generated).
+
 ## Official Google SynthID Detector Portal: Link and Access
 
 The official Google DeepMind SynthID Detector portal URL is [https://synthid.com/](https://synthid.com/). To verify that you are using the legitimate service, follow the “Try now” link on the Google DeepMind SynthID page.
@@ -117,6 +119,8 @@ People searching for Google SynthID Detector accuracy often want a simple percen
 - Coverage gaps: a different AI service may not use SynthID, or a partner may not watermark that specific output.
 - Loss of original evidence: sharing-platform conversions or screenshots may remove metadata and complicate other provenance checks, even if some embedded signal survives.
 - Meaning of a positive result: SynthID indicates a relationship to supported AI processing; it does not certify that the image subject or a news claim is true.
+
+See also [checking and removing image metadata](https://www.watermarkgemini.com/blog/how-to-remove-metadata-from-image).
 
 A useful verification workflow combines SynthID checking with reverse image search, source attribution, original-file metadata, and any trustworthy Content Credentials. Avoid claiming “100% AI detection” or “AI-free” based on a single scan.
 

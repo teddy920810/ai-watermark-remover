@@ -1,7 +1,7 @@
 ---
 slug: how-to-remove-made-with-gamma-watermark
 title: How to Remove the Made with Gamma Watermark
-seoTitle: How to Remove the Made with Gamma Watermark
+seoTitle: "How to Remove the Made with Gamma Watermark — PPT, PDF and Images"
 description: Compare Gamma watermark options for PowerPoint, Google Slides,
   slide images and new PDF exports, including each method's limitations.
 publishedAt: 2026-11-07
@@ -19,6 +19,8 @@ A “Made with Gamma” badge can appear on an exported presentation or PDF. The
 ## Quick Answer
 
 If you have the Gamma project, an active paid workspace can produce new exports without the badge; Gamma also documents browser printing for a personal PDF. If you only have an existing PPTX or a Google Slides import, check whether the badge is an editable object. An image editor is relevant only to an authorized slide image, not the editable deck or a whole PDF.
+
+See also [handling Gamma watermarks across PDF, PPT, and images](https://www.watermarkgemini.com/blog/how-to-remove-gamma-watermark).
 
 ## Part 1. Choose a Method for Your Gamma File
 
@@ -43,6 +45,8 @@ This is a conditional route: it works only if the mark is an editable object in 
 #### Step 1. Back Up the PowerPoint and Inspect the Slides
 
 Save a separate copy of the PPTX and inspect the affected slides. Gamma states that current exports do not include a slide master layout. Check whether the badge is a separately selectable object on the individual slide; its structure can vary by file.
+
+See also [handling a Gamma watermark in PowerPoint](https://www.watermarkgemini.com/blog/remove-gamma-watermark-powerpoint).
 
 #### Step 2. Edit an Eligible Object and Check Every Slide
 

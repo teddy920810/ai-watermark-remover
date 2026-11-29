@@ -4,7 +4,7 @@
   "files": [
     {
       "file": "src/content/blog/how-to-remove-date-stamp-from-photo.md",
-      "semanticSha256": "4061f3826cca76105e9a717995afcb7121dcddc42099c7e24595b3fd815ed8b0",
+      "semanticSha256": "6b1f6874fc1349f20af1ded5d6b8dcddf478d0d406e33cfc2674a5e4768f35d5",
       "images": [
         {
           "path": "/frontmatter/coverImage",
@@ -29,11 +29,12 @@
           "image": "/uploads/how-to-remove-date-stamp-from-photo-figure-4.jpg",
           "alt": "Illustrative desktop photo-retouching scene showing a date-stamp repair, not an official Photoshop screenshot."
         }
-      ]
+      ],
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187"
     },
     {
       "file": "src/content/blog/how-to-remove-gpt-image-2-5-grain-noise.md",
-      "semanticSha256": "e7efae2c7c0196e5f0d756097887d900b35da69331da15ac783118bbb7e2a81a",
+      "semanticSha256": "06fcf65d29862f42b7b94828a50afca9313b5747f72c3be089bc7bf8aed280af",
       "images": [
         {
           "path": "/frontmatter/coverImage",
@@ -58,11 +59,12 @@
           "image": "/uploads/how-to-remove-gpt-image-2-5-grain-noise-figure-4.png",
           "alt": "Creator comparing two product photo versions beside a camera"
         }
-      ]
+      ],
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187"
     },
     {
       "file": "src/content/blog/how-to-remove-grok-watermark.md",
-      "semanticSha256": "81f27a9c586d3f95ae6ab2072e89497f168883a0e0e0f4393d564255ede362b3",
+      "semanticSha256": "c31d46c2a0d2e5f3e091083da498850ee612df83b67130cde431e5077bd3af89",
       "images": [
         {
           "path": "markdown",
@@ -79,11 +81,12 @@
           "image": "/uploads/how-to-remove-grok-watermark-figure-3.png",
           "alt": "WatermarkGemini workflow for a separate authorized supporting image in a Grok-centered content project."
         }
-      ]
+      ],
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187"
     },
     {
       "file": "src/content/blog/how-to-remove-instagram-watermark.md",
-      "semanticSha256": "0cbe5a7b7be95ee048e9f19c8de230ba65a4d3b62cafc1955cfba7ed7220d589",
+      "semanticSha256": "76594613ee95ca79f5b4bf896adeb6460808e0d1afe2ceb3630baf95f476d0b3",
       "images": [
         {
           "path": "/frontmatter/coverImage",
@@ -178,11 +181,12 @@
           "image": "/uploads/how-to-remove-instagram-watermark-figure-18.jpg",
           "alt": "Clean vertical beach sunset video frame with no platform watermark."
         }
-      ]
+      ],
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187"
     },
     {
       "file": "src/content/blog/how-to-remove-metadata-from-image.md",
-      "semanticSha256": "670b85d48bfd794e64e1a664204c88e1e849782a3b9eca57b634d7babb9c95c0",
+      "semanticSha256": "2e30a5a855a9f140dad1c33a61457edefa36707bf3c31497146cb2f3846660fc",
       "images": [
         {
           "path": "/frontmatter/coverImage",
@@ -207,11 +211,12 @@
           "image": "/uploads/how-to-remove-metadata-from-image-figure-3.png",
           "alt": "Person reviewing a visible label on an authorized product image."
         }
-      ]
+      ],
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187"
     },
     {
       "file": "src/content/blog/how-to-remove-samsung-watermark-from-photos.md",
-      "semanticSha256": "fbf8dc975447010e6acd8cdbc428aaf630d6c076f356b12190cb5425d22af81c",
+      "semanticSha256": "b4940f79fc27400a8d521c4122351f6363199d6c8da4fce5a14db3bc1ca9313a",
       "images": [
         {
           "path": "/frontmatter/coverImage",
@@ -291,62 +296,64 @@
           "image": "/uploads/how-to-remove-samsung-watermark-from-photos-figure-15.jpg",
           "alt": "Clean illustrative photo of alpine mountains and lake without visible phone model watermark."
         }
-      ]
+      ],
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187"
     },
     {
       "file": "src/content/blog/remove-moving-watermark-from-video.md",
-      "semanticSha256": "88189f9c36838ef0ab9db57227f72fbe6b710fbcf2654c0aa08abafb20bc40fb",
+      "semanticSha256": "62b814ee4dc940d84f23928082bcf1914b5a9555340a3ec89f33d0f0ddac70a3",
       "images": [
         {
           "path": "markdown",
           "image": "/uploads/moving-watermark-situation.png",
-          "alt": ""
+          "alt": "Match the moving-watermark situation before choosing a tool."
         },
         {
           "path": "markdown",
           "image": "/uploads/moving-watermark-methods-compared.png",
-          "alt": ""
+          "alt": "Crop, tracked cover, temporal repair, and shot replacement compared."
         },
         {
           "path": "markdown",
           "image": "/uploads/remove-moving-watermark-from-original-object.png",
-          "alt": ""
+          "alt": "Source-layer removal keeps the original composition intact and is the preferred route whenever an editable project is available."
         },
         {
           "path": "markdown",
           "image": "/uploads/crop-watermark.png",
-          "alt": ""
+          "alt": "Crop only when the watermark stays in a safe edge zone and the new composition still supports the subject."
         },
         {
           "path": "markdown",
           "image": "/uploads/track-the-moving-watermark.png",
-          "alt": ""
+          "alt": "Track the moving region within one shot, then review it in motion."
         },
         {
           "path": "markdown",
           "image": "/uploads/temporal-repair-for-moving-watermark.png",
-          "alt": ""
+          "alt": "Temporal repair needs a tracked area and a clean surrounding background; inspect the whole motion path before export."
         },
         {
           "path": "markdown",
           "image": "/uploads/replace-the-shot-for-moving-watermark.png",
-          "alt": ""
+          "alt": "Replace a shot when repair would visibly damage a face, text, product detail, or a complex edit point."
         },
         {
           "path": "markdown",
           "image": "/uploads/temporal-qa-before-the-final-export.png",
-          "alt": ""
+          "alt": "Temporal QA before the final export."
         },
         {
           "path": "markdown",
           "image": "/uploads/watermarkgemini-workflow-for-moving-watermark.png",
-          "alt": ""
+          "alt": "WatermarkGemini workflow for a video thumbnail, cover, poster, screenshot, or exported still."
         }
-      ]
+      ],
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187"
     },
     {
       "file": "src/content/homepage/home.json",
-      "semanticSha256": "35f720b020091011cad67f7d0e6ab2fc871618715d47e3883d4ffb71cbf31f8f",
+      "semanticSha256": "8c1f053c7189d6abea08a042a23cbbf6e0fa2155c41bacd29d846d808392d666",
       "images": [
         {
           "path": "/shareImage",
@@ -581,7 +588,8 @@
           "value": "Before-and-after architecture sketch showing a handwritten signature removed"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/169"
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187",
+      "previousContentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/169"
     },
     {
       "file": "src/content/landing-pages/batch-watermark-remover.json",
@@ -962,7 +970,7 @@
     },
     {
       "file": "src/content/landing-pages/gemini-watermark-remover.json",
-      "semanticSha256": "cc49a823409e8133dd70bd27862748042fd7a80c1392f3947dd2b77406045f31",
+      "semanticSha256": "cf3dfb422f5e3d3d410ccdd56561babd3265f7b5c2eb675725fed5b712442749",
       "images": [
         {
           "path": "/heroSamples/0/image",
@@ -1073,7 +1081,8 @@
           "value": "/uploads/landing-20261114/gemini-watermark-remover/Feature_538x436/feature-04-after.webp"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187",
+      "previousContentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
     },
     {
       "file": "src/content/landing-pages/grok-watermark-remover.json",
@@ -1287,7 +1296,7 @@
     },
     {
       "file": "src/content/landing-pages/kling-watermark-remover.json",
-      "semanticSha256": "ac025d82e4f6b92c471a41ded6926644fc6aa352fd8d84d409d67e4873ed925b",
+      "semanticSha256": "33ab9c9683fe11bd33185c4990c3dd4a7ee654293b1fea1ad467366d0731bfc1",
       "images": [
         {
           "path": "/process/steps/0/image",
@@ -1398,11 +1407,12 @@
           "value": "/uploads/landing-20261114/kling-watermark-remover/Feature_1076x872/feature-04-after.webp"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187",
+      "previousContentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
     },
     {
       "file": "src/content/landing-pages/notebooklm-watermark-remover.json",
-      "semanticSha256": "ca13a8a8416fa270c968575746832e6d973877a3a7bc8b9750ce1cbbca415161",
+      "semanticSha256": "d0c58651d1737f80505870bc608a13079982aa48fe961e25df8fa8efb12e1877",
       "images": [
         {
           "path": "/process/steps/0/image",
@@ -1513,11 +1523,12 @@
           "value": "/uploads/landing-20261114/notebooklm-watermark-remover/Feature_1076x872/feature-04-after.webp"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187",
+      "previousContentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
     },
     {
       "file": "src/content/landing-pages/pdf-watermark-remover.json",
-      "semanticSha256": "e1d0ed8f7dd40ac46a79a98cb2a0ad160129c23cadc5089c24be1ff4220ff2e0",
+      "semanticSha256": "accc880be275a2179c25644d0021b3144feec54d4d7316cc7bbf6a5813f3ca80",
       "images": [
         {
           "path": "/process/steps/0/image",
@@ -1628,7 +1639,8 @@
           "value": "/uploads/landing-20261114/pdf-watermark-remover/Hero_1280x694/hero-03-after.webp"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187",
+      "previousContentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
     },
     {
       "file": "src/content/landing-pages/remove-background.json",

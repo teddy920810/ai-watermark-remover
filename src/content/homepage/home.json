@@ -254,7 +254,7 @@
       {
         "enabled": true,
         "question": "Is WatermarkGemini a free watermark remover?",
-        "answer": "Standard image removal can use your free image uses: 1 on first sign-in and 1 from daily check-in, up to a balance of 3. PRO, brush refinement and video processing use administrator-allocated processing credits. The processing button shows the full cost before you start."
+        "answer": "New or upgraded Credits accounts receive 100 Credits on first sign-in and 100 Credits through daily check-in, up to a reward balance of 300 Credits. Older accounts may retain one initial free image use and one daily check-in use, up to three free uses. The workspace shows your account’s current unit, allowance and full operation cost before processing. Check /pricing for current package and checkout availability; purchases are available only when checkout is enabled. Older PRO, brush refinement and video operations may use administrator-allocated processing credits."
       },
       {
         "enabled": true,
@@ -284,7 +284,7 @@
       {
         "enabled": true,
         "question": "Does WatermarkGemini support video watermark removal?",
-        "answer": "Yes. Choose an MP4 from the same Upload file button and we automatically open the dedicated video workspace. It accepts MP4 at 24 fps, up to 9 minutes and 100 MB. Video processing uses administrator-allocated processing credits; standard image removal keeps its free-use rules. You review the cost before starting."
+        "answer": "Yes. Choose an MP4 from Upload file and we automatically open the dedicated video workspace. It accepts MP4 at 24 fps, up to 9 minutes and 100 MB. New or upgraded accounts use Credits; older accounts may use administrator-allocated processing credits. The workspace shows the applicable unit and full cost before you start. Free image uses and purchased image credits do not cover video processing."
       },
       {
         "enabled": true,

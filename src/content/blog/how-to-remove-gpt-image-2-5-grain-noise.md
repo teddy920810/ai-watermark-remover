@@ -1,7 +1,7 @@
 ---
 slug: how-to-remove-gpt-image-2-5-grain-noise
 title: How to Fix GPT Image 2.5 Grain Noise
-seoTitle: How to Fix GPT Image 2.5 Grain Noise
+seoTitle: "How to Fix GPT Image 2.5 Grain Noise: Prompts and Edits"
 description: Fix unwanted GPT Image 2.5 grain noise with a focused re-edit, a
   clearer regeneration prompt, or a light local adjustment. Learn what to check
   before export.
@@ -28,6 +28,8 @@ For GPT Image 2.5 grain noise, do not begin by stacking filters. Keep the origin
 ## What Does GPT Image 2.5 Grain Noise Look Like?
 
 Grain is not always a defect. A film-inspired prompt, rough paper, wool, stone, fog, feathers, or low-light atmosphere can need visible texture. Treat it as unwanted noise when it repeats across areas that should be smooth, when it makes a gradient look sandy, or when it competes with the subject at ordinary viewing size. A current independent review of Images 2.5 describes this kind of fine texture appearing in skies, studio backgrounds, hair, and skin; it is useful evidence of the complaint, not proof that every image has the issue. [Read the review](https://www.techradar.com/ai-platforms-assistants/the-noise-patterns-are-awful-some-reddit-users-arent-happy-with-the-new-chatgpt-images-2-5-so-i-did-my-own-tests-and-have-to-agree).
+
+See also [fixing GPT Image 2.6 grain and noise](https://www.watermarkgemini.com/blog/fix-gpt-image-2-6-grain-noise).
 
 Before you change anything, save the original and choose one flat test area: a sky, painted wall, product sweep, or skin highlight. Compare at 100% and then at the size your audience will actually see. If it disappears at normal size, a full regeneration may cost more detail than it saves.
 
@@ -70,6 +72,8 @@ Not for: a finished image that needs only a small adjustment. Regeneration can c
 5.  Generate a small set of options, then compare the same smooth test area before choosing one.
 
 For API users, GPT Image 2.5 Flare accepts text and image inputs and supports multiple quality settings. Do not claim that a higher quality setting eliminates noise; use it as one controlled variable and compare the output yourself. [Review the current model documentation](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare).
+
+See also [comparing GPT Image 2.6 and 2.5](https://www.watermarkgemini.com/blog/gpt-image-2-6-vs-2-5).
 
 ## Method 3: Use a Light Local Noise Reduction Adjustment
 

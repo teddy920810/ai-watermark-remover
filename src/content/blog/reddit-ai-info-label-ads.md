@@ -25,6 +25,8 @@ This guide explains the announcement, the difference between advertiser disclosu
 
 In its [official announcement](https://ads-api.reddit.com/docs/blog/ai-disclosure-tools-announcement), Reddit describes tools intended to help advertisers manage applicable disclosure requirements and give people more context. Depending on a viewer's location, the ad may display **AI Info**, offer **View AI info** in the three-dot menu, or show both.
 
+See also [what the Facebook AI Info label means](https://www.watermarkgemini.com/blog/facebook-ai-info-label).
+
 That location-dependent presentation matters. A teammate viewing an ad elsewhere may not see exactly the same interface. A missing label in one screenshot does not establish that no disclosure exists, and a visible label is not a verdict about the creative's truthfulness or quality.
 
 Separate these three layers when reviewing an ad:
@@ -66,6 +68,8 @@ List which elements were generated or edited: product background, person, voice,
 ### Step 2. Preserve the asset's history
 
 Store the original input, generated output, edited master, and delivery version together. If an agency supplies a flattened video, ask for an account of the generated or edited elements. Do this before the campaign handoff, when the people who made the asset can answer accurately.
+
+For a check specific to eligible media, see [checking AI provenance with Google’s SynthID Detector](https://www.watermarkgemini.com/blog/google-synthid-detector).
 
 ### Step 3. Check the available workflow
 

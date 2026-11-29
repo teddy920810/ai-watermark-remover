@@ -1,7 +1,7 @@
 ---
 slug: how-to-add-watermark-to-photo
 title: How to Add a Watermark to a Photo
-seoTitle: How to Add a Watermark to a Photo
+seoTitle: "【Full Guide】 How to Add a Watermark to a Photo"
 description: Add text, a logo, or a signature watermark to a photo on iPhone,
   Android, Canva, Photoshop, or Lightroom. Choose placement, opacity, and export
   settings.
@@ -98,6 +98,8 @@ Photoshop is a good fit when the watermark must align precisely, work with a par
 
 1.  Save the layered master, then export the required JPG or PNG to a separate file. Reopen that export to confirm dimensions, color appearance, and watermark placement.
 
+See also [adding a watermark to Facebook photos](https://www.watermarkgemini.com/blog/add-watermark-to-facebook).
+
 On Mac and Windows, the principle is the same, although shortcuts differ. Do not flatten and overwrite the only master merely to create a delivery file. If the brand changes, an editable watermark layer lets you update the mark without reconstructing the photograph beneath it.
 
 ## Part 5 Use a Lightroom Classic watermark preset
@@ -135,6 +137,8 @@ A corner watermark is subtle but can be easy to crop away. A central proof mark 
 Leave breathing room around the mark so a small crop or platform frame does not cut through it. Check both light and dark regions when choosing color. A thin gray signature may disappear on a textured background, while a solid white logo can dominate a dark portrait.
 
 Review the final export on a phone and at the intended display size. Make sure the mark is readable, the image remains useful, and no unintended extra branding has been introduced by the editor. A watermark can communicate attribution or draft status, but it is not a guarantee that the image cannot be copied or edited.
+
+See also [removing a date stamp from an authorized photo](https://www.watermarkgemini.com/blog/how-to-remove-date-stamp-from-photo).
 
 ## Part 8 Repair an old flattened mark with WatermarkGemini
 

@@ -26,6 +26,8 @@ Seedream 5.5 is the image model. The host supplies the interface, account rules,
 
 The useful target for this guide is a supported export without the provider’s optional visible mark. It is not a method for evading a platform’s AI labeling or proving that all machine-readable information has disappeared.
 
+See also [PixelDojo watermark and export options](https://www.watermarkgemini.com/blog/pixeldojo-watermark).
+
 | **Requirement** | **Relevant choice** | **Separate check** |
 | --- | --- | --- |
 | No optional visible provider mark | Supported watermark-off control | Inspect the saved original |
@@ -74,6 +76,8 @@ Build a small test request with one output and record the non-sensitive request 
 When the job completes, inspect the response fields and save the actual image output. A response that contains a URL is not the same thing as a file permanently stored in your asset library. Download and retain the result according to the provider’s documented lifetime and storage behavior.
 
 Before increasing the image count, confirm that the single output meets your requirements. Batch generation can multiply an incorrect size or setting as easily as a correct one. Verify billing and output count before building that request into a recurring workflow.
+
+See also [Qwen Studio’s export and watermark options](https://www.watermarkgemini.com/blog/qwen-studio-watermark).
 
 No API call was executed for this article. The route is documented, not benchmarked here. Check current SDK instructions, supported parameters and prices when implementing it in your own environment.
 

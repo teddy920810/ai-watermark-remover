@@ -16,6 +16,8 @@ bodyHtml: <p></p>
 ---
 To find the source of a Facebook photo or video, start with the post link, the uploader and the caption. Then search for the image or several distinctive video frames. Compare the earliest credible matches with the context of the post. A reverse search can reveal a longer clip or an older copy. You still need a record that connects that copy to the person or organization that created or first published it.
 
+See also [removing a filter from a Facebook photo](https://www.watermarkgemini.com/blog/remove-filter-from-facebook-photo).
+
 The word original can refer to several things. You may want the first Facebook post, the original creator, the full version of a clipped video, or a file you can license. Keep those goals separate. Finding the oldest result you can see may establish that an image circulated earlier than claimed. It rarely settles every question at once.
 
 ## Save the evidence before searching
@@ -23,6 +25,8 @@ The word original can refer to several things. You may want the first Facebook p
 Copy the post or Reel URL and record when you accessed it. Note the publishing account, displayed date, caption, tags and any credit. If the content was shared from another post, open the linked post and record both URLs. A share wrapper, a screenshot, a direct file address and the publisher’s page are different records.
 
 Keep the original screenshot or downloaded file you are allowed to use. Name any crops or frame grabs as derivatives. A good record makes it possible to show exactly what the image looked like in Facebook and which portion you searched later. If the image contains personal or private material, consider who can see it and whether submitting it to an external search service is appropriate.
+
+See also [what to do when Facebook detects a watermark](https://www.watermarkgemini.com/blog/facebook-watermark-detected).
 
 | **What you start with** | **First search** | **What to record** |
 | --- | --- | --- |

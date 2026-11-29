@@ -112,6 +112,8 @@ Choose it for a permitted image when you want a simple web-based workflow and th
 
 Photoshop gives you more manual control for an image you have the right to modify. Its Remove tool can fill a selected region from nearby visual information and may use generative AI, depending on the selected Mode. It still cannot confer a Shutterstock license or recover the original pixels exactly.
 
+See also [using Photoshop for authorized watermark cleanup](https://www.watermarkgemini.com/blog/remove-watermark-in-photoshop).
+
 ![Illustrative scene: A photographer retouching a product image on a desktop computer. Not a screenshot of the named software or evidence of a completed product test.](/uploads/how-to-remove-shutterstock-watermark/image9.jpeg)
 
 Step 1. Open an authorized image in Photoshop. Duplicate the image layer or work on a new layer so you can compare your edit with the original.

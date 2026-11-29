@@ -1,6 +1,10 @@
 /** Route ownership is independent of visibility and indexing. No server configuration. */
 export const reservedToolSlugs = new Set(['api', 'app', 'auth', 'blog', 'pricing', 'privacy', 'terms', '404', 'robots', 'sitemap', 'robots.txt', 'sitemap.xml']);
 export const knownPageRoutes = ['/', '/blog', '/privacy', '/terms', '/pricing', '/app', '/app/image', '/app/video', '/app/free/gemini', '/app/free/tiktok', '/app/credits'];
+
+// Editorial availability: generic upload alternatives do not implement these dedicated workflows.
+// Review this set with the page content when a dedicated operation actually launches.
+export const guideOnlyLandingSlugs = new Set(['facebook-watermark-remover', 'sora-watermark-remover', 'veo-watermark-remover', 'remove-subtitle-from-video', 'pdf-watermark-remover', 'batch-watermark-remover']);
 export const normalizeRoute = value => (value.split(/[?#]/)[0].replace(/\/$/, '') || '/');
 // Explicit entry registration: additional Gemini pages may share this workspace
 // without inheriting a route from a keyword or changing their public upload UI.

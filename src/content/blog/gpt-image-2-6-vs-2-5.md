@@ -17,6 +17,8 @@ bodyHtml: <p></p>
 ---
 GPT Image 2.6 is worth evaluating when you need its documented native animated GIF or SVG output, or want to test its complexity control for a particular image workflow. GPT Image 2.5 remains relevant when an existing still-image pipeline already delivers acceptable edits. The useful comparison is the cost and effort required to produce an acceptable asset for your task.
 
+See also [fixing GPT Image 2.6 grain and noise](https://www.watermarkgemini.com/blog/fix-gpt-image-2-6-grain-noise).
+
 Do not interpret the version numbers as a universal quality score. Compare the exact model, output format, dimensions, settings, and required corrections. A visually attractive result can still fail because a product label changed, a diagram relationship is wrong, or the downloaded file has the wrong format.
 
 ## Choose the output before the model
@@ -54,6 +56,8 @@ For a catalog image, acceptance may require the package shape, label wording, an
 The 2.6 Image API documents native GIF output from image generation or editing. That avoids treating a set of separately generated stills as equivalent to one animated result. A GIF should still be checked for temporal consistency and loop behavior; native output does not guarantee a seamless animation.
 
 SVG output is also a distinct deliverable. It should be opened in the application that will use it, because visual appearance and editability both matter. A raster image saved under an SVG filename is not the same thing. Choose the documented route and inspect the returned file rather than changing an extension to satisfy the brief.
+
+See also [generating SVG with GPT Image 2.6](https://www.watermarkgemini.com/blog/gpt-image-2-6-svg).
 
 ### Markup can guide supported edits
 

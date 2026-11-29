@@ -437,6 +437,7 @@
 @media (max-width: 760px) {
   .tool-landing .section-shell { padding: 60px 20px; }
   .tool-landing .landing-hero { padding: 48px 0; }
+  .breadcrumbs + .tool-landing .landing-hero { padding-top: 8px; }
   .tool-landing .landing-hero h1 { max-width: calc(100% - 40px); font-size: clamp(34px, 10vw, 42px); letter-spacing: -1.8px; }
   .tool-landing .hero-copy > .hero-intro { width: calc(100% - 40px); font-size: 15px; line-height: 1.62; }
   .tool-landing .hero-points { width: calc(100% - 40px); max-width: none; gap: 7px 12px; }

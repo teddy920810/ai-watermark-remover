@@ -17,6 +17,8 @@ bodyHtml: <p></p>
 ---
 A Grok text watermark is an invisible signal associated with generated language. It is easy to confuse that signal with unusual spaces in copied text, a visible logo on an image, or an AI detector's percentage. Those are different things, and each calls for a different check.
 
+See also [checking AI provenance with Google’s SynthID Detector](https://www.watermarkgemini.com/blog/google-synthid-detector).
+
 As of November 15, 2026, xAI's current API documentation says text watermarking is off by default. Team administrators can enable it for supported models. That statement describes the documented API configuration; it should not be stretched into a guarantee about every Grok conversation, third-party application, or historical output.
 
 If you need to establish what happened to a particular response, start with its generation context and original response headers. A text-cleaning website cannot replace that evidence.
@@ -127,6 +129,8 @@ The [site's image workflow guide](https://www.watermarkgemini.com/blog/best-ai-w
 4.  Use the workspace's **Remove watermarks** processing action only after reviewing the operation and cost. Wait for the returned result before making further edits.
 5.  Compare the repaired region at full size. Look for altered letters you intended to keep, damaged hair, broken straight lines, and repeated textures. Use offered refinement only when its scope and additional cost are clear.
 6.  Download the accepted image. The documented still-image workflow returns JPG; your browser's download preference determines the destination. Give the edited version a new filename and retain the source.
+
+See also [Grok image watermark and provenance options](https://www.watermarkgemini.com/blog/how-to-remove-grok-watermark).
 
 If the result changes important detail, return to the original image or recreate the overlay-free asset in its source editor. Do not repeatedly process an increasingly compressed copy. For text-only work, skip this image workflow entirely and retain the generation record instead.
 
