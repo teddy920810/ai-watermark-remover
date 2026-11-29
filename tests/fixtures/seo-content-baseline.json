@@ -301,52 +301,52 @@
     },
     {
       "file": "src/content/blog/remove-moving-watermark-from-video.md",
-      "semanticSha256": "1439887937a2e7d2fe2840759531644b4058839470cfc51837d2392dd21334dc",
+      "semanticSha256": "62b814ee4dc940d84f23928082bcf1914b5a9555340a3ec89f33d0f0ddac70a3",
       "images": [
         {
           "path": "markdown",
           "image": "/uploads/moving-watermark-situation.png",
-          "alt": ""
+          "alt": "Match the moving-watermark situation before choosing a tool."
         },
         {
           "path": "markdown",
           "image": "/uploads/moving-watermark-methods-compared.png",
-          "alt": ""
+          "alt": "Crop, tracked cover, temporal repair, and shot replacement compared."
         },
         {
           "path": "markdown",
           "image": "/uploads/remove-moving-watermark-from-original-object.png",
-          "alt": ""
+          "alt": "Source-layer removal keeps the original composition intact and is the preferred route whenever an editable project is available."
         },
         {
           "path": "markdown",
           "image": "/uploads/crop-watermark.png",
-          "alt": ""
+          "alt": "Crop only when the watermark stays in a safe edge zone and the new composition still supports the subject."
         },
         {
           "path": "markdown",
           "image": "/uploads/track-the-moving-watermark.png",
-          "alt": ""
+          "alt": "Track the moving region within one shot, then review it in motion."
         },
         {
           "path": "markdown",
           "image": "/uploads/temporal-repair-for-moving-watermark.png",
-          "alt": ""
+          "alt": "Temporal repair needs a tracked area and a clean surrounding background; inspect the whole motion path before export."
         },
         {
           "path": "markdown",
           "image": "/uploads/replace-the-shot-for-moving-watermark.png",
-          "alt": ""
+          "alt": "Replace a shot when repair would visibly damage a face, text, product detail, or a complex edit point."
         },
         {
           "path": "markdown",
           "image": "/uploads/temporal-qa-before-the-final-export.png",
-          "alt": ""
+          "alt": "Temporal QA before the final export."
         },
         {
           "path": "markdown",
           "image": "/uploads/watermarkgemini-workflow-for-moving-watermark.png",
-          "alt": ""
+          "alt": "WatermarkGemini workflow for a video thumbnail, cover, poster, screenshot, or exported still."
         }
       ],
       "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187"

@@ -26,7 +26,7 @@ The safest way to remove a moving watermark from video is to remove or replace t
 
 For a separate fixed date or time overlay, see [removing a fixed timestamp from video](https://www.watermarkgemini.com/blog/how-to-remove-timestamp-from-video).
 
-![](/uploads/moving-watermark-situation.png)
+![Match the moving-watermark situation before choosing a tool.](/uploads/moving-watermark-situation.png)
 
 *Figure 1. Match the moving-watermark situation before choosing a tool.*
 
@@ -48,7 +48,7 @@ A still frame can look perfect while the video fails a second later. If you are 
 
 ## **Choose the Safest Moving Watermark Removal Method**
 
-![](/uploads/moving-watermark-methods-compared.png)
+![Crop, tracked cover, temporal repair, and shot replacement compared.](/uploads/moving-watermark-methods-compared.png)
 
 *Figure 2. Crop, tracked cover, temporal repair, and shot replacement compared.*
 
@@ -74,7 +74,7 @@ If the source project still exists, this is the first method to try. When the ma
 
 **5.** Only after the test passes, export the full video and keep a new project revision beside the original.
 
-![](/uploads/remove-moving-watermark-from-original-object.png)
+![Source-layer removal keeps the original composition intact and is the preferred route whenever an editable project is available.](/uploads/remove-moving-watermark-from-original-object.png)
 
 *Figure 3. Source-layer removal keeps the original composition intact and is the preferred route whenever an editable project is available.*
 
@@ -106,7 +106,7 @@ Cropping is often the most predictable way to remove a moving watermark from vid
 
 **5.** Export a short sample and compare sharpness, framing, and scaling with the original.
 
-![](/uploads/crop-watermark.png)
+![Crop only when the watermark stays in a safe edge zone and the new composition still supports the subject.](/uploads/crop-watermark.png)
 
 *Figure 4. Crop only when the watermark stays in a safe edge zone and the new composition still supports the subject.*
 
@@ -132,7 +132,7 @@ Mask tracking does not reconstruct the hidden background. It keeps a blur, cover
 
 **5.** Preview fast motion, lighting changes, occlusions, and the first and last frames before exporting.
 
-![](/uploads/track-the-moving-watermark.png)
+![Track the moving region within one shot, then review it in motion.](/uploads/track-the-moving-watermark.png)
 
 *Figure 5. Track the moving region within one shot, then review it in motion.*
 
@@ -158,7 +158,7 @@ For remove moving watermark from video ai workflows, temporally aware repair is 
 
 **5.** Render a short sample using the final codec and resolution, then process the full shot only if the temporal result is stable.
 
-![](/uploads/temporal-repair-for-moving-watermark.png)
+![Temporal repair needs a tracked area and a clean surrounding background; inspect the whole motion path before export.](/uploads/temporal-repair-for-moving-watermark.png)
 
 *Figure 6. Temporal repair needs a tracked area and a clean surrounding background; inspect the whole motion path before export.*
 
@@ -174,7 +174,7 @@ For remove moving watermark from video ai workflows, temporally aware repair is 
 
 A clean source replacement is often the professional choice when repair would force the viewer to notice a patch. Replace the affected shot, then match framing, color, speed, and audio continuity. Keep the license or source record with the project.
 
-![](/uploads/replace-the-shot-for-moving-watermark.png)
+![Replace a shot when repair would visibly damage a face, text, product detail, or a complex edit point.](/uploads/replace-the-shot-for-moving-watermark.png)
 
 *Figure 7. Replace a shot when repair would visibly damage a face, text, product detail, or a complex edit point.*
 
@@ -204,7 +204,7 @@ Do not approve a moving watermark repair from a paused frame. Review it in sever
 - **Across cuts:** make sure crop, cover, and repair style do not change abruptly between shots.
 - **With captions and audio:** confirm the visual fix does not cover meaning, subtitles, safety information, or timing cues.
 
-![](/uploads/temporal-qa-before-the-final-export.png)
+![Temporal QA before the final export.](/uploads/temporal-qa-before-the-final-export.png)
 
 *Figure 8. Temporal QA before the final export.*
 
@@ -225,7 +225,7 @@ WatermarkGemini is an adjacent still-image workflow for authorized thumbnails, c
 3. Review the result at full size, paying particular attention to faces, small text, product edges, logos, and patterned backgrounds.
 4. Download the cleaned image only when it is suitable for use, then return to the video project for the separate moving-watermark workflow.
 
-![](/uploads/watermarkgemini-workflow-for-moving-watermark.png)
+![WatermarkGemini workflow for a video thumbnail, cover, poster, screenshot, or exported still.](/uploads/watermarkgemini-workflow-for-moving-watermark.png)
 
 *WatermarkGemini workflow for a video thumbnail, cover, poster, screenshot, or exported still.*
 
