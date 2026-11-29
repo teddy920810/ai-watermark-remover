@@ -1,5 +1,6 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
 import { geminiImage } from '../helpers/gemini-fixtures';
+import sharp from 'sharp';
 
 const onePixelPng = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
 const user = { id: 'p2-user-1', name: 'Taylor', email: 'taylor@example.com', image: null };
@@ -59,6 +60,29 @@ async function setupSignedInWorkspace(page: Page, jobOverride?: Record<string, u
   await page.route('**/api/v1/jobs/*', route => json(route, readyJob));
   await page.goto(`/app/image?job=${encodeURIComponent(String(readyJob.id))}`);
 }
+
+test('portrait comparisons scale with image zoom in both layouts', async ({ page }) => {
+  const image = await sharp({ create: { width: 400, height: 1200, channels: 3, background: '#95bbaa' } }).png().toBuffer();
+  const previewUrl = `data:image/png;base64,${image.toString('base64')}`;
+  const ready = completedImageJob();
+  for (const artifact of [ready.input, ready.result]) {
+    artifact.previewUrl = previewUrl;
+    artifact.metadata = { ...artifact.metadata, width: 400, height: 1200, byteSize: image.length };
+  }
+  await setupSignedInWorkspace(page, ready);
+  await page.getByRole('button', { name: 'Compare', exact: true }).click();
+  const original = page.getByAltText('Original image', { exact: true });
+  await expect.poll(() => original.evaluate((image: HTMLImageElement) => image.naturalHeight)).toBe(1200);
+  for (const layout of ['Overlay slider', 'Side-by-side']) {
+    await page.getByRole('button', { name: layout, exact: true }).click();
+    await page.getByRole('button', { name: 'Fit', exact: true }).click();
+    const fitted = (await original.boundingBox())!;
+    await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
+    await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
+    await expect.poll(async () => (await original.boundingBox())!.height / fitted.height).toBeCloseTo(1.5, 1);
+    expect(await page.locator('.workspace-image-scroll').evaluate(element => element.scrollHeight > element.clientHeight)).toBe(true);
+  }
+});
 
 test('public header sign-in prefers a popup and updates session without leaving the page', async ({ page }) => {
   await page.route('https://fonts.googleapis.com/**', route => route.fulfill({ contentType: 'text/css', body: '' }));
@@ -187,8 +211,11 @@ test('free gemini workspace offers overlay slider, side-by-side comparison, zoom
 
   await expect(page.getByRole('button', { name: 'Overlay slider', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('slider', { name: 'Compare before and after', exact: true })).toHaveValue('50');
+  const freeOriginal = page.getByAltText('Original image', { exact: true });
+  const fittedHeight = (await freeOriginal.boundingBox())!.height;
   await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
   await expect(page.locator('.gemini-zoom')).toContainText('125%');
+  await expect.poll(async () => (await freeOriginal.boundingBox())!.height / fittedHeight).toBeCloseTo(1.25, 1);
   await page.getByRole('button', { name: 'Side-by-side', exact: true }).click();
   await expect(page.getByRole('slider', { name: 'Compare before and after', exact: true })).toHaveCount(0);
 
