@@ -77,8 +77,8 @@ export default function TikTokDownloader() {
           </article>
           <article className="tiktok-card tiktok-downloads">
             <div className="tiktok-card-title"><h2>Download options</h2><span>{result.videos.length} available</span></div>
-            <div className="tiktok-download-list">{result.videos.map((video, index) => <a key={video.url} className="tiktok-download" href={video.url} rel="noreferrer" referrerPolicy="no-referrer" aria-label={result.videos.length === 1 ? 'Download video MP4 file' : `Download video ${index + 1} MP4 file`}><Download size={18} aria-hidden="true" /><span><strong>{result.videos.length === 1 ? 'Download video' : `Download video ${index + 1}`}</strong><small>MP4 file</small></span></a>)}</div>
-            <a className="tiktok-external" href={result.videos[0].url} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer"><ExternalLink size={18} aria-hidden="true" /><span><strong>Open in new tab</strong><small>Open the download link in your browser</small></span></a>
+            <div className="tiktok-download-list">{result.videos.map((video, index) => <a key={video.url} className="tiktok-download" href={video.url} target="_blank" rel="nofollow noopener noreferrer" referrerPolicy="no-referrer" aria-label={result.videos.length === 1 ? 'Download video MP4 file' : `Download video ${index + 1} MP4 file`}><Download size={18} aria-hidden="true" /><span><strong>{result.videos.length === 1 ? 'Download video' : `Download video ${index + 1}`}</strong><small>MP4 file</small></span></a>)}</div>
+            <a className="tiktok-external" href={result.videos[0].url} target="_blank" rel="nofollow noopener noreferrer" referrerPolicy="no-referrer"><ExternalLink size={18} aria-hidden="true" /><span><strong>Open in new tab</strong><small>Open the download link in your browser</small></span></a>
             <p className="tiktok-expiry">If your browser opens playback instead of saving, choose Download in the player or right-click and choose Save video as. Link stopped working? Select Save Video to resolve it again.</p>
           </article>
         </section>}

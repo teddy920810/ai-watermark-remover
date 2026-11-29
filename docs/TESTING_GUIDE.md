@@ -111,6 +111,8 @@ E2E 使用 `scripts/test-server.mjs` 启动独占的本地 Astro 服务，关闭
 
 ## 自动化保护
 
+- 全站外链要求 `target="_blank"` 和 `rel` 中的 `nofollow noopener`。统一 HTML 输出策略在静态构建、SSR 和本地开发生效；每次组合或独立 Site/App 构建在 `astro:build:generated` 检查全部生成 HTML，遗漏即失败（包含内容 CI 路径）。`external-links.spec.ts` 检查受影响模板并实点引用，TikTok 用例检查客户端结果链接和真实下载事件。新增页面和客户端外链必须满足同一规则，开发合同见[开发者指南](DEVELOPER_GUIDE.md#外链硬性要求)。只改渲染属性，无 CMS 字段或内容基线迁移。
+
 - `.github/workflows/ci.yml` 在每次 PR 和 `main` 推送时运行 `verify` 作业，以事件的 base/head SHA 分类并重新计算实际执行范围。文档只检查 diff。纯 Blog/landing 与原始栅格图检查 schema、内容测试与变更内容安全。允许名单内的公共样式执行公共布局、页面和 Site 产物检查。Site 的 `ImageDisplay.astro` 及 `image-display.ts` 变动还运行类型检查、图片对比 E2E 和独立组件测试。高风险、未知或混合范围、空 diff 或读取 diff 失败一律完整验证。源码、MDX、SVG、站点身份设置、基线单独修改和内容 API 协议不进入内容快路径。
 - `.github/workflows/build-targets.yml`：从同一事件 SHA 对重新计算风险与实际目标；full 范围补齐 Site/App 编译，所需 Worker 不减少。内容变更仍只选择 Site，文档不构建；缺失范围选择全部目标。生成并验证实际产物，文件缺失、失败、取消或应构建却跳过均不能通过 `Required target artifacts`。Worker 验证真实打包和七文件上传上下文，不部署或调用 Provider。
 - `.github/workflows/production-smoke.yml`：定时和手动均只运行无成本 Public Smoke，直接使用 Node，无需安装依赖或注入会话。收费验收统一使用 `test:smoke:processing -- --functional` 及既有审阅账本；背景/物体命令别名委托同一入口，不在 GitHub 工作流中保留第二套收费分支。

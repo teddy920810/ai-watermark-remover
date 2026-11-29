@@ -6,7 +6,7 @@
 | --- | --- |
 | [项目规则](../AGENTS.md) | 授权、TDD、唯一维护目录和风险门禁 |
 | [当前架构](CURRENT_ARCHITECTURE.md) | 当前源文件、协议与职责索引 |
-| [开发指南](DEVELOPER_GUIDE.md) | 本地开发；配置与命令以package.json为准 |
+| [开发指南](DEVELOPER_GUIDE.md) | 本地开发及全站外链硬性要求；配置与命令以package.json为准 |
 | [测试指南](TESTING_GUIDE.md) | 唯一本地检查与生产验收矩阵；选择一次风险门禁，公共与真实功能验收分开 |
 | [独立部署](../apps/DEPLOYMENT_TARGETS.md) | Site/App/Worker构建与路由 |
 | [处理配置](product/PROCESSING_CONFIGURATION.md) | App 和 Worker 的开关、Provider、调度及环境配置 |
