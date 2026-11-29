@@ -9,8 +9,8 @@ test('link input, actual resource count, download and reset work without paid AP
     expect(route.request().postDataJSON()).toEqual({ operation: 'tiktok-video-resolve', url });
     await route.fulfill({ json: { operation: 'tiktok-video-resolve', title: 'Test video', cover: null, videos: [{ url: video }] } });
   });
-  await page.route('https://d.rapidcdn.app/**', route => route.fulfill({ path: 'tests/fixtures/workspace-24fps.mp4', contentType: 'video/mp4', headers: { 'Content-Disposition': 'attachment; filename="sample.mp4"' } }));
-  await page.goto('/app/free/tiktok');
+  await page.context().route('https://d.rapidcdn.app/**', route => route.fulfill({ path: 'tests/fixtures/workspace-24fps.mp4', contentType: 'video/mp4', headers: { 'Content-Disposition': 'attachment; filename="sample.mp4"' } }));
+  await page.goto('/app/free/tiktok', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('heading', { name: 'TikTok Video Downloader' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Save Video', exact: true })).toBeDisabled();
   await page.getByLabel('TikTok URL', { exact: true }).fill(url);
@@ -18,6 +18,10 @@ test('link input, actual resource count, download and reset work without paid AP
   await expect(page.getByRole('heading', { name: 'Video preview' })).toBeVisible();
   await expect(page.getByText('1 available', { exact: true })).toBeVisible();
   await expect(page.getByText(/HD|Quality 2/)).toHaveCount(0);
+  for (const link of await page.locator('.tiktok-download, .tiktok-external').all()) {
+    expect(await link.getAttribute('target')).toBe('_blank');
+    expect((await link.getAttribute('rel'))?.split(/\s+/)).toEqual(expect.arrayContaining(['nofollow', 'noopener', 'noreferrer']));
+  }
   const download = page.waitForEvent('download');
   await page.getByRole('link', { name: 'Download video MP4 file' }).click();
   expect((await download).suggestedFilename()).toBe('sample.mp4');
@@ -34,9 +38,9 @@ test('errors can be corrected, changed input clears results, and mobile fits', a
     count++;
     return count === 1 ? route.fulfill({ status: 502, json: { error: 'This video is unavailable. Try another link.' } }) : route.fulfill({ json: { operation: 'tiktok-video-resolve', title: '', cover: null, videos: [{ url: video }] } });
   });
-  await page.route('https://d.rapidcdn.app/**', route => route.abort());
+  await page.context().route('https://d.rapidcdn.app/**', route => route.abort());
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/app/free/tiktok');
+  await page.goto('/app/free/tiktok', { waitUntil: 'domcontentloaded' });
   await page.getByLabel('TikTok URL', { exact: true }).fill(url);
   await page.getByRole('button', { name: 'Save Video', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('unavailable');
@@ -52,7 +56,7 @@ test('reset cancels a pending result so it cannot reappear', async ({ page }) =>
     await new Promise(resolve => setTimeout(resolve, 500));
     await route.fulfill({ json: { operation: 'tiktok-video-resolve', title: '', cover: null, videos: [{ url: video }] } }).catch(() => undefined);
   });
-  await page.goto('/app/free/tiktok');
+  await page.goto('/app/free/tiktok', { waitUntil: 'domcontentloaded' });
   await page.getByLabel('TikTok URL', { exact: true }).fill(url);
   await page.getByRole('button', { name: 'Save Video', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Resolving…' })).toBeDisabled();
@@ -71,8 +75,8 @@ test('landing input navigates and resolves once, while reload does not repeat th
     expect(route.request().postDataJSON()).toEqual({ operation: 'tiktok-video-resolve', url });
     return route.fulfill({ json: { operation: 'tiktok-video-resolve', title: 'From landing', cover: null, videos: [{ url: video }] } });
   });
-  await page.route('https://d.rapidcdn.app/**', route => route.fulfill({ path: 'tests/fixtures/workspace-24fps.mp4', contentType: 'video/mp4', headers: { 'Content-Disposition': 'attachment; filename="landing.mp4"' } }));
-  await page.goto('/');
+  await page.context().route('https://d.rapidcdn.app/**', route => route.fulfill({ path: 'tests/fixtures/workspace-24fps.mp4', contentType: 'video/mp4', headers: { 'Content-Disposition': 'attachment; filename="landing.mp4"' } }));
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   const menu = page.getByRole('button', { name: 'Open navigation', exact: true });
   if (await menu.isVisible()) await menu.click();
   await page.getByRole('button', { name: 'Video & Batch Tools', exact: true }).click();
@@ -104,9 +108,9 @@ test('mobile footer launches automatically and keeps a failed link for explicit 
     return resolves === 1 ? route.fulfill({ status: 502, json: { error: 'Video unavailable. Try again.' } })
       : route.fulfill({ json: { operation: 'tiktok-video-resolve', title: '', cover: null, videos: [{ url: video }] } });
   });
-  await page.route('https://d.rapidcdn.app/**', route => route.abort());
+  await page.context().route('https://d.rapidcdn.app/**', route => route.abort());
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/tiktok-watermark-remover');
+  await page.goto('/tiktok-watermark-remover', { waitUntil: 'domcontentloaded' });
   const footer = page.locator('.site-cta');
   await footer.scrollIntoViewIfNeeded();
   await footer.getByLabel('TikTok URL', { exact: true }).fill(url);
@@ -124,7 +128,7 @@ test('mobile footer launches automatically and keeps a failed link for explicit 
 test('workspace menu exposes TikTok without adding a paid processing operation', async ({ page }) => {
   await page.route('**/api/auth/get-session', route => route.fulfill({ json: null }));
   await page.route('**/api/v1/**', route => route.fulfill({ json: { operations: [], jobs: [] } }));
-  await page.goto('/app/video');
+  await page.goto('/app/video', { waitUntil: 'domcontentloaded' });
   await page.getByRole('navigation', { name: 'Workspace tools' }).getByRole('link', { name: 'TikTok Video', exact: true }).click();
   await expect(page).toHaveURL(/\/app\/free\/tiktok$/);
   await expect(page.getByLabel('TikTok URL', { exact: true })).toBeVisible();

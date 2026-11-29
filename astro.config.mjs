@@ -10,6 +10,7 @@ import { replaceMissingBlogImages } from './src/lib/content/remark-missing-blog-
 import { optimizeBlogImages } from './src/lib/content/remark-optimized-blog-images';
 import { safeLegalMarkdown } from './src/lib/content/remark-safe-legal';
 import { createBuildPlan, targetIntegration } from './scripts/build-target.mjs';
+import { externalLinks } from './scripts/external-links.mjs';
 
 const siteSettings = JSON.parse(readFileSync(new URL('./src/content/settings/site.json', import.meta.url), 'utf8'));
 const blogContentDirectory = fileURLToPath(new URL('./src/content/blog', import.meta.url));
@@ -25,7 +26,7 @@ export default defineConfig({
   trailingSlash: 'never',
   output: plan?.output ?? 'server',
   adapter: plan?.target === 'site' ? undefined : vercel(),
-  integrations: [react(), ...(boundary ? [boundary] : [])],
+  integrations: [react(), externalLinks(), ...(boundary ? [boundary] : [])],
   ...(plan ? { srcDir: plan.srcDir, outDir: plan.outDir, publicDir: plan.publicDir, cacheDir: `./node_modules/.astro-target-cache/${target}`, build: { assets: plan.assets } } : {}),
   markdown: {
     processor: unified({

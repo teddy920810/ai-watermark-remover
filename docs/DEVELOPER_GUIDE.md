@@ -66,6 +66,16 @@ npm run db:migrate
 
 ## 内容模型
 
+### 外链硬性要求
+
+所有页面中指向站外 HTTP/HTTPS 地址的 `<a>` 必须包含 `target="_blank"` 和 `rel="nofollow noopener"`；已有 `sponsored`、`ugc`、`noreferrer` 等关系标记继续保留。本站 canonical 主机及其 www/裸域等价形式属于站内链接；站内路径、锚点、mailto、tel、blob 和 data 链接不适用。该策略只作用于导航链接，不改图片、脚本、第三方初始化代码或 API 响应。
+
+组合构建、独立 Site/App 构建和本地开发均注册 `scripts/external-links.mjs`，由 Astro middleware 在 HTML 输出处自动补齐，覆盖 Markdown、CMS HTML、法律页及后续新增页面；静态页在构建时处理，按需页面在响应时处理。只修改链接的 target/rel 属性，CMS 原稿、链接地址、文案和图片无需迁移。
+
+每次构建都在 `astro:build:generated` 检查全部生成 HTML，外链属性缺失即构建失败；该门禁也覆盖内容发布所使用的独立 Site 构建，不依赖 CI 是否选择浏览器全量测试。现有必需 CI 和产物门禁保持不变。
+
+客户端后生成的外链也必须显式设置上述属性（例如 TikTok 解析结果），不能依赖服务端处理已返回的 HTML。新增或修改此类链接时，须通过浏览器用例检查最终 DOM、打开方式及适用的下载行为。`tests/e2e/external-links.spec.ts` 覆盖博客、法律页和免费工具的最终 HTML，并验证引用在新标签页打开且 `window.opener` 为空。HTML 策略和响应边界由对应单元测试保护，包含站内链接、API、Cookie、缓存头和原内容保持检查。
+
 法律正文位于 `src/content/legal/`，由受信任的 CMS/Git 编辑者经受保护发布流程维护。现有 Markdown 编译管线的 `safeLegalMarkdown` 仅约束该目录：拒绝原始 HTML，链接只接受 HTTPS、mailto、站内绝对路径及锚点；代码块和行内代码仍按文本显示。不要把内容 API 的 Blog/landing 校验当作法律页已受保护，也不要为法律文本引入可执行 MDX。
 
 所有 `SiteLayout` 的 JSON-LD 在最终 `set:html` 输出处使用 `serializeJsonLd`，将 JSON 中的 `<` 转为 `\u003c`，避免元数据提前结束 script 节点；解析后的字段值保持不变。新增 schema 继续通过这一共享边界，不直接拼接 JSON 或以 HTML 实体替代 JSON 转义。规则依据见 [Astro Markdown 插件](https://docs.astro.build/en/guides/markdown-content/#markdown-plugins)和 [HTML script 内容限制](https://html.spec.whatwg.org/multipage/scripting.html#restrictions-for-contents-of-script-elements)。
