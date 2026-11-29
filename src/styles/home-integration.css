@@ -160,7 +160,8 @@
 .home-blueprint .guides-section,.home-blueprint .faq-section { border:0; }
 .home-blueprint .guides-section .section-heading { display:block; text-align:center; }
 .home-blueprint .guides-section .section-heading > div { max-width:none; }
-.home-blueprint .guides-section .section-heading :is(.eyebrow,p,.outline-button),.home-blueprint .removal-section .section-heading > p,.home-blueprint .faq-section .section-heading > p { display:none; }
+.home-blueprint .guides-section .section-heading :is(.eyebrow,p),.home-blueprint .removal-section .section-heading > p,.home-blueprint .faq-section .section-heading > p { display:none; }
+.home-blueprint .guides-section .section-heading .outline-button { margin-top:18px; display:inline-flex; }
 .home-blueprint .guides-list-grid { width:1200px; max-width:100%; margin:auto; gap:26px; }
 .home-blueprint .guides-list { padding:9px 28px; border-radius:18px; }
 .home-blueprint .guides-list li a { min-height:67px; padding:14px 2px; font-size:14px; line-height:1.35; }

@@ -1,6 +1,6 @@
 ---
 import CreditCatalog from '../components/payments/CreditCatalog';
-import { safeReturnPath } from '../components/payments/payment-client';
+import { safeReturnPath, videoWorkspaceReturnLabel } from '../components/payments/payment-client';
 import { getPaymentConfig, publicPaymentCatalog } from '../lib/payments/payment-config';
 import { legacyImageUsesCopy } from '../lib/credits/credit-policy';
 import { Monitor, ShieldCheck, WalletCards } from '@lucide/astro';
@@ -12,6 +12,7 @@ export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'no-store');
 const catalog = publicPaymentCatalog(getPaymentConfig());
 const returnTo = safeReturnPath(Astro.url.searchParams.get('returnTo'));
+const videoReturnLabel = videoWorkspaceReturnLabel(returnTo);
 const appAsset = (path: string) => import.meta.env.BUILD_TARGET === 'app' ? `/_app-assets/public${path}` : path;
 ---
 <!doctype html>
@@ -24,9 +25,10 @@ const appAsset = (path: string) => import.meta.env.BUILD_TARGET === 'app' ? `/_a
   <body class="credits-page">
     <header class="site-header credits-header">
       <a class="brand" href="/" aria-label={`${site.name} home`}><img class="brand-logo" src={appAsset(site.logo)} alt="" /><span>{site.name}</span></a>
-      <nav aria-label="Pricing navigation"><a href="/app">Open app</a><a href="#payment-rates-heading">How credits work</a><a href="/app/credits#orders">Your orders</a></nav>
+      <nav aria-label="Pricing navigation"><a href={videoReturnLabel ? returnTo : '/app'}>{videoReturnLabel ?? 'Open app'}</a><a href="#payment-rates-heading">How credits work</a><a href="/app/credits#orders">Your orders</a></nav>
     </header>
     <main class="pricing-page" aria-labelledby="pricing-heading">
+      <nav class="pricing-mobile-nav" aria-label="Pricing quick links"><a href={videoReturnLabel ? returnTo : '/app'}>{videoReturnLabel ?? 'Open app'}</a><a href="#payment-rates-heading">How credits work</a><a href="/app/credits#orders">Your orders</a></nav>
       <div class="pricing-hero"><h1 id="pricing-heading">{catalog.universalCredits ? 'One Credits balance. All your tools.' : 'More images. One simple purchase.'}</h1><p class="pricing-intro">{catalog.universalCredits ? 'Shared Credits cover all six processing operations for upgraded accounts. Existing accounts keep their current balance until their upgrade is complete.' : 'One shared balance for watermark removal, background removal, and object removal.'}</p>
         <ul class="pricing-assurances" aria-label="Purchase benefits"><li><Monitor size={21} aria-hidden="true" />Work in your browser</li><li><WalletCards size={21} aria-hidden="true" />One-time purchase</li><li><ShieldCheck size={21} aria-hidden="true" />No automatic renewal</li></ul>
       </div>

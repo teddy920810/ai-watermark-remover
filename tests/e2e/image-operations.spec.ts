@@ -129,7 +129,7 @@ test(`${label} UNKNOWN retains the same task without a replacement file or a fre
   await page.getByRole('button', { name: `${label} · 10 image credits`, exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Checking the processing confirmation', exact: true })).toBeVisible();
   await expect(page.locator('[data-workspace-navigation] a[aria-current="page"][data-operation]')).toBeDisabled();
-  await expect(page.getByRole('button', { name: 'Upload file', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Replace file', exact: true })).toBeDisabled();
   await reloadWorkspace(page);
   await expect(page.getByRole('heading', { name: 'Checking the processing confirmation', exact: true })).toBeVisible();
   expect(state.submissions).toBe(1); expect(state.oldRequests).toBe(0);

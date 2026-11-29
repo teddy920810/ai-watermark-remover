@@ -1,7 +1,54 @@
 import { describe, expect, it } from 'vitest';
-import { canvasPoint, MaskUndoHistory, writeBinaryMask } from './canvas-mask';
+import {
+  brushCursorMetrics,
+  canvasPoint,
+  MaskUndoHistory,
+  moveSelectionRect,
+  resizeSelectionRect,
+  writeBinaryMask,
+} from './canvas-mask';
 
 describe('small canvas primitives with operation-owned policies', () => {
+  it('computes screen-space brush cursor coordinates and diameter proportionally to canvas scale', () => {
+    const bounds = { left: 100, top: 50, width: 400, height: 200 };
+    expect(brushCursorMetrics(bounds, 800, 150, 90, 40)).toEqual({ x: 50, y: 40, size: 20 });
+    expect(brushCursorMetrics(bounds, 800, 150, 90, 2)).toEqual({ x: 50, y: 40, size: 4 });
+  });
+
+  it('moves and resizes normalized video selection rectangles within bounds', () => {
+    const start = { x: 0.2, y: 0.3, width: 0.3, height: 0.2 };
+    expect(moveSelectionRect(start, 0.6, 0.7)).toEqual({ x: 0.6, y: 0.7, width: 0.3, height: 0.2 });
+    expect(moveSelectionRect(start, 0.9, 0.95)).toEqual({ x: 0.7, y: 0.8, width: 0.3, height: 0.2 });
+    expect(moveSelectionRect(start, -0.5, -0.5)).toEqual({ x: 0, y: 0, width: 0.3, height: 0.2 });
+    const resizedSe = resizeSelectionRect(start, 'se', 0.8, 0.7, 0.05);
+    expect(resizedSe.x).toBeCloseTo(0.2);
+    expect(resizedSe.y).toBeCloseTo(0.3);
+    expect(resizedSe.width).toBeCloseTo(0.6);
+    expect(resizedSe.height).toBeCloseTo(0.4);
+    const clampedNw = resizeSelectionRect(start, 'nw', 0.49, 0.49, 0.05);
+    expect(clampedNw.width).toBeCloseTo(0.05);
+    expect(clampedNw.height).toBeCloseTo(0.05);
+    expect(clampedNw.x).toBeCloseTo(0.45);
+    expect(clampedNw.y).toBeCloseTo(0.45);
+  });
+
+  it('keeps small edge selections inside the video when enforcing resize minimums', () => {
+    for (const start of [
+      { x: 0, y: 0, width: 0.01, height: 0.01 },
+      { x: 0.99, y: 0.99, width: 0.01, height: 0.01 },
+    ]) {
+      for (const corner of ['nw', 'ne', 'sw', 'se'] as const) {
+        const next = resizeSelectionRect(start, corner, 0.5, 0.5);
+        expect(next.x).toBeGreaterThanOrEqual(0);
+        expect(next.y).toBeGreaterThanOrEqual(0);
+        expect(next.x + next.width).toBeLessThanOrEqual(1);
+        expect(next.y + next.height).toBeLessThanOrEqual(1);
+        expect(next.width).toBeGreaterThan(0);
+        expect(next.height).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it('keeps 20 small strokes on a 4000 × 3000 canvas without twenty full-frame snapshots', () => {
     const restored: [number, number][] = [];
     let bytes = 0;

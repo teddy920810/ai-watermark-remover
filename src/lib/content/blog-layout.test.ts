@@ -32,7 +32,7 @@ describe('blog article reading layout', () => {
     expect(blogPageSource).toContain('<aside class="article-related" aria-labelledby="related-guides-heading">');
     expect(globalCssSource).toMatch(/\.article-layout\s*\{[^}]*grid-template-columns:\s*minmax\(180px, 220px\) minmax\(0, 900px\) minmax\(220px, 260px\);/s);
     expect(globalCssSource).toMatch(/\.article-sidebar-card\s*\{[^}]*position:\s*sticky;[^}]*top:\s*96px;/s);
-    expect(globalCssSource).toMatch(/@media \(max-width: 1300px\)[\s\S]*?\.article-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\);/s);
+    expect(globalCssSource).toMatch(/@media \(max-width: 1180px\)[\s\S]*?\.article-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\);/s);
   });
 
   it('provides a consistent SEO article style system for CMS rich-text elements', () => {

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, CheckCircle2, CloudUpload, Download, LoaderCircle, Monitor, X } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, CloudUpload, Download, LoaderCircle, Monitor, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { authClient } from '../auth/auth-client';
 import { listenForAuthCompletion } from '../../lib/client/auth-completion';
 import { identifyLauncherMedia } from '../../lib/client/media-identification';
@@ -11,6 +11,7 @@ import { createGeminiEvents } from '../../lib/client/gemini-events';
 import { WorkspaceShell } from './WorkspaceShell';
 import { WorkspaceAccount } from './WorkspaceAccount';
 import { GeminiVideoCompare } from './GeminiVideoCompare';
+import { ImageCompareView } from './ImageCompareView';
 
 interface Media { file: File; url: string; info: LocalMediaInfo }
 interface Result { url: string; blob: Blob; info: LocalMediaInfo; bestEffort?: boolean }
@@ -19,6 +20,7 @@ export default function FreeGeminiWorkspace({ logo, siteName }: { logo: string; 
   const [media, setMedia] = useState<Media | null>(null); const [result, setResult] = useState<Result | null>(null);
   const [phase, setPhase] = useState<'idle' | 'checking' | 'processing'>('idle'); const [stage, setStage] = useState(''); const [progress, setProgress] = useState<number | undefined>();
   const [error, setError] = useState(''); const [notice, setNotice] = useState(''); const [mobileView, setMobileView] = useState('result');
+  const [zoom, setZoom] = useState(100);
   const [capabilities, setCapabilities] = useState<(PaidCapability & { operation: string })[]>([]);
   const [handoffBusy, setHandoffBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -31,7 +33,7 @@ export default function FreeGeminiWorkspace({ logo, siteName }: { logo: string; 
   const resultRun = useRef('');
   useEffect(() => { emit('visit', 'unselected'); }, [emit]);
   function localUrl(blob: Blob) { const url = URL.createObjectURL(blob); urls.current.push(url); return url; }
-  function clear() { generation.current++; controller.current?.abort(); controller.current = null; locked.current = false; run.current = null; resultRun.current = ''; for (const url of urls.current) URL.revokeObjectURL(url); urls.current = []; setMedia(null); setResult(null); setFailed(false); setPhase('idle'); setError(''); setNotice(''); paidWindow.current = null; }
+  function clear() { generation.current++; controller.current?.abort(); controller.current = null; locked.current = false; run.current = null; resultRun.current = ''; for (const url of urls.current) URL.revokeObjectURL(url); urls.current = []; setMedia(null); setResult(null); setFailed(false); setPhase('idle'); setError(''); setNotice(''); setZoom(100); paidWindow.current = null; }
   useEffect(() => { alive.current = true; return () => { alive.current = false; generation.current++; controller.current?.abort(); for (const url of urls.current) URL.revokeObjectURL(url); }; }, []);
   useEffect(() => {
     if (isPending) return;
@@ -134,10 +136,13 @@ export default function FreeGeminiWorkspace({ logo, siteName }: { logo: string; 
       {busy && <div className="gemini-progress" role="status" aria-live="polite"><LoaderCircle className="gemini-spinner" size={20} /><span>{stage}</span>{typeof progress === 'number' && <progress aria-label="Local processing progress" max={1} value={progress} />}<button type="button" onClick={cancel}><X size={16} />Cancel</button><small>Keep this page open. Your file stays on this device.</small></div>}
       {!media ? <div className="gemini-intake"><CloudUpload size={40} strokeWidth={1.6} /><h2>Choose a Gemini image or video</h2><p>JPG, PNG, WebP up to 10 MB · MP4 up to 100 MB</p><button className="button button-primary" type="button" disabled={busy} onClick={() => input.current?.click()}>Choose file</button><small>Free for everyone. No sign-in required. Processed on your device.</small></div> : <>
         {result && <div className="gemini-mobile-tabs" aria-label="Preview view">{['original', 'result'].map(view => <button key={view} type="button" aria-pressed={mobileView === view} onClick={() => setMobileView(view)}>{view === 'original' ? 'Original' : 'Result'}</button>)}</div>}
-        {kind === 'video' && result ? <GeminiVideoCompare key={result.url} original={media.url} result={result.url} mobileView={mobileView} /> : <div className={`gemini-comparison ${result ? `mobile-${mobileView}` : 'gemini-single'}`}><figure className="gemini-original"><figcaption>Original</figcaption>{kind === 'video' ? <video src={media.url} controls preload="metadata" playsInline /> : <img src={media.url} alt="Original image" />}</figure>{result && <figure className="gemini-result"><figcaption>Result</figcaption><img src={result.url} alt="Gemini watermark removal result" /></figure>}</div>}
+        {kind === 'video' && result ? <GeminiVideoCompare key={result.url} original={media.url} result={result.url} mobileView={mobileView} /> : result && kind === 'image' ? <div className="gemini-image-compare-wrap">
+          <div className="gemini-zoom" role="group" aria-label="Image zoom"><button type="button" aria-label="Zoom out" onClick={() => setZoom(value => Math.max(50, value - 25))}><ZoomOut size={16} /></button><span>{zoom}%</span><button type="button" aria-label="Zoom in" onClick={() => setZoom(value => Math.min(300, value + 25))}><ZoomIn size={16} /></button><button type="button" onClick={() => setZoom(100)}>Fit</button></div>
+          <div className="gemini-image-scroll"><div className="gemini-image-frame" style={{ width: zoom === 100 ? '100%' : `${zoom}%`, minWidth: zoom === 100 ? undefined : `${zoom}%` }}><ImageCompareView originalSrc={media.url} resultSrc={result.url} resultAlt="Gemini watermark removal result" mobileView={mobileView} /></div></div>
+        </div> : <div className={`gemini-comparison ${result ? `mobile-${mobileView}` : 'gemini-single'}`}><figure className="gemini-original"><figcaption>Original</figcaption>{kind === 'video' ? <video src={media.url} controls preload="metadata" playsInline /> : <img src={media.url} alt="Original image" />}</figure>{result && <figure className="gemini-result"><figcaption>Result</figcaption><img src={result.url} alt="Gemini watermark removal result" /></figure>}</div>}
         {result?.bestEffort && <p className="gemini-note">Some marks may remain. Compare the result before downloading.</p>}
         <div className="gemini-assurances"><span><Monitor size={18} />Processed on your device</span><span><CheckCircle2 size={18} />Free · No credits used</span>{result?.info.hasAudio && <span><CheckCircle2 size={18} />Audio preserved</span>}</div>
-        {(result || failed) && <div className="gemini-paid">{reason ? <p>{reason} {result ? 'Your free download is still available.' : 'Your original file is unchanged.'}</p> : <><p>{result ? 'Still see a watermark?' : 'Need another option?'} <button type="button" onClick={() => void handoff()} disabled={handoffBusy}>Try paid AI removal <ArrowUpRight size={14} /></button></p><small>Sign in to upload your original to the cloud. Review the cost before processing.</small></>}</div>}
+        {(result || failed) && <div className="gemini-paid">{reason ? <p>{reason} {result ? 'Your free download is still available.' : 'Your original file is unchanged.'}</p> : <><p>{result ? 'Still see a watermark?' : 'Need another option?'} <button className={`gemini-paid-button${failed ? ' is-prominent' : ''}`} type="button" onClick={() => void handoff()} disabled={handoffBusy}>Try paid AI removal <ArrowUpRight size={14} /></button></p><small>Sign in to upload your original to the cloud. Review the cost before processing.</small></>}</div>}
       </>}
       <p className="gemini-scope">Gemini visible watermarks only. Results depend on the source file. Video is re-encoded.</p>
     </main>

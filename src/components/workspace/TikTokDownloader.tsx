@@ -61,7 +61,7 @@ export default function TikTokDownloader() {
             <div className="tiktok-url-field"><input ref={input} id="tiktok-url" type="url" inputMode="url" autoComplete="off" spellCheck={false} placeholder="https://www.tiktok.com/@user/video/…" value={url} maxLength={policy.maxUrlLength} onChange={event => clear(event.target.value)} aria-describedby="tiktok-help" aria-invalid={!!error} required />{url && <button className="tiktok-clear" type="button" aria-label="Clear TikTok URL" title="Clear TikTok URL" onClick={() => { clear(); input.current?.focus(); }}><X size={18} aria-hidden="true" /></button>}</div>
             <button className="button button-primary tiktok-primary" type="submit" disabled={busy || !url.trim()}>{busy ? <LoaderCircle aria-hidden="true" size={18} className="tiktok-spinner" /> : <Download aria-hidden="true" size={18} />}{busy ? 'Resolving…' : 'Save Video'}</button>
           </div>
-          <div className="tiktok-form-foot"><p id="tiktok-help">Full video links supported. Short links are coming later.</p></div>
+          <div className="tiktok-form-foot"><p id="tiktok-help">Paste a full tiktok.com/@user/video/… link. Short links (vt.tiktok.com / vm.tiktok.com) are not supported yet.</p></div>
           {busy && <p className="tiktok-message" role="status">Finding an available video…</p>}
           {error && <p className="tiktok-error" role="alert">{error}</p>}
         </form>
@@ -79,7 +79,7 @@ export default function TikTokDownloader() {
             <div className="tiktok-card-title"><h2>Download options</h2><span>{result.videos.length} available</span></div>
             <div className="tiktok-download-list">{result.videos.map((video, index) => <a key={video.url} className="tiktok-download" href={video.url} rel="noreferrer" referrerPolicy="no-referrer" aria-label={result.videos.length === 1 ? 'Download video MP4 file' : `Download video ${index + 1} MP4 file`}><Download size={18} aria-hidden="true" /><span><strong>{result.videos.length === 1 ? 'Download video' : `Download video ${index + 1}`}</strong><small>MP4 file</small></span></a>)}</div>
             <a className="tiktok-external" href={result.videos[0].url} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer"><ExternalLink size={18} aria-hidden="true" /><span><strong>Open in new tab</strong><small>Open the download link in your browser</small></span></a>
-            <p className="tiktok-expiry">Link stopped working? Select Save Video to resolve it again.</p>
+            <p className="tiktok-expiry">If your browser opens playback instead of saving, choose Download in the player or right-click and choose Save video as. Link stopped working? Select Save Video to resolve it again.</p>
           </article>
         </section>}
         <p className="tiktok-permission">Only download videos you own or have permission to save.</p>

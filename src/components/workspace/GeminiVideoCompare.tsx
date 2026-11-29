@@ -25,6 +25,6 @@ export function GeminiVideoCompare({ original, result, mobileView }: { original:
       <button type="button" aria-label={muted ? 'Unmute video' : 'Mute video'} onClick={() => setMuted(!muted)}>{muted ? <VolumeX size={19} /> : <Volume2 size={19} />}</button>
       <button type="button" aria-label="Fullscreen comparison" onClick={() => void stage.current?.requestFullscreen?.().catch(() => setError('Fullscreen is unavailable in this browser.'))}><Maximize size={19} /></button>
     </div>
-    {error && <p role="status">{error}</p>}
+    {error && <p className="gemini-error" role="alert">{error}</p>}
   </div>;
 }
