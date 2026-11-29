@@ -17,6 +17,8 @@ bodyHtml: <p></p>
 ---
 If you need to remove watermark from GIF files, treat the file as an animation—not a single image. The best method depends on whether the watermark stays fixed, moves across the loop, overlaps important detail, or can be avoided by returning to the original licensed animation. A good watermark remover from GIF workflow must preserve frame order, timing, transparency, and the first-to-last loop—not just clean one preview frame.
 
+See also [dealing with a moving watermark without flicker](https://www.watermarkgemini.com/blog/remove-moving-watermark-from-video).
+
 > **Rights & source quality:** Only edit GIFs you own or are authorized to modify. If the watermark identifies another creator, stock provider, or source, use a licensed clean original whenever possible.
 
 > **Current product status:** WatermarkGemini currently uses a Mock Provider that returns a copy of the uploaded image and does not currently remove watermarks. Product-specific steps below describe the intended authorized still-image workflow; do not treat the current output as a cleaned result.
@@ -24,6 +26,8 @@ If you need to remove watermark from GIF files, treat the file as an animation�
 ## How to Remove a Watermark from a GIF: Quick Answer
 
 For a fixed watermark near an edge, crop the animated GIF with a tool that applies the same crop to every frame. For a fixed mark inside the composition, use a deliberate cover that remains consistent through the loop. If you need to remove watermark from animated GIF frames because the mark moves, split the animation, repair only the affected frames, and then rebuild it with the original timing. When the mark crosses faces, text, or detailed texture for many frames, a clean source is usually safer than aggressive repair.
+
+See also [making a GIF with ChatGPT Images 2.6](https://www.watermarkgemini.com/blog/chatgpt-image-2-6-gif).
 
 ![Diagnose the GIF watermark before editing.](/uploads/how-to-remove-watermark-from-gif-figure-1.png)
 

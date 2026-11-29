@@ -8,9 +8,11 @@ import ResponsiveImage from '../components/ResponsiveImage.astro';
 import ImageDisplay from '../components/ImageDisplay.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { getCollection } from 'astro:content';
+import { creditPolicy, legacyImageUsesCopy } from '../lib/credits/credit-policy';
 import { sortBlogEntries } from '../lib/content/entries';
 import { splitFeatureCopy } from '../lib/content/feature-copy';
 import { visibleItems } from '../lib/content/item-visibility';
+import { buildHomeSchemas } from '../lib/content/seo-schema';
 import { pageRecommendation } from '../lib/client/media-recommendation';
 import { ArrowLeft, ArrowRight, BadgeDollarSign, CircleCheck, Clock3, Link2, Plus, ShieldCheck } from '@lucide/astro';
 
@@ -41,9 +43,11 @@ const faqSchema = visibleFaqItems.length > 0 ? {
     acceptedAnswer: { '@type': 'Answer', text: item.answer },
   })),
 } : undefined;
+const schemas = buildHomeSchemas(site, { name: home.title, description: home.description });
+if (faqSchema) schemas.push(faqSchema);
 ---
 
-<SiteLayout title={home.title} description={home.description} image={home.shareImage} schema={faqSchema}>
+<SiteLayout title={home.title} description={home.description} image={home.shareImage} schema={schemas}>
   <div class="home-blueprint">
   <section class="hero home-hero">
     <div class="hero-inner">
@@ -55,10 +59,10 @@ const faqSchema = visibleFaqItems.length > 0 ? {
       <div class="hero-workbench">
         <div class="compare-panel">
           {home.hero.samples.map((sample,index) => <div data-hero-preview={index} hidden={index!==0}><ImageDisplay image={sample.image} afterImage={sample.afterImage} alt={sample.label} eager={index===0} /></div>)}
-          <div class="preview-samples" aria-label="Choose a preview sample">{home.hero.samples.map((sample,index) => <button class="sample-thumb" type="button" data-hero-sample={index} aria-pressed={index===0?'true':'false'} aria-label={sample.label}><span class="sample-art"><ResponsiveImage src={sample.image} alt="" sizes="64px" /></span><span>{sample.label}</span></button>)}</div>
+          <div class="preview-samples" aria-label="Choose a preview sample">{home.hero.samples.map((sample,index) => <button class="sample-thumb" type="button" data-hero-sample={index} aria-pressed={index===0?'true':'false'} aria-label={sample.label} title={sample.label}><span class="sample-art"><ResponsiveImage src={sample.image} alt="" sizes="64px" /></span><span>{sample.label}</span></button>)}</div>
           <p class="illustration-note">{home.hero.previewNote}</p>
         </div>
-        <div id="tool" class="hero-tool upload-panel"><MediaLauncher source="homepage" client:load /><p class="privacy-line">{home.hero.privacyNote}</p></div>
+        <div id="tool" class="hero-tool upload-panel"><MediaLauncher source="homepage" client:load /><p class="privacy-line">{home.hero.privacyNote}</p><p class="privacy-line">New Credits accounts start with {creditPolicy.rewards.first} Credits. {legacyImageUsesCopy}</p></div>
       </div>
       <div class="trust-row trust-list">{home.hero.trustItems.map(item => <span><CircleCheck size={16} />{item.replace(/^✓\s*/, '')}</span>)}</div>
     </div>

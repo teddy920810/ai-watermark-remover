@@ -1,0 +1,1381 @@
+{
+  "note": "User-authorized P0–P3 audit, 2026-11-29. Public content expectations; source workbooks remain local.",
+  "titles": [
+    {
+      "slug": "add-watermark-to-facebook",
+      "title": "【Step-by-Step】 How to Add a Watermark to Facebook Photos",
+      "kind": "blog"
+    },
+    {
+      "slug": "avclabs-video-watermark-remover-review",
+      "title": "AVCLabs Watermark Remover Review: Video Blur AI and Erase （Trial Limits）",
+      "kind": "blog"
+    },
+    {
+      "slug": "best-watermark-remover-apps-android",
+      "title": "6 Best Watermark Remover Apps for Android: Photo and Video Picks",
+      "kind": "blog"
+    },
+    {
+      "slug": "best-watermark-remover-apps-iphone",
+      "title": "6 Watermark Remover Apps for iPhone: Photos and Video （Free Options）",
+      "kind": "blog"
+    },
+    {
+      "slug": "chatgpt-image-2-6-gif",
+      "title": "【2026 Guide】 How to Make a GIF with ChatGPT Images 2.6",
+      "kind": "blog"
+    },
+    {
+      "slug": "cleanup-pictures-alternatives",
+      "title": "6 Cleanup.pictures Alternatives for Practical Photo Cleanup （Free Options）",
+      "kind": "blog"
+    },
+    {
+      "slug": "dewatermark-ai-vs-unwatermark-ai",
+      "title": "DeWatermark AI vs Unwatermark AI: Which Workflow Fits? What Sets Them Apart",
+      "kind": "blog"
+    },
+    {
+      "slug": "do-watermarks-affect-instagram-reels-reach",
+      "title": "Do Watermarks Affect Instagram Reels Reach? What Instagram Says",
+      "kind": "blog"
+    },
+    {
+      "slug": "export-gamma-to-google-slide",
+      "title": "How to Export Gamma to Google Slides: Direct Export or PPTX",
+      "kind": "blog"
+    },
+    {
+      "slug": "fix-gpt-image-2-6-gif-flicker",
+      "title": "How to Fix GPT Image 2.6 GIF Flicker — Loop and Timing Fixes",
+      "kind": "blog"
+    },
+    {
+      "slug": "fix-gpt-image-2-6-grain-noise",
+      "title": "How to Fix GPT Image 2.6 Grain and Noise （Before You Export）",
+      "kind": "blog"
+    },
+    {
+      "slug": "gamma-alternatives",
+      "title": "6 Gamma Alternatives for Creating Presentations （Free and Paid Tools）",
+      "kind": "blog"
+    },
+    {
+      "slug": "gamma-to-ppt-converter",
+      "title": "6 Ways to Convert Gamma to PowerPoint 【PPTX and PDF Methods】",
+      "kind": "blog"
+    },
+    {
+      "slug": "gpt-image-2-6-svg",
+      "title": "How to Generate SVG with GPT Image 2.6 — Using the Image API",
+      "kind": "blog"
+    },
+    {
+      "slug": "how-to-add-watermark-to-photo",
+      "title": "【Full Guide】 How to Add a Watermark to a Photo",
+      "kind": "blog"
+    },
+    {
+      "slug": "how-to-export-gamma",
+      "title": "How to Export Gamma to PDF, PowerPoint, or PNG 【Export Settings】",
+      "kind": "blog"
+    },
+    {
+      "slug": "how-to-remove-canva-watermark",
+      "title": "How to Remove a Canva Watermark from Your Design （Free Options）",
+      "kind": "blog"
+    },
+    {
+      "slug": "how-to-remove-gpt-image-2-5-grain-noise",
+      "title": "How to Fix GPT Image 2.5 Grain Noise: Prompts and Edits",
+      "kind": "blog"
+    },
+    {
+      "slug": "how-to-remove-kinemaster-watermark",
+      "title": "How to Remove a KineMaster Watermark from Video | Re-export or Crop",
+      "kind": "blog"
+    },
+    {
+      "slug": "how-to-remove-lifetouch-watermark",
+      "title": "How to Remove a Lifetouch Watermark from Photos （For Photos You Own）",
+      "kind": "blog"
+    },
+    {
+      "slug": "how-to-remove-made-with-gamma-watermark",
+      "title": "How to Remove the Made with Gamma Watermark — PPT, PDF and Images",
+      "kind": "blog"
+    },
+    {
+      "slug": "how-to-remove-photobucket-watermark",
+      "title": "How to Remove a Photobucket Watermark from Photos: Hosted vs. Local Files",
+      "kind": "blog"
+    },
+    {
+      "slug": "how-to-remove-photographer-watermark",
+      "title": "【Permission Guide】 How to Remove a Photographer’s Watermark from a Photo",
+      "kind": "blog"
+    },
+    {
+      "slug": "how-to-remove-powerdirector-watermark",
+      "title": "How to Remove a PowerDirector Watermark: What to Check First",
+      "kind": "blog"
+    },
+    {
+      "slug": "how-to-remove-timestamp-from-video",
+      "title": "How to Remove a Timestamp from Video — Edit, Repair or Crop",
+      "kind": "blog"
+    },
+    {
+      "slug": "insmind-photo-editor-review",
+      "title": "insMind Photo Editor Review: Features, Workflow, and Limits （Free Plan）",
+      "kind": "blog"
+    },
+    {
+      "slug": "instagram-edits-vs-capcut",
+      "title": "Instagram Edits vs CapCut for Reels in 2026: Export Differences",
+      "kind": "blog"
+    },
+    {
+      "slug": "magic-eraser-alternatives",
+      "title": "Magic Eraser Alternatives: What to Use Instead of Magic Studio 【Free Picks】",
+      "kind": "blog"
+    },
+    {
+      "slug": "media-io-watermark-remover-alternatives",
+      "title": "Media.io Watermark Remover Alternatives: Online vs Desktop （Free Options）",
+      "kind": "blog"
+    },
+    {
+      "slug": "pixpurge-review",
+      "title": "PixPurge Review for Image Text and Watermark Removal | Free Credits",
+      "kind": "blog"
+    },
+    {
+      "slug": "remove-captions-from-instagram-reels",
+      "title": "【Step by Step】 How to Remove Captions from Instagram Reels",
+      "kind": "blog"
+    },
+    {
+      "slug": "remove-kling-4-0-watermark-after-export",
+      "title": "How to Handle a Kling 4.0 Watermark After Export: Download Options",
+      "kind": "blog"
+    },
+    {
+      "slug": "remove-name-from-facebook-reel",
+      "title": "How to Remove a Name from a Facebook Reel — Labels or Burned-In Text",
+      "kind": "blog"
+    },
+    {
+      "slug": "remove-objects-from-photos-on-iphone",
+      "title": "How to Remove Objects from Photos on iPhone: Using Apple Clean Up",
+      "kind": "blog"
+    },
+    {
+      "slug": "remove-watermark-in-photoshop",
+      "title": "How to Remove a Watermark in Photoshop 【Fill and Clone Tools】",
+      "kind": "blog"
+    },
+    {
+      "slug": "unwatermark-ai-alternatives",
+      "title": "6 Unwatermark AI Alternatives for Photos and Video （Free and Paid Tools）",
+      "kind": "blog"
+    },
+    {
+      "slug": "vmake-subtitle-remover-review",
+      "title": "Vmake Subtitle Remover Review for Burned-In Captions: What to Expect",
+      "kind": "blog"
+    },
+    {
+      "slug": "vmake-watermark-remover-alternatives",
+      "title": "Vmake Watermark Remover Alternatives for Exports Beyond the 5-Second Preview",
+      "kind": "blog"
+    },
+    {
+      "slug": "watermarkremover-io-vs-cleanup-pictures",
+      "title": "WatermarkRemover.io vs Cleanup.pictures: Detection or Brush? In Practice",
+      "kind": "blog"
+    },
+    {
+      "slug": "kling-watermark-remover",
+      "title": "Kling Watermark Remover for Images & Video Frames",
+      "kind": "landing-pages"
+    },
+    {
+      "slug": "notebooklm-watermark-remover",
+      "title": "NotebookLM Watermark Remover for Slide Images & Infographics",
+      "kind": "landing-pages"
+    },
+    {
+      "slug": "pdf-watermark-remover",
+      "title": "PDF Watermark Remover: Options by Watermark Type",
+      "kind": "landing-pages"
+    }
+  ],
+  "links": [
+    {
+      "slug": "add-watermark-to-facebook",
+      "href": "/blog/how-to-add-watermark-to-photo",
+      "anchor": "adding a watermark to a photo",
+      "retain": false
+    },
+    {
+      "slug": "add-watermark-to-facebook",
+      "href": "/remove-logo-from-image",
+      "anchor": "WatermarkGemini’s image logo remover",
+      "retain": false
+    },
+    {
+      "slug": "avclabs-video-watermark-remover-review",
+      "href": "/remove-logo-from-video",
+      "anchor": "video logo removal",
+      "retain": false
+    },
+    {
+      "slug": "avclabs-video-watermark-remover-review",
+      "href": "/blog/remove-moving-watermark-from-video",
+      "anchor": "dealing with a moving watermark without flicker",
+      "retain": false
+    },
+    {
+      "slug": "best-ai-watermark-remover",
+      "href": "/blog/best-watermark-remover-apps-android",
+      "anchor": "Android watermark remover apps",
+      "retain": false
+    },
+    {
+      "slug": "best-ai-watermark-remover",
+      "href": "/blog/best-watermark-remover-apps-iphone",
+      "anchor": "iPhone watermark remover apps",
+      "retain": false
+    },
+    {
+      "slug": "best-free-ai-video-generators-without-watermark",
+      "href": "/blog/best-free-video-editors-without-watermark",
+      "anchor": "free video editors without watermarks",
+      "retain": false
+    },
+    {
+      "slug": "best-free-ai-video-generators-without-watermark",
+      "href": "/blog/seedream-5-5-watermark",
+      "anchor": "Seedream export options for visible watermarks",
+      "retain": false
+    },
+    {
+      "slug": "best-free-video-editors-without-watermark",
+      "href": "/blog/best-video-editing-app-for-instagram-reels-without-watermark",
+      "anchor": "editing apps for Instagram Reels without watermarks",
+      "retain": false
+    },
+    {
+      "slug": "best-free-video-editors-without-watermark",
+      "href": "/blog/best-free-ai-video-generators-without-watermark",
+      "anchor": "AI video generators that export without watermarks",
+      "retain": false
+    },
+    {
+      "slug": "best-video-editing-app-for-instagram-reels-without-watermark",
+      "href": "/blog/instagram-edits-vs-capcut",
+      "anchor": "Instagram Edits vs CapCut for Reels",
+      "retain": false
+    },
+    {
+      "slug": "best-video-editing-app-for-instagram-reels-without-watermark",
+      "href": "/blog/do-watermarks-affect-instagram-reels-reach",
+      "anchor": "how watermarks affect Instagram Reels reach",
+      "retain": false
+    },
+    {
+      "slug": "best-watermark-remover-apps-android",
+      "href": "/blog/best-watermark-remover-apps-iphone",
+      "anchor": "iPhone watermark remover apps",
+      "retain": false
+    },
+    {
+      "slug": "best-watermark-remover-apps-android",
+      "href": "/blog/how-to-remove-samsung-watermark-from-photos",
+      "anchor": "removing a Samsung camera watermark from an owned photo",
+      "retain": false
+    },
+    {
+      "slug": "best-watermark-remover-apps-iphone",
+      "href": "/blog/best-watermark-remover-apps-android",
+      "anchor": "Android watermark remover apps",
+      "retain": false
+    },
+    {
+      "slug": "best-watermark-remover-apps-iphone",
+      "href": "/blog/remove-objects-from-photos-on-iphone",
+      "anchor": "removing an object from an iPhone photo",
+      "retain": false
+    },
+    {
+      "slug": "capcut-ai-voice-watermark",
+      "href": "/capcut-watermark-remover",
+      "anchor": "CapCut watermark troubleshooting",
+      "retain": false
+    },
+    {
+      "slug": "capcut-ai-voice-watermark",
+      "href": "/blog/capcut-export-not-matching-preview",
+      "anchor": "fixing a CapCut export that looks different from the preview",
+      "retain": false
+    },
+    {
+      "slug": "capcut-editing-made-easy-tiktok-label",
+      "href": "/blog/how-to-remove-capcut-watermark",
+      "anchor": "removing a CapCut watermark from your own export",
+      "retain": false
+    },
+    {
+      "slug": "capcut-editing-made-easy-tiktok-label",
+      "href": "/blog/how-to-remove-watermark-tiktok",
+      "anchor": "handling watermarks on your own TikTok videos",
+      "retain": false
+    },
+    {
+      "slug": "capcut-export-not-matching-preview",
+      "href": "/blog/capcut-ai-voice-watermark",
+      "anchor": "CapCut AI voiceover watermark troubleshooting",
+      "retain": false
+    },
+    {
+      "slug": "capcut-export-not-matching-preview",
+      "href": "/remove-text-from-video",
+      "anchor": "WatermarkGemini’s video text remover",
+      "retain": false
+    },
+    {
+      "slug": "chatgpt-image-2-6-gif",
+      "href": "/blog/fix-gpt-image-2-6-gif-flicker",
+      "anchor": "fixing GPT Image 2.6 GIF flicker",
+      "retain": false
+    },
+    {
+      "slug": "chatgpt-image-2-6-gif",
+      "href": "/blog/how-to-remove-watermark-from-gif",
+      "anchor": "cleaning a GIF watermark while preserving animation",
+      "retain": false
+    },
+    {
+      "slug": "cleanup-pictures-alternatives",
+      "href": "/remove-object",
+      "anchor": "WatermarkGemini’s Object Remover",
+      "retain": true
+    },
+    {
+      "slug": "cleanup-pictures-alternatives",
+      "href": "/blog/watermarkremover-io-vs-cleanup-pictures",
+      "anchor": "WatermarkRemover.io vs Cleanup.pictures",
+      "retain": false
+    },
+    {
+      "slug": "dewatermark-ai-vs-unwatermark-ai",
+      "href": "/blog/unwatermark-ai-alternatives",
+      "anchor": "Unwatermark AI alternatives for photos and video",
+      "retain": false
+    },
+    {
+      "slug": "dewatermark-ai-vs-unwatermark-ai",
+      "href": "/remove-object",
+      "anchor": "WatermarkGemini’s Object Remover",
+      "retain": true
+    },
+    {
+      "slug": "do-watermarks-affect-instagram-reels-reach",
+      "href": "/blog/instagram-edits-vs-capcut",
+      "anchor": "Instagram Edits vs CapCut for Reels",
+      "retain": false
+    },
+    {
+      "slug": "do-watermarks-affect-instagram-reels-reach",
+      "href": "/blog/remove-captions-from-instagram-reels",
+      "anchor": "hiding or removing captions from Instagram Reels",
+      "retain": false
+    },
+    {
+      "slug": "does-chatgpt-watermark-images",
+      "href": "/blog/google-synthid-detector",
+      "anchor": "checking AI provenance with Google’s SynthID Detector",
+      "retain": false
+    },
+    {
+      "slug": "does-chatgpt-watermark-images",
+      "href": "/blog/gpt-image-2-6-watermark",
+      "anchor": "GPT Image 2.6 watermarks and visible cleanup",
+      "retain": false
+    },
+    {
+      "slug": "does-meta-ai-watermark-images",
+      "href": "/blog/facebook-ai-info-label",
+      "anchor": "what the Facebook AI Info label means",
+      "retain": false
+    },
+    {
+      "slug": "does-meta-ai-watermark-images",
+      "href": "/blog/google-synthid-detector",
+      "anchor": "checking AI provenance with Google’s SynthID Detector",
+      "retain": false
+    },
+    {
+      "slug": "download-facebook-reels-without-watermark",
+      "href": "/blog/remove-watermark-from-facebook-reels",
+      "anchor": "handling a watermark in an authorized Facebook Reel",
+      "retain": false
+    },
+    {
+      "slug": "download-facebook-reels-without-watermark",
+      "href": "/blog/facebook-watermark-detected",
+      "anchor": "what to do when Facebook flags a watermark",
+      "retain": false
+    },
+    {
+      "slug": "export-gamma-to-canva",
+      "href": "/blog/how-to-export-gamma",
+      "anchor": "exporting Gamma to PDF, PowerPoint, or PNG",
+      "retain": false
+    },
+    {
+      "slug": "export-gamma-to-canva",
+      "href": "/blog/gamma-to-ppt-converter",
+      "anchor": "converting Gamma to PowerPoint",
+      "retain": false
+    },
+    {
+      "slug": "export-gamma-to-google-slide",
+      "href": "/blog/remove-gamma-watermark-google-slides",
+      "anchor": "handling a Gamma watermark in Google Slides",
+      "retain": false
+    },
+    {
+      "slug": "export-gamma-to-google-slide",
+      "href": "/blog/gamma-to-ppt-converter",
+      "anchor": "converting Gamma to PowerPoint",
+      "retain": false
+    },
+    {
+      "slug": "facebook-ai-info-label",
+      "href": "/blog/does-meta-ai-watermark-images",
+      "anchor": "how Meta AI watermarks images",
+      "retain": false
+    },
+    {
+      "slug": "facebook-ai-info-label",
+      "href": "/blog/reddit-ai-info-label-ads",
+      "anchor": "how Reddit’s AI Info label applies to ads",
+      "retain": false
+    },
+    {
+      "slug": "facebook-watermark-detected",
+      "href": "/blog/facebook-ai-info-label",
+      "anchor": "Facebook’s AI Info label",
+      "retain": false
+    },
+    {
+      "slug": "facebook-watermark-detected",
+      "href": "/blog/remove-watermark-from-facebook-reels",
+      "anchor": "handling a watermark in an authorized Facebook Reel",
+      "retain": false
+    },
+    {
+      "slug": "find-original-facebook-photo-video",
+      "href": "/blog/remove-filter-from-facebook-photo",
+      "anchor": "removing a filter from a Facebook photo",
+      "retain": false
+    },
+    {
+      "slug": "find-original-facebook-photo-video",
+      "href": "/blog/facebook-watermark-detected",
+      "anchor": "what to do when Facebook detects a watermark",
+      "retain": false
+    },
+    {
+      "slug": "fix-ai-video-garbled-text",
+      "href": "/remove-subtitle-from-video",
+      "anchor": "burned-in subtitle removal",
+      "retain": false
+    },
+    {
+      "slug": "fix-ai-video-garbled-text",
+      "href": "/remove-logo-from-video",
+      "anchor": "video logo removal",
+      "retain": false
+    },
+    {
+      "slug": "fix-gpt-image-2-6-gif-flicker",
+      "href": "/blog/chatgpt-image-2-6-gif",
+      "anchor": "making a GIF with ChatGPT Images 2.6",
+      "retain": false
+    },
+    {
+      "slug": "fix-gpt-image-2-6-gif-flicker",
+      "href": "/blog/how-to-remove-watermark-from-gif",
+      "anchor": "cleaning a GIF watermark while preserving animation",
+      "retain": false
+    },
+    {
+      "slug": "fix-gpt-image-2-6-grain-noise",
+      "href": "/blog/how-to-remove-gpt-image-2-5-grain-noise",
+      "anchor": "fixing GPT Image 2.5 grain noise",
+      "retain": false
+    },
+    {
+      "slug": "fix-gpt-image-2-6-grain-noise",
+      "href": "/blog/gpt-image-2-6-vs-2-5",
+      "anchor": "comparing GPT Image 2.6 and 2.5",
+      "retain": false
+    },
+    {
+      "slug": "fix-shadows-after-ai-object-removal",
+      "href": "/blog/remove-objects-from-photos-on-iphone",
+      "anchor": "removing an object from an iPhone photo",
+      "retain": false
+    },
+    {
+      "slug": "fix-shadows-after-ai-object-removal",
+      "href": "/blog/pruna-qwen-image-2-1-remove-object-lora",
+      "anchor": "using the Pruna Qwen object removal LoRA",
+      "retain": false
+    },
+    {
+      "slug": "gamma-alternatives",
+      "href": "/blog/how-to-export-gamma",
+      "anchor": "exporting Gamma to PDF, PowerPoint, or PNG",
+      "retain": false
+    },
+    {
+      "slug": "gamma-alternatives",
+      "href": "/blog/gamma-to-ppt-converter",
+      "anchor": "converting Gamma to PowerPoint",
+      "retain": false
+    },
+    {
+      "slug": "gamma-to-ppt-converter",
+      "href": "/blog/remove-gamma-watermark-powerpoint",
+      "anchor": "handling a Gamma watermark in PowerPoint",
+      "retain": false
+    },
+    {
+      "slug": "gamma-to-ppt-converter",
+      "href": "/blog/export-gamma-to-canva",
+      "anchor": "exporting Gamma slides to Canva",
+      "retain": false
+    },
+    {
+      "slug": "google-synthid-detector",
+      "href": "/blog/how-to-tell-if-photo-is-ai-generated",
+      "anchor": "assessing whether a photo is AI-generated",
+      "retain": false
+    },
+    {
+      "slug": "google-synthid-detector",
+      "href": "/blog/how-to-remove-metadata-from-image",
+      "anchor": "checking and removing image metadata",
+      "retain": false
+    },
+    {
+      "slug": "gpt-image-2-6-flare-vs-sunburst",
+      "href": "/blog/gpt-image-2-6-vs-2-5",
+      "anchor": "comparing GPT Image 2.6 and 2.5",
+      "retain": false
+    },
+    {
+      "slug": "gpt-image-2-6-flare-vs-sunburst",
+      "href": "/blog/fix-gpt-image-2-6-grain-noise",
+      "anchor": "fixing GPT Image 2.6 grain and noise",
+      "retain": false
+    },
+    {
+      "slug": "gpt-image-2-6-svg",
+      "href": "/blog/gpt-image-2-6-vs-2-5",
+      "anchor": "comparing GPT Image 2.6 and 2.5",
+      "retain": false
+    },
+    {
+      "slug": "gpt-image-2-6-svg",
+      "href": "/blog/how-to-add-watermark-to-photo",
+      "anchor": "adding a watermark to a photo",
+      "retain": false
+    },
+    {
+      "slug": "gpt-image-2-6-vs-2-5",
+      "href": "/blog/gpt-image-2-6-svg",
+      "anchor": "generating SVG with GPT Image 2.6",
+      "retain": false
+    },
+    {
+      "slug": "gpt-image-2-6-vs-2-5",
+      "href": "/blog/fix-gpt-image-2-6-grain-noise",
+      "anchor": "fixing GPT Image 2.6 grain and noise",
+      "retain": false
+    },
+    {
+      "slug": "gpt-image-2-6-watermark",
+      "href": "/blog/does-chatgpt-watermark-images",
+      "anchor": "how ChatGPT image watermarking works",
+      "retain": false
+    },
+    {
+      "slug": "gpt-image-2-6-watermark",
+      "href": "/blog/google-synthid-detector",
+      "anchor": "checking AI provenance with Google’s SynthID Detector",
+      "retain": false
+    },
+    {
+      "slug": "grok-text-watermark",
+      "href": "/blog/how-to-remove-grok-watermark",
+      "anchor": "Grok image watermark and provenance options",
+      "retain": false
+    },
+    {
+      "slug": "grok-text-watermark",
+      "href": "/blog/google-synthid-detector",
+      "anchor": "checking AI provenance with Google’s SynthID Detector",
+      "retain": false
+    },
+    {
+      "slug": "hide-comments-on-facebook-live",
+      "href": "/blog/remove-captions-from-instagram-reels",
+      "anchor": "hiding or removing captions from Instagram Reels",
+      "retain": false
+    },
+    {
+      "slug": "hide-comments-on-facebook-live",
+      "href": "/blog/remove-name-from-facebook-reel",
+      "anchor": "handling a name displayed on a Facebook Reel",
+      "retain": false
+    },
+    {
+      "slug": "how-to-add-watermark-to-photo",
+      "href": "/blog/add-watermark-to-facebook",
+      "anchor": "adding a watermark to Facebook photos",
+      "retain": false
+    },
+    {
+      "slug": "how-to-add-watermark-to-photo",
+      "href": "/blog/how-to-remove-date-stamp-from-photo",
+      "anchor": "removing a date stamp from an authorized photo",
+      "retain": false
+    },
+    {
+      "slug": "how-to-export-gamma",
+      "href": "/blog/gamma-to-ppt-converter",
+      "anchor": "converting Gamma to PowerPoint",
+      "retain": false
+    },
+    {
+      "slug": "how-to-export-gamma",
+      "href": "/blog/export-gamma-to-google-slide",
+      "anchor": "exporting Gamma to Google Slides",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-adobe-stock-watermark",
+      "href": "/blog/how-to-remove-shutterstock-watermark",
+      "anchor": "Shutterstock licensing and watermark options",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-adobe-stock-watermark",
+      "href": "/blog/remove-watermark-in-photoshop",
+      "anchor": "authorized watermark cleanup in Photoshop",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-bandicam-watermark",
+      "href": "/blog/remove-moving-watermark-from-video",
+      "anchor": "dealing with a moving watermark without flicker",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-bandicam-watermark",
+      "href": "/blog/best-free-video-editors-without-watermark",
+      "anchor": "free video editors without watermarks",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-canva-watermark",
+      "href": "/blog/how-to-add-watermark-to-photo",
+      "anchor": "adding a watermark to a photo",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-canva-watermark",
+      "href": "/remove-logo-from-image",
+      "anchor": "remove an outdated logo from a flattened image",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-capcut-watermark",
+      "href": "/blog/capcut-editing-made-easy-tiktok-label",
+      "anchor": "CapCut’s Editing Made Easy label on TikTok",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-capcut-watermark",
+      "href": "/blog/capcut-export-not-matching-preview",
+      "anchor": "fixing a CapCut export that looks different from the preview",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-date-stamp-from-photo",
+      "href": "/blog/how-to-remove-samsung-watermark-from-photos",
+      "anchor": "removing a Samsung camera watermark from an owned photo",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-date-stamp-from-photo",
+      "href": "/blog/remove-objects-from-photos-on-iphone",
+      "anchor": "removing an object from an iPhone photo",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-facetune-watermark",
+      "href": "/blog/best-watermark-remover-apps-iphone",
+      "anchor": "iPhone watermark remover apps",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-facetune-watermark",
+      "href": "/video-watermark-remover",
+      "anchor": "WatermarkGemini’s Video Watermark Remover",
+      "retain": true
+    },
+    {
+      "slug": "how-to-remove-filmora-watermark",
+      "href": "/blog/best-free-video-editors-without-watermark",
+      "anchor": "free video editors without watermarks",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-filmora-watermark",
+      "href": "/blog/how-to-remove-powerdirector-watermark",
+      "anchor": "how PowerDirector export branding differs by edition",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-gamma-watermark",
+      "href": "/blog/how-to-remove-made-with-gamma-watermark",
+      "anchor": "addressing the Made with Gamma watermark",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-gamma-watermark",
+      "href": "/pdf-watermark-remover",
+      "anchor": "PDF watermark editing options",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-gpt-image-2-5-grain-noise",
+      "href": "/blog/fix-gpt-image-2-6-grain-noise",
+      "anchor": "fixing GPT Image 2.6 grain and noise",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-gpt-image-2-5-grain-noise",
+      "href": "/blog/gpt-image-2-6-vs-2-5",
+      "anchor": "comparing GPT Image 2.6 and 2.5",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-grok-watermark",
+      "href": "/blog/grok-text-watermark",
+      "anchor": "checking Grok text watermarks",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-grok-watermark",
+      "href": "/blog/google-synthid-detector",
+      "anchor": "checking AI provenance with Google’s SynthID Detector",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-instagram-watermark",
+      "href": "/blog/do-watermarks-affect-instagram-reels-reach",
+      "anchor": "how watermarks affect Instagram Reels reach",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-instagram-watermark",
+      "href": "/blog/instagram-edits-vs-capcut",
+      "anchor": "Instagram Edits vs CapCut for Reels",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-istock-watermark",
+      "href": "/blog/how-to-remove-shutterstock-watermark",
+      "anchor": "Shutterstock licensing and watermark options",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-istock-watermark",
+      "href": "/blog/how-to-remove-adobe-stock-watermark",
+      "anchor": "Adobe Stock licensing and watermark options",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-kinemaster-watermark",
+      "href": "/remove-logo-from-video",
+      "anchor": "removing a fixed logo from an authorized video",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-kinemaster-watermark",
+      "href": "/blog/best-free-video-editors-without-watermark",
+      "anchor": "free video editors without watermarks",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-lifetouch-watermark",
+      "href": "/blog/how-to-remove-photographer-watermark",
+      "anchor": "checking permission before editing a photographer’s watermark",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-lifetouch-watermark",
+      "href": "/blog/remove-watermark-in-photoshop",
+      "anchor": "using Photoshop for authorized watermark cleanup",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-made-with-gamma-watermark",
+      "href": "/blog/how-to-remove-gamma-watermark",
+      "anchor": "handling Gamma watermarks across PDF, PPT, and images",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-made-with-gamma-watermark",
+      "href": "/blog/remove-gamma-watermark-powerpoint",
+      "anchor": "handling a Gamma watermark in PowerPoint",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-metadata-from-image",
+      "href": "/blog/google-synthid-detector",
+      "anchor": "checking AI provenance with Google’s SynthID Detector",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-metadata-from-image",
+      "href": "/blog/how-to-tell-if-photo-is-ai-generated",
+      "anchor": "assessing whether a photo is AI-generated",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-notebooklm-watermark",
+      "href": "/notebooklm-watermark-remover",
+      "anchor": "NotebookLM watermark options",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-notebooklm-watermark",
+      "href": "/pdf-watermark-remover",
+      "anchor": "PDF watermark editing options",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-photobucket-watermark",
+      "href": "/blog/how-to-remove-photographer-watermark",
+      "anchor": "checking permission before editing a photographer’s watermark",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-photobucket-watermark",
+      "href": "/blog/remove-watermark-in-photoshop",
+      "anchor": "authorized watermark cleanup in Photoshop",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-photographer-watermark",
+      "href": "/blog/how-to-remove-lifetouch-watermark",
+      "anchor": "retrieving an authorized Lifetouch photo",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-photographer-watermark",
+      "href": "/blog/how-to-remove-adobe-stock-watermark",
+      "anchor": "Adobe Stock licensing and watermark options",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-powerdirector-watermark",
+      "href": "/remove-logo-from-video",
+      "anchor": "video logo removal",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-powerdirector-watermark",
+      "href": "/blog/remove-moving-watermark-from-video",
+      "anchor": "dealing with a moving watermark without flicker",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-samsung-watermark-from-photos",
+      "href": "/blog/how-to-remove-date-stamp-from-photo",
+      "anchor": "removing a date stamp from an authorized photo",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-samsung-watermark-from-photos",
+      "href": "/remove-object",
+      "anchor": "WatermarkGemini’s Object Remover",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-shutterstock-watermark",
+      "href": "/shutterstock-watermark-remover",
+      "anchor": "Shutterstock licensing and watermark options",
+      "retain": true
+    },
+    {
+      "slug": "how-to-remove-shutterstock-watermark",
+      "href": "/blog/remove-watermark-in-photoshop",
+      "anchor": "using Photoshop for authorized watermark cleanup",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-timestamp-from-video",
+      "href": "/remove-text-from-video",
+      "anchor": "WatermarkGemini’s video text remover",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-timestamp-from-video",
+      "href": "/blog/remove-text-from-product-video",
+      "anchor": "fixed text overlays in product videos",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-watermark-from-gif",
+      "href": "/blog/chatgpt-image-2-6-gif",
+      "anchor": "making a GIF with ChatGPT Images 2.6",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-watermark-from-gif",
+      "href": "/blog/remove-moving-watermark-from-video",
+      "anchor": "dealing with a moving watermark without flicker",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-watermark-tiktok",
+      "href": "/tiktok-watermark-remover",
+      "anchor": "TikTok watermark workflow and availability",
+      "retain": true
+    },
+    {
+      "slug": "how-to-remove-watermark-tiktok",
+      "href": "/blog/capcut-editing-made-easy-tiktok-label",
+      "anchor": "CapCut’s Editing Made Easy label on TikTok",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-watermarks-responsibly",
+      "href": "/blog/how-to-remove-photographer-watermark",
+      "anchor": "checking permission before editing a photographer’s watermark",
+      "retain": false
+    },
+    {
+      "slug": "how-to-remove-watermarks-responsibly",
+      "href": "/blog/how-to-remove-metadata-from-image",
+      "anchor": "checking and removing image metadata",
+      "retain": false
+    },
+    {
+      "slug": "how-to-tell-if-photo-is-ai-generated",
+      "href": "/blog/google-synthid-detector",
+      "anchor": "checking AI provenance with Google’s SynthID Detector",
+      "retain": false
+    },
+    {
+      "slug": "how-to-tell-if-photo-is-ai-generated",
+      "href": "/blog/how-to-remove-metadata-from-image",
+      "anchor": "checking and removing image metadata",
+      "retain": false
+    },
+    {
+      "slug": "how-to-turn-off-gemini-watermark",
+      "href": "/blog/google-synthid-detector",
+      "anchor": "checking AI provenance with Google’s SynthID Detector",
+      "retain": false
+    },
+    {
+      "slug": "how-to-turn-off-gemini-watermark",
+      "href": "/blog/how-to-remove-date-stamp-from-photo",
+      "anchor": "removing a date stamp from an authorized photo",
+      "retain": false
+    },
+    {
+      "slug": "insmind-photo-editor-review",
+      "href": "/remove-object",
+      "anchor": "WatermarkGemini’s Object Remover",
+      "retain": true
+    },
+    {
+      "slug": "insmind-photo-editor-review",
+      "href": "/blog/magic-eraser-alternatives",
+      "anchor": "alternatives to Magic Studio’s Magic Eraser",
+      "retain": false
+    },
+    {
+      "slug": "instagram-edits-vs-capcut",
+      "href": "/blog/capcut-export-not-matching-preview",
+      "anchor": "fixing a CapCut export that looks different from the preview",
+      "retain": false
+    },
+    {
+      "slug": "instagram-edits-vs-capcut",
+      "href": "/blog/do-watermarks-affect-instagram-reels-reach",
+      "anchor": "how watermarks affect Instagram Reels reach",
+      "retain": false
+    },
+    {
+      "slug": "jpg-png-webp-image-format-guide",
+      "href": "/blog/make-signature-transparent-png",
+      "anchor": "making a signature transparent as a PNG",
+      "retain": false
+    },
+    {
+      "slug": "jpg-png-webp-image-format-guide",
+      "href": "/blog/how-to-remove-metadata-from-image",
+      "anchor": "checking and removing image metadata",
+      "retain": false
+    },
+    {
+      "slug": "magic-eraser-alternatives",
+      "href": "/blog/cleanup-pictures-alternatives",
+      "anchor": "Cleanup.pictures alternatives",
+      "retain": false
+    },
+    {
+      "slug": "magic-eraser-alternatives",
+      "href": "/blog/insmind-photo-editor-review",
+      "anchor": "insMind photo editor review",
+      "retain": false
+    },
+    {
+      "slug": "make-signature-transparent-png",
+      "href": "/blog/jpg-png-webp-image-format-guide",
+      "anchor": "choosing JPG, PNG, or WebP for an image",
+      "retain": false
+    },
+    {
+      "slug": "make-signature-transparent-png",
+      "href": "/blog/how-to-add-watermark-to-photo",
+      "anchor": "adding a signature watermark to your photo",
+      "retain": false
+    },
+    {
+      "slug": "media-io-watermark-remover-alternatives",
+      "href": "/remove-logo-from-video",
+      "anchor": "video logo removal",
+      "retain": false
+    },
+    {
+      "slug": "media-io-watermark-remover-alternatives",
+      "href": "/blog/vmake-watermark-remover-alternatives",
+      "anchor": "Vmake alternatives for full video exports",
+      "retain": false
+    },
+    {
+      "slug": "pixeldojo-watermark",
+      "href": "/blog/qwen-studio-watermark",
+      "anchor": "Qwen Studio watermark and export options",
+      "retain": false
+    },
+    {
+      "slug": "pixeldojo-watermark",
+      "href": "/blog/seedream-5-5-watermark",
+      "anchor": "Seedream export options for visible watermarks",
+      "retain": false
+    },
+    {
+      "slug": "pixpurge-review",
+      "href": "/remove-text-from-image",
+      "anchor": "WatermarkGemini’s image text remover",
+      "retain": false
+    },
+    {
+      "slug": "pixpurge-review",
+      "href": "/remove-object",
+      "anchor": "WatermarkGemini’s Object Remover",
+      "retain": true
+    },
+    {
+      "slug": "premiere-generative-remove-guide",
+      "href": "/remove-object-from-video",
+      "anchor": "video object removal",
+      "retain": false
+    },
+    {
+      "slug": "premiere-generative-remove-guide",
+      "href": "/blog/fix-shadows-after-ai-object-removal",
+      "anchor": "fixing shadows after AI object removal",
+      "retain": false
+    },
+    {
+      "slug": "pruna-qwen-image-2-1-remove-object-lora",
+      "href": "/blog/fix-shadows-after-ai-object-removal",
+      "anchor": "fixing shadows after AI object removal",
+      "retain": false
+    },
+    {
+      "slug": "pruna-qwen-image-2-1-remove-object-lora",
+      "href": "/blog/premiere-generative-remove-guide",
+      "anchor": "removing video objects in Premiere",
+      "retain": false
+    },
+    {
+      "slug": "qwen-studio-watermark",
+      "href": "/blog/pixeldojo-watermark",
+      "anchor": "PixelDojo watermark and export options",
+      "retain": false
+    },
+    {
+      "slug": "qwen-studio-watermark",
+      "href": "/blog/pruna-qwen-image-2-1-remove-object-lora",
+      "anchor": "the Pruna Qwen object-removal LoRA",
+      "retain": false
+    },
+    {
+      "slug": "reddit-ai-info-label-ads",
+      "href": "/blog/facebook-ai-info-label",
+      "anchor": "what the Facebook AI Info label means",
+      "retain": false
+    },
+    {
+      "slug": "reddit-ai-info-label-ads",
+      "href": "/blog/google-synthid-detector",
+      "anchor": "checking AI provenance with Google’s SynthID Detector",
+      "retain": false
+    },
+    {
+      "slug": "remove-captions-from-instagram-reels",
+      "href": "/remove-subtitle-from-video",
+      "anchor": "burned-in subtitle removal",
+      "retain": false
+    },
+    {
+      "slug": "remove-captions-from-instagram-reels",
+      "href": "/blog/do-watermarks-affect-instagram-reels-reach",
+      "anchor": "how watermarks affect Instagram Reels reach",
+      "retain": false
+    },
+    {
+      "slug": "remove-filter-from-facebook-photo",
+      "href": "/blog/find-original-facebook-photo-video",
+      "anchor": "finding the original Facebook photo or video",
+      "retain": false
+    },
+    {
+      "slug": "remove-filter-from-facebook-photo",
+      "href": "/blog/remove-objects-from-photos-on-iphone",
+      "anchor": "removing an object from an iPhone photo",
+      "retain": false
+    },
+    {
+      "slug": "remove-gamma-watermark-google-slides",
+      "href": "/blog/export-gamma-to-google-slide",
+      "anchor": "exporting Gamma to Google Slides",
+      "retain": false
+    },
+    {
+      "slug": "remove-gamma-watermark-google-slides",
+      "href": "/blog/remove-gamma-watermark-powerpoint",
+      "anchor": "handling a Gamma watermark in PowerPoint",
+      "retain": false
+    },
+    {
+      "slug": "remove-gamma-watermark-keynote",
+      "href": "/blog/remove-gamma-watermark-powerpoint",
+      "anchor": "handling a Gamma watermark in PowerPoint",
+      "retain": false
+    },
+    {
+      "slug": "remove-gamma-watermark-keynote",
+      "href": "/blog/remove-gamma-watermark-pdf",
+      "anchor": "handling a Gamma watermark in a PDF",
+      "retain": false
+    },
+    {
+      "slug": "remove-gamma-watermark-pdf",
+      "href": "/pdf-watermark-remover",
+      "anchor": "PDF watermark editing options",
+      "retain": true
+    },
+    {
+      "slug": "remove-gamma-watermark-pdf",
+      "href": "/blog/remove-gamma-watermark-powerpoint",
+      "anchor": "handling a Gamma watermark in PowerPoint",
+      "retain": false
+    },
+    {
+      "slug": "remove-gamma-watermark-powerpoint",
+      "href": "/blog/gamma-to-ppt-converter",
+      "anchor": "converting Gamma to PowerPoint",
+      "retain": false
+    },
+    {
+      "slug": "remove-gamma-watermark-powerpoint",
+      "href": "/blog/remove-gamma-watermark-pdf",
+      "anchor": "handling a Gamma watermark in a PDF",
+      "retain": false
+    },
+    {
+      "slug": "remove-hardcoded-subtitles-from-video",
+      "href": "/remove-subtitle-from-video",
+      "anchor": "burned-in subtitle removal",
+      "retain": false
+    },
+    {
+      "slug": "remove-hardcoded-subtitles-from-video",
+      "href": "/blog/vmake-subtitle-remover-review",
+      "anchor": "Vmake’s burned-in subtitle workflow",
+      "retain": false
+    },
+    {
+      "slug": "remove-kling-4-0-watermark-after-export",
+      "href": "/kling-watermark-remover",
+      "anchor": "Kling watermark options for images and video frames",
+      "retain": false
+    },
+    {
+      "slug": "remove-kling-4-0-watermark-after-export",
+      "href": "/blog/remove-moving-watermark-from-video",
+      "anchor": "dealing with a moving watermark without flicker",
+      "retain": false
+    },
+    {
+      "slug": "remove-moving-watermark-from-video",
+      "href": "/remove-logo-from-video",
+      "anchor": "video logo removal",
+      "retain": false
+    },
+    {
+      "slug": "remove-moving-watermark-from-video",
+      "href": "/blog/how-to-remove-timestamp-from-video",
+      "anchor": "removing a fixed timestamp from video",
+      "retain": false
+    },
+    {
+      "slug": "remove-name-from-facebook-reel",
+      "href": "/remove-text-from-video",
+      "anchor": "fixed text removal from an authorized video",
+      "retain": false
+    },
+    {
+      "slug": "remove-name-from-facebook-reel",
+      "href": "/blog/remove-watermark-from-facebook-reels",
+      "anchor": "handling a watermark in an authorized Facebook Reel",
+      "retain": false
+    },
+    {
+      "slug": "remove-objects-from-photos-on-iphone",
+      "href": "/blog/fix-shadows-after-ai-object-removal",
+      "anchor": "fixing shadows after AI object removal",
+      "retain": false
+    },
+    {
+      "slug": "remove-objects-from-photos-on-iphone",
+      "href": "/blog/best-watermark-remover-apps-iphone",
+      "anchor": "iPhone watermark remover apps",
+      "retain": false
+    },
+    {
+      "slug": "remove-text-from-product-video",
+      "href": "/remove-text-from-video",
+      "anchor": "WatermarkGemini’s video text remover",
+      "retain": false
+    },
+    {
+      "slug": "remove-text-from-product-video",
+      "href": "/blog/fix-ai-video-garbled-text",
+      "anchor": "fixing garbled text in AI video",
+      "retain": false
+    },
+    {
+      "slug": "remove-watermark-from-facebook-reels",
+      "href": "/facebook-watermark-remover",
+      "anchor": "Facebook Reels watermark options",
+      "retain": false
+    },
+    {
+      "slug": "remove-watermark-from-facebook-reels",
+      "href": "/blog/remove-name-from-facebook-reel",
+      "anchor": "handling a baked-in username on a Facebook Reel",
+      "retain": false
+    },
+    {
+      "slug": "remove-watermark-in-photoshop",
+      "href": "/remove-logo-from-image",
+      "anchor": "WatermarkGemini’s image logo remover",
+      "retain": false
+    },
+    {
+      "slug": "remove-watermark-in-photoshop",
+      "href": "/blog/how-to-remove-photographer-watermark",
+      "anchor": "checking permission before editing a photographer’s watermark",
+      "retain": false
+    },
+    {
+      "slug": "seedream-5-5-watermark",
+      "href": "/blog/qwen-studio-watermark",
+      "anchor": "Qwen Studio’s export and watermark options",
+      "retain": false
+    },
+    {
+      "slug": "seedream-5-5-watermark",
+      "href": "/blog/pixeldojo-watermark",
+      "anchor": "PixelDojo watermark and export options",
+      "retain": false
+    },
+    {
+      "slug": "unwatermark-ai-alternatives",
+      "href": "/blog/dewatermark-ai-vs-unwatermark-ai",
+      "anchor": "DeWatermark AI vs Unwatermark AI",
+      "retain": false
+    },
+    {
+      "slug": "unwatermark-ai-alternatives",
+      "href": "/video-watermark-remover",
+      "anchor": "WatermarkGemini’s Video Watermark Remover",
+      "retain": true
+    },
+    {
+      "slug": "vmake-subtitle-remover-review",
+      "href": "/remove-subtitle-from-video",
+      "anchor": "burned-in subtitle removal",
+      "retain": false
+    },
+    {
+      "slug": "vmake-subtitle-remover-review",
+      "href": "/blog/remove-hardcoded-subtitles-from-video",
+      "anchor": "removing hardcoded subtitles from an authorized video",
+      "retain": true
+    },
+    {
+      "slug": "vmake-watermark-remover-alternatives",
+      "href": "/remove-logo-from-video",
+      "anchor": "video logo removal",
+      "retain": false
+    },
+    {
+      "slug": "vmake-watermark-remover-alternatives",
+      "href": "/blog/media-io-watermark-remover-alternatives",
+      "anchor": "Media.io watermark remover alternatives",
+      "retain": false
+    },
+    {
+      "slug": "watermarkremover-io-vs-cleanup-pictures",
+      "href": "/blog/cleanup-pictures-alternatives",
+      "anchor": "Cleanup.pictures alternatives",
+      "retain": false
+    },
+    {
+      "slug": "watermarkremover-io-vs-cleanup-pictures",
+      "href": "/remove-object",
+      "anchor": "WatermarkGemini’s Object Remover",
+      "retain": true
+    }
+  ]
+}

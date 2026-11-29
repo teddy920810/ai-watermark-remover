@@ -1,0 +1,16 @@
+---
+import type { Breadcrumb } from '../lib/content/seo-schema';
+interface Props { items: readonly Breadcrumb[] }
+const { items } = Astro.props;
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>{items.map((item, index) => <li>{index > 0 && <span class="breadcrumb-separator" aria-hidden="true">›</span>}<a href={item.path} aria-current={index === items.length - 1 ? 'page' : undefined}>{item.name}</a></li>)}</ol>
+</nav>
+<style>
+  .breadcrumbs { max-width: 1240px; margin: 20px auto 0; padding: 0 24px; font-size: 13px; line-height: 1.6; }
+  .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 4px 10px; list-style: none; margin: 0; padding: 0; }
+  .breadcrumbs li { display: inline-flex; gap: 10px; min-width: 0; overflow-wrap: anywhere; }
+  .breadcrumbs a { color: inherit; text-underline-offset: 3px; }
+  .breadcrumb-separator { opacity: .6; }
+  .breadcrumbs a[aria-current] { text-decoration: none; }
+</style>

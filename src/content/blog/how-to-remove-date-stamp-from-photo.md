@@ -23,6 +23,8 @@ A bright orange date in the corner of a family picture or an old camera photo ca
 
 The best approach depends on your device and what sits behind the digits. Below, you'll learn how to **remove a date stamp from a photo** online, on iPhone or Android, and with desktop editing software—plus what to do if the repair looks blurry.
 
+See also [removing a Samsung camera watermark from an owned photo](https://www.watermarkgemini.com/blog/how-to-remove-samsung-watermark-from-photos).
+
 **Quick answer:** For a stamp on an empty border, crop the narrow edge. To keep the full picture, try a browser-based image cleanup tool such as [WatermarkGemini](https://www.watermarkgemini.com/), a supported phone's object-removal feature, or Photoshop/GIMP. Always edit a copy: removing a visible date stamp reconstructs or replaces pixels rather than retrieving the original scene underneath.
 
 ## First, Check: Is It a Visible Date Stamp or Photo Metadata?
@@ -125,6 +127,8 @@ If your version of Google Photos offers **Magic Eraser** or a comparable Erase o
 4. Inspect the repaired background and choose **Save as copy** when available.
 
 Tool availability and the menu layout depend on the device and app version. Google's current [Android photo-editing guidance](https://support.google.com/photos/answer/6128850?co=GENIE.Platform%3DAndroid&hl=en) describes the object-erasing workflow. Google Photos also offers object-removal editing on supported iPhones, making it a possible alternative when Apple Clean Up is unavailable.
+
+See also [removing an object from an iPhone photo](https://www.watermarkgemini.com/blog/remove-objects-from-photos-on-iphone).
 
 **When mobile cleanup is not enough:** If the numbers overlap a face, a sharp building edge, or a repeated pattern, use a desktop editor with finer sampling control.
 

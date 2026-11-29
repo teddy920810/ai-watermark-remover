@@ -50,6 +50,8 @@ Google’s Flow help currently describes a daily free credit allowance for eligi
 
 The same official documentation provides a visible-watermark toggle through the profile menu, with important exceptions. In India, South Korea, and Vietnam, the documented rules automatically apply a visible watermark unless the specified qualifying Ultra plan is used. Check the current help page and the options actually available in your account before treating Flow as a free unbranded-export solution.
 
+See also [Seedream export options for visible watermarks](https://www.watermarkgemini.com/blog/seedream-5-5-watermark).
+
 Google says supported generated outputs carry invisible SynthID. Turning off visible branding does not remove that signal. Choose Flow when its project workflow suits you and the regional conditions allow the export you need. Do not promise a client a watermark-free deliverable based only on seeing free credits in the account.
 
 ## 3\. Wan2.2: local control for text and image animation
@@ -99,6 +101,8 @@ Mochi is most useful here as a separate model family with a straightforward text
 ## How to choose and verify a genuinely usable free export
 
 Start with your constraint. If you need a browser tool today, test a short download from Upsampler or an eligible Flow account. If you need repeated local experimentation and already own suitable hardware, compare the downloadable routes. A free model running on a rented GPU is a paid workflow in practical budgeting terms.
+
+See also [free video editors without watermarks](https://www.watermarkgemini.com/blog/best-free-video-editors-without-watermark).
 
 1.  Define one shot: subject, action, framing, and approximate duration. Avoid asking one short clip to perform several scene changes.
 2.  Check the exact access route, free allowance, model terms, and visible-watermark setting before generating.

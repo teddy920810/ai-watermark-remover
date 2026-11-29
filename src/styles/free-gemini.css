@@ -1,10 +1,5 @@
 .free-gemini { min-height: 100vh; background: #fff; color: var(--ink); }
-.gemini-header { min-height: 72px; padding: 16px max(48px, calc((100vw - 1280px) / 2)); display: flex; align-items: center; gap: 28px; border-bottom: 1px solid var(--line); }
-.gemini-header .brand { font-size: 19px; }
-.gemini-tool-label { padding-left: 28px; border-left: 1px solid var(--line); font-size: 14px; font-weight: 650; color: #47546d; }
-.gemini-account { margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: 13px; }
-.gemini-account button, .gemini-text-button { border: 0; padding: 8px 0; color: var(--muted); background: transparent; cursor: pointer; }
-.gemini-avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--brand-blue-text); background: var(--brand-soft); font-weight: 750; }
+.gemini-text-button { border: 0; padding: 8px 0; color: var(--muted); background: transparent; cursor: pointer; }
 .gemini-main { max-width: 1376px; margin: 0 auto; padding: 48px 48px 40px; }
 .gemini-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 28px; margin-bottom: 30px; }
 .gemini-heading h1 { margin: 0 0 12px; font-family: var(--font-display); font-size: clamp(28px, 4.8vw, 46px); letter-spacing: -.05em; line-height: 1.2; font-weight: 800; }
@@ -31,7 +26,17 @@
 .gemini-assurances span + span { border-left: 1px solid var(--line); padding-left: 28px; }
 .gemini-paid { padding: 18px 0 0; text-align: center; border-top: 1px solid var(--line); color: var(--muted); }
 .gemini-paid p { margin: 0; font-size: 14px; }
-.gemini-paid button { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent; color: var(--brand-blue-text); font-size: inherit; cursor: pointer; }
+.gemini-paid-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; margin-left: 6px; padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: 9px; background: #fff; color: var(--brand-blue-text); font-size: 13px; font-weight: 700; cursor: pointer; }
+.gemini-paid-button:hover:not(:disabled) { border-color: var(--brand-blue); background: var(--brand-soft); }
+.gemini-paid-button.is-prominent { min-height: 42px; padding: 8px 18px; border-color: #b7cef9; background: var(--brand-soft); color: var(--brand-blue-text); }
+.gemini-paid-button:disabled { opacity: .55; cursor: not-allowed; }
+.gemini-image-compare-wrap { display: grid; gap: 10px; }
+.gemini-zoom { display: inline-flex; align-items: center; gap: 6px; justify-self: end; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 12px; font-variant-numeric: tabular-nums; }
+.gemini-zoom button { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; min-height: 30px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.gemini-zoom button:hover { background: var(--brand-soft); color: var(--brand-blue-text); }
+.gemini-zoom span { min-width: 40px; text-align: center; color: var(--muted); font-weight: 600; }
+.gemini-image-scroll { overflow: auto; max-height: 75dvh; border-radius: 12px; }
+.gemini-image-frame { margin: 0 auto; }
 .gemini-paid small { display: block; margin-top: 7px; font-size: 12px; }
 .gemini-intake { min-height: 360px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 20px; gap: 16px; border: 1px dashed var(--line-strong); border-radius: 16px; background: var(--brand-soft); text-align: center; }
 .gemini-intake h2 { margin: 0; font-size: 22px; }
@@ -54,11 +59,6 @@
 .gemini-open-source pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 @keyframes gemini-spin { to { transform: rotate(360deg); } }
 @media (max-width: 700px) {
-  .gemini-header { padding: 16px 20px; min-height: 76px; gap: 10px; }
-  .gemini-header .brand { font-size: 15px; gap: 8px; }
-  .gemini-header .brand-logo { width: 30px; height: 30px; }
-  .gemini-tool-label { display: none; }
-  .gemini-account { gap: 6px; font-size: 12px; }
   .gemini-main { padding: 32px 20px; }
   .gemini-heading { flex-direction: column; gap: 22px; margin-bottom: 25px; }
   .gemini-actions, .gemini-actions .button { width: 100%; }
@@ -74,5 +74,4 @@
   .gemini-assurances span + span { border: 0; padding-left: 0; }
   .gemini-intake { min-height: 330px; }
 }
-@media (max-width: 360px) { .gemini-header { padding: 16px; gap: 8px; } .gemini-header .brand { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .gemini-spinner { animation: none; } }

@@ -123,6 +123,8 @@ When the layout changes, inspect the affected layers and time range before incre
 
 *CapCut’s desktop help illustration identifies the cache-size control in settings.*
 
+See also [CapCut AI voiceover watermark troubleshooting](https://www.watermarkgemini.com/blog/capcut-ai-voice-watermark).
+
 [CapCut — image source](https://www.capcut.com/help/editing-not-match-displayed)
 
 Save the project and confirm that you can reopen it. CapCut's help describes a cache control under **Settings > Draft > Clear Cache**, with a small trash icon beside the cache size in its illustrated version. Use the cache control offered in your current version, rather than deleting project folders manually.
@@ -148,6 +150,8 @@ Use a cache-clearing option carefully. Clearing cache and clearing app data are 
 After you fix sharpness, color, and timing, a separate issue may remain: your own old review stamp on a finished tutorial, or a fixed obsolete production label on an archived product clip. If you cannot return to the source layer, [WatermarkGemini's video workflow](https://www.watermarkgemini.com/video-watermark-remover) can be relevant to that visible overlay.
 
 Use it after the export mismatch is resolved. It does not repair bitrate, HDR interpretation, missing CapCut effects, or synchronization errors.
+
+For this workflow, see [WatermarkGemini’s video text remover](https://www.watermarkgemini.com/remove-text-from-video).
 
 ### WatermarkGemini capabilities for this cleanup stage
 

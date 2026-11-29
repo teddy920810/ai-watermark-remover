@@ -18,6 +18,8 @@ Trying to remove an iStock watermark from an image? The right solution depends o
 
 For an iStock stock-photo preview, download the properly licensed, watermark-free original instead of editing the preview. If a visible overlay remains on an image you own or have explicit permission to modify, an online cleanup tool can help—but it cannot grant a stock-photo license or recover details that were never in the preview.
 
+See also [Shutterstock licensing and watermark options](https://www.watermarkgemini.com/blog/how-to-remove-shutterstock-watermark).
+
 ## Quick Answer: Two Ways to Get a Clean Image
 
 - Need a usable iStock photo? Locate its asset page, choose the appropriate license, and download the original without the preview watermark. Already paid? Check the purchasing account’s download history.
@@ -121,6 +123,8 @@ If the repaired region is important to accuracy—such as a product specificatio
 ## Other Options for Images You Are Allowed to Edit
 
 Desktop editors such as Adobe Photoshop can provide more targeted manual control for a small leftover stamp on your own image or a licensed creative asset. A healing or cloning tool may help with simple backgrounds, while generative filling can introduce artifacts on intricate subjects. Cropping is sometimes acceptable for an edge overlay, but can destroy the composition and does not resolve stock-image licensing. For an iStock preview, obtaining the licensed original remains the more reliable choice.
+
+See also [Adobe Stock licensing and watermark options](https://www.watermarkgemini.com/blog/how-to-remove-adobe-stock-watermark).
 
 ![Illustrative scene: An image editor examining fine detail around the eye in a portrait. Not a screenshot of the named software or evidence of a completed product test.](/uploads/how-to-remove-istock-watermark/image9.jpeg)
 

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { authClient } from '../auth/auth-client';
-import { createPaymentCallbacks, formatPrice, loadPayPalSDK, orderCheckoutStatus, PaymentRequestError, paymentRequest, recoverPaymentOrder, safeReturnPath, type CheckoutStatus, type PaymentCatalog, type PaymentOrder, type PayPalButtons } from './payment-client';
+import { startGooglePopupSignIn } from '../../lib/client/auth-completion';
+import { createPaymentCallbacks, formatPrice, loadPayPalSDK, orderCheckoutStatus, PaymentRequestError, paymentRequest, recoverPaymentOrder, safeReturnPath, videoWorkspaceReturnLabel, type CheckoutStatus, type PaymentCatalog, type PaymentOrder, type PayPalButtons } from './payment-client';
 import { canResolveAttempt, parsePaymentAttempt, paymentAccountId, type PaymentAttempt } from './payment-attempt';
 import { selectCheckoutSku } from './checkout-selection';
 
@@ -17,7 +18,8 @@ const labels: Record<string, string> = {
   refunded: 'Refunded', review: 'Needs review', reversed: 'Reversed', disputed: 'Under review',
 };
 export default function CreditCheckout({ initialCatalog, initialSku, initialReturnTo }: { initialCatalog?: PaymentCatalog; initialSku?: string; initialReturnTo?: string } = {}) {
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session, isPending, refetch } = authClient.useSession();
+  const authStopRef = useRef<(() => void) | null>(null);
   const [catalog, setCatalog] = useState<PaymentCatalog | null>(initialCatalog ?? null);
   const [catalogConfirmed, setCatalogConfirmed] = useState(false);
   const userId = paymentAccountId(session?.user);
@@ -28,6 +30,7 @@ export default function CreditCheckout({ initialCatalog, initialSku, initialRetu
   const [order, setOrder] = useState<PaymentOrder | null>(null);
   const [status, setStatus] = useState<CheckoutStatus>('idle');
   const [checking, setChecking] = useState(false);
+  const [checkingOrderId, setCheckingOrderId] = useState<string | null>(null);
   const [signingIn, setSigningIn] = useState(false);
   const [generation, setGeneration] = useState(0);
   const [returnTo, setReturnTo] = useState(safeReturnPath(initialReturnTo ?? null));
@@ -181,10 +184,20 @@ export default function CreditCheckout({ initialCatalog, initialSku, initialRetu
     };
   }, [catalog, catalogConfirmed, generation, refreshPaymentViews, resolveActiveAttempt, restoredUserId, saveActiveAttempt, showOrder, sku, storagePrefix, userId]);
 
+  useEffect(() => () => authStopRef.current?.(), []);
+
   async function signIn() {
+    authStopRef.current?.();
     setSigningIn(true);
     try {
-      await authClient.signIn.social({ provider: 'google', callbackURL: window.location.href });
+      const { cancel } = await startGooglePopupSignIn({
+        authClient,
+        onConfirmed: async () => {
+          await refetch();
+          refreshPaymentViews();
+        },
+      });
+      authStopRef.current = cancel;
     } catch { setStatus('error'); } finally { setSigningIn(false); }
   }
 
@@ -192,6 +205,7 @@ export default function CreditCheckout({ initialCatalog, initialSku, initialRetu
     if (checking || (activeAttemptRef.current && activeAttemptRef.current.orderId !== id)) return;
     const accountId = userId;
     setChecking(true);
+    setCheckingOrderId(id);
     setStatus('confirming');
     const known = orders.find((item) => item.id === id);
     if (known) showOrder(known);
@@ -208,7 +222,7 @@ export default function CreditCheckout({ initialCatalog, initialSku, initialRetu
       if (accountId !== currentAccountId.current) return;
       if (activeAttemptRef.current && activeAttemptRef.current.orderId !== id) return;
       setStatus(error instanceof PaymentRequestError && error.status === 422 && error.code ? (error.code === 'ORDER_NOT_APPROVED' ? 'unpaid' : 'error') : 'confirming');
-    } finally { setChecking(false); }
+    } finally { setChecking(false); setCheckingOrderId(null); }
   }
 
   async function recoverCheckout() {
@@ -282,7 +296,7 @@ export default function CreditCheckout({ initialCatalog, initialSku, initialRetu
       </section> : null}
       {status === 'fulfilled' && order ? <section className="payment-outcome" role="status">
         <h2>Your credits have arrived</h2><p>{order.credits.toLocaleString('en-US')} {catalog?.universalCredits ? 'Credits' : 'image credits'} were added. Order: <code>{order.id}</code></p>
-        <a className="button button-primary" href={returnTo}>Return to image tools</a>
+        <a className="button button-primary" href={returnTo}>{videoWorkspaceReturnLabel(returnTo) ?? 'Return to image tools'}</a>
         <button className="button button-ghost" type="button" onClick={resetCheckout}>Make another purchase</button>
       </section> : null}
       {status === 'review' && order ? <section className="payment-outcome" role="status">
@@ -292,7 +306,7 @@ export default function CreditCheckout({ initialCatalog, initialSku, initialRetu
       <section className="payment-history" id="orders" aria-labelledby="payment-orders-heading">
         <div className="payment-history-heading"><h2 id="payment-orders-heading">Your orders</h2>{userId ? <button type="button" className="button button-ghost" onClick={() => loadOrders(true)} disabled={busy || checking || activeAttempt !== null}>Refresh orders</button> : null}</div>
         {isPending ? <p role="status">Checking sign-in…</p> : !userId ? <p>Sign in to see purchases for your account.</p> : ordersError ? <p role="alert">Your order history could not load. Refresh it before making another purchase.</p> : orders.length === 0 ? <p>No purchases yet.</p> : <div className="payment-table-wrap"><table><thead><tr><th scope="col">Order</th><th scope="col">Credits</th><th scope="col">Total</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead><tbody>{orders.map((item) => <tr key={item.id}>
-          <td><code>{item.id}</code><small>{new Date(item.createdAt).toLocaleDateString()}</small></td><td>{item.credits}</td><td>{formatPrice(item.amountCents, item.currency)}</td><td>{labels[item.status] ?? 'Needs review'}</td><td><button type="button" disabled={busy || checking || activeAttempt !== null} onClick={() => checkOrder(item.id)}>Check order</button></td>
+          <td><code>{item.id}</code><small>{new Date(item.createdAt).toLocaleDateString()}</small></td><td>{item.credits}</td><td>{formatPrice(item.amountCents, item.currency)}</td><td>{labels[item.status] ?? 'Needs review'}</td><td><button type="button" disabled={busy || checking || activeAttempt !== null} onClick={() => checkOrder(item.id)}>{checkingOrderId === item.id ? 'Checking…' : 'Check order'}</button></td>
         </tr>)}</tbody></table></div>}
       </section>
     </div>

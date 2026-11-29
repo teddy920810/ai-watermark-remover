@@ -1,7 +1,7 @@
 ---
 slug: remove-objects-from-photos-on-iphone
 title: How to Remove Objects from Photos on iPhone
-seoTitle: How to Remove Objects from Photos on iPhone
+seoTitle: "How to Remove Objects from Photos on iPhone: Using Apple Clean Up"
 description: Remove objects from iPhone photos with Clean Up or a browser
   editor. Check iPhone 15, 13, and 17e compatibility, save copies, and fix poor
   fills.
@@ -59,6 +59,8 @@ Use this route for a background passerby, a small bin beside a wall, or another 
 4.  Inspect the new background before making another edit. If the fill bends a line or copies the wrong texture, undo that attempt and adjust the target rather than hiding the flaw with more strokes.
 5.  Remove a remaining shadow or reflection only if it belongs to the distraction and should also disappear. Treat it as a separate visual decision; not every nearby dark shape belongs to the removed object.
 6.  Tap Done when the edit is acceptable. Review the saved image in your library and preserve the original through a duplicate or Photos' available reversion controls.
+
+See also [fixing shadows after AI object removal](https://www.watermarkgemini.com/blog/fix-shadows-after-ai-object-removal).
 
 Apple warns that brushing over a person's face may create a pixelated blur. If that happens, do not assume the tool has failed to download. You may have triggered face treatment rather than background reconstruction. Undo and select the appropriate whole distraction where permitted, or choose a different composition.
 
@@ -126,6 +128,8 @@ Clean Up does not require a separate retouching subscription on supported device
 
 No. The feature requires supported Apple Intelligence hardware and availability conditions. An iOS update alone does not add it to an iPhone 13 or standard iPhone 15.
 
+See also [iPhone watermark remover apps](https://www.watermarkgemini.com/blog/best-watermark-remover-apps-iphone).
+
 ### Can I erase an object without installing another app
 
 Yes. Use Photos Clean Up on a supported phone, or a compatible browser editor. The browser option may still require an account and server processing.
@@ -140,7 +144,7 @@ Use Clean Up when your iPhone supports it and the repair looks natural. When har
 
 ## Sources
 
-[Apple — Use Apple Intelligence in Photos on iPhone](https://support.apple.com/en-mide/guide/iphone/iphf7de217f0/ios)
+[Apple — Clean up, extend, and reframe photos on iPhone](https://support.apple.com/en-om/guide/iphone/xy0grrlxue5w/27/ios/27)
 
 [AT&T — iPhone 17e Using the Clean Up tool](https://www.att.com/device-support/article/142334/apple/iphone-17-e/)
 

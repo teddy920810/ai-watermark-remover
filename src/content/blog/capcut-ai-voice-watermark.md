@@ -25,6 +25,8 @@ Start with the editable project whenever it is available. Use a saved-file clean
 
 Play the exported file in a separate player, then compare the same moment in your CapCut timeline. Pause on the mark, mute playback, and inspect the last few seconds separately. These checks help establish whether the issue is visual, audible, or attached by the app showing the video.
 
+See also [fixing a CapCut export that looks different from the preview](https://www.watermarkgemini.com/blog/capcut-export-not-matching-preview).
+
 | **What you notice** | **Likely category to investigate** | **First action** |
 | --- | --- | --- |
 | A CapCut ending after the main content | Template or outro segment | Inspect the final timeline clip |
@@ -116,6 +118,8 @@ Reject a result that flickers, distorts meaningful content, or changes audio. Do
 [CapCut — image source](https://www.capcut.com/help/text-to-speech-feature)
 
 The phrase “CapCut watermark voice” can also mean an audio signature someone intentionally added. A spoken creator name or sound effect is audible content; an invisible audio watermark is a different mechanism that cannot be confirmed just by listening.
+
+For this workflow, see [CapCut watermark troubleshooting](https://www.watermarkgemini.com/capcut-watermark-remover).
 
 To isolate an audible problem, duplicate the project and play one audio source at a time. Compare the AI voice clip, background music, imported effects, and any template audio. If the extra phrase exists only in one source, you have narrowed the investigation without changing unrelated tracks.
 

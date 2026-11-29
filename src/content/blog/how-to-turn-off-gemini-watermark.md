@@ -22,6 +22,8 @@ Google introduced the Media Watermark setting in August 2026, giving Gemini Apps
 
 The key distinction is between a new creation and a file you already downloaded. The setting prevents new visible marks where available; it does not edit existing files or disable invisible provenance signals such as SynthID.
 
+See also [checking AI provenance with Google’s SynthID Detector](https://www.watermarkgemini.com/blog/google-synthid-detector).
+
 ## Quick Answer: How to Turn Off Gemini Watermark
 
 Open [Gemini Apps](https://gemini.google.com/), go to **Settings > Media Watermark > Off**, and generate a new image to confirm the result. This controls visible marks on future Gemini Apps media—not watermarks on previously saved files.
@@ -145,6 +147,8 @@ Step 2. Check that the file is one JPG, JPEG, PNG, or WEBP image no larger than 
 Step 3. Open WatermarkGemini, upload the authorized image, and sign in with Google when the service asks you to process it.
 
 Step 4. Review the cost before starting. Then compare the original and returned JPG side by side. Inspect the cleaned area as well as nearby edges, texture, color, and important details.
+
+For an ordinary camera stamp on a separate still, see [removing a date stamp from an authorized photo](https://www.watermarkgemini.com/blog/how-to-remove-date-stamp-from-photo).
 
 Step 5. Download only if the result is acceptable for your permitted use. Keep the original and do not describe the download as provenance-free or as a replacement for the native Gemini Apps setting.
 

@@ -28,6 +28,8 @@ The right choice depends on **where the mark appears, whether it moves, and whet
 
 You can watch a Reel in Instagram without an obvious stamp, then find an Instagram logo and account name on the copy saved to your phone. That is expected: [Instagram’s download guidance](https://www.facebook.com/help/instagram/520831036611383) says downloaded Reels include an Instagram watermark, the creator’s username and audio attribution. Those elements help identify where the clip came from.
 
+See also [how watermarks affect Instagram Reels reach](https://www.watermarkgemini.com/blog/do-watermarks-affect-instagram-reels-reach).
+
 There are two different things people call an “Instagram watermark.” **An embedded watermark** is actually part of the downloaded video frames. **Instagram’s on-screen interface**—the like button, captions and share controls you see while browsing—is not necessarily baked into the video file. Open the download in your phone’s Photos or Gallery app before editing. If the mark appears there, hiding Instagram’s interface will not remove it.
 
 ![Downloaded Instagram Reel with a visible username watermark over a Santorini travel scene.](/uploads/how-to-remove-instagram-watermark-figure-2.jpg)
@@ -99,6 +101,8 @@ Search by the date you filmed or posted. Open the original project in your edito
 ## Method 3. Create Watermark-Free Reels with Meta Edits
 
 **Best for:** making a new clean version from your own footage, not repairing an old downloaded copy. Meta’s [Edits video editor](https://about.fb.com/news/2025/04/introducing-edits-streamlined-video-creation-app/) is available for mobile creators and, according to Meta, lets users export to other platforms with **no added watermark**. Its app-store listing also advertises watermark-free exports.
+
+See also [Instagram Edits vs CapCut for Reels](https://www.watermarkgemini.com/blog/instagram-edits-vs-capcut).
 
 ![Illustrative smartphone video editor showing a short Reel and editing timeline.](/uploads/how-to-remove-instagram-watermark-figure-11.jpg)
 

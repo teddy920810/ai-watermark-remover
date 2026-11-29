@@ -91,9 +91,13 @@ The original JPG or other supported image may contain a camera model, exposure, 
 
 A plausible camera name is not a certificate of authenticity: EXIF fields can be edited and some AI images can contain camera-like metadata. Conversely, sharing, screenshots and file conversions often erase legitimate metadata. Use it to corroborate the source, not to make a verdict alone.
 
+See also [checking and removing image metadata](https://www.watermarkgemini.com/blog/how-to-remove-metadata-from-image).
+
 ## 3\. Check for Google AI Signals with Gemini and SynthID
 
 Google’s Gemini verification tools can examine supported media for SynthID, an invisible watermark associated with Google AI generation or editing. Gemini also supports Content Credentials checks on specified platforms, but the SynthID capability available in Gemini is not a universal detector for images from every AI provider.
+
+See also [checking AI provenance with Google’s SynthID Detector](https://www.watermarkgemini.com/blog/google-synthid-detector).
 
 ![Illustrative scene: An illustrative provenance verification screen with a photo and file details. Not a screenshot of the named software or evidence of a completed product test.](/uploads/how-to-tell-if-photo-is-ai-generated/image5.jpeg)
 

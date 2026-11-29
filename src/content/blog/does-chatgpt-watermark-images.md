@@ -40,7 +40,11 @@ The phrase "ChatGPT watermark" is doing too much work in most searches. It can m
 
 If you are asking, "does ChatGPT generated images have watermark," the current answer is about provenance, not a guarantee that every image will display a visible OpenAI badge. OpenAI describes C2PA as metadata that can carry origin and history details. It describes SynthID as an invisible signal in the media itself that may survive some transformations better than metadata.
 
+See also [checking AI provenance with Google’s SynthID Detector](https://www.watermarkgemini.com/blog/google-synthid-detector).
+
 That distinction matters when you save, screenshot, crop, re-export, or share an image. A visible mark lives in the pixels. Metadata can be lost when a platform, editor, or conversion does not preserve it. An invisible watermark is intended as a separate provenance layer, but OpenAI still cautions that coverage can vary by product, model, export path, file type, and creation time.
+
+See also [GPT Image 2.6 watermarks and visible cleanup](https://www.watermarkgemini.com/blog/gpt-image-2-6-watermark).
 
 ## Part 2: How ChatGPT Image Provenance Works
 

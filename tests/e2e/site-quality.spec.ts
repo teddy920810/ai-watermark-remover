@@ -1,37 +1,41 @@
-import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { openPublicPage, testPublicAccessibility } from './support/public-page';
 
-async function openPublicPage(page: Page, path: string) {
-  // Public readiness is visible HTML plus the usable launcher, not dev-audit/analytics silence.
-  const response = await page.goto(path, { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('main')).toBeVisible();
-  await expect(page.locator('.site-header')).toBeVisible();
-  const launcher = page.getByTestId('media-launcher-file');
-  if (await launcher.count()) await expect(launcher).toBeEnabled();
-  await page.evaluate(() => document.fonts.ready);
-  return response;
-}
-
-test('ChatGPT landing modules keep source visuals and page-local actions without changing other pages', async ({ page }) => {
-  await page.goto('/chatgpt-watermark-remover');
-  await expect(page.locator('.landing-features-section .feature-item')).toHaveCount(3);
-  await expect(page.locator('.faq-list details')).toHaveCount(6);
+test('ChatGPT landing uses the shared Hero upload entry and keeps its images and requirements', async ({ page }) => {
+  await page.goto('/chatgpt-watermark-remover', { waitUntil: 'domcontentloaded' });
+  const hero = page.locator('#upload');
+  await expect(hero.locator('.hero-actions')).toHaveCount(0);
+  const upload = hero.getByRole('button', { name: 'Upload file', exact: true });
+  await expect(upload).toHaveCount(1);
+  await expect(hero.locator('#tool').getByRole('button', { name: 'Upload file', exact: true })).toBeEnabled();
+  const heroFileChooser = page.waitForEvent('filechooser');
+  await upload.click();
+  await (await heroFileChooser).setFiles([]);
+  await expect(page.locator('.landing-features-section .feature-item')).toHaveCount(4);
+  await expect(page.locator('.faq-list details')).toHaveCount(11);
   await expect(page.locator('.tool-landing > section')).toHaveCount(7);
   await expect(page.locator('.tool-landing > section').nth(3)).toHaveAttribute('id', 'image-requirements');
-  for (const image of await page.locator('.landing-features-section img').all()) {
-    await image.scrollIntoViewIfNeeded();
-    await expect(image).toHaveAttribute('src', /\/uploads\/chatgpt-feature-/);
-    await expect.poll(() => image.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  const comparisons = page.locator('.landing-features-section [data-pair="true"]');
+  await expect(comparisons).toHaveCount(4);
+  for (const comparison of await comparisons.all()) {
+    await comparison.scrollIntoViewIfNeeded();
+    await expect(comparison.locator('img')).toHaveCount(2);
+    for (const image of await comparison.locator('img').all()) {
+      await expect(image).toHaveAttribute('src', /\/uploads\/landing-20261121\/chatgpt-watermark-remover\/Feature_/);
+      await expect.poll(() => image.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    }
   }
-  await page.locator('.hero-actions').getByRole('link', { name: 'Review image requirements' }).click();
-  await expect(page).toHaveURL(/#image-requirements$/);
+  await expect(page.locator('#image-requirements')).toBeVisible();
   const footer = page.locator('.site-cta'); await footer.scrollIntoViewIfNeeded();
   const fileChooser = page.waitForEvent('filechooser');
-  await footer.getByRole('button', { name: 'Upload file', exact: true }).click();
+  await footer.getByRole('button', { name: 'Open Image Workspace', exact: true }).click();
   await (await fileChooser).setFiles([]);
-  await expect(page).toHaveURL(/\/chatgpt-watermark-remover#image-requirements$/);
-  await expect(page.locator('.site-cta h2')).toHaveText('Ready to Review an Authorized Image?');
+  await expect(page).toHaveURL(/\/chatgpt-watermark-remover$/);
+  await expect(page.locator('.site-cta h2')).toHaveText('Clean an Unwanted Visible Mark in Your Image');
+});
+
+test('standard tool landing keeps the shared footer CTA without a page-specific requirements section', async ({ page }) => {
   await page.goto('/remove-text-from-image');
   await expect(page.locator('#image-requirements')).toHaveCount(0);
   const textPage = JSON.parse(readFileSync(new URL('../../src/content/landing-pages/remove-text-from-image.json', import.meta.url), 'utf8'));
@@ -195,27 +199,7 @@ test('article navigation and related guides flank the story on desktop and stack
   await expect(page.locator('.article-layout')).toHaveCount(0);
 });
 
-test('all public content routes and 404 have one H1 and no serious accessibility violations', async ({ page, request }) => {
-  test.setTimeout(240_000);
-  const sitemap = await (await request.get('/sitemap.xml')).text();
-  const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
-  routes.push('/missing-page-for-404-check');
-
-  for (const route of routes) {
-    const response = await openPublicPage(page, route);
-    expect(response?.status(), `${route} should return its expected status`).toBe(route.includes('missing-page') ? 404 : 200);
-    await expect(page.locator('main')).toBeVisible();
-    await expect(page.locator('main h1'), `${route} should have exactly one content H1`).toHaveCount(1);
-    if (route.includes('missing-page')) {
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
-    }
-    const results = await new AxeBuilder({ page }).analyze();
-    expect(
-      results.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? '')),
-      `${route} should have no serious accessibility violations`,
-    ).toEqual([]);
-  }
-});
+testPublicAccessibility('even');
 
 test('Google tag emits a page_view collection request', async ({ page }) => {
   await page.route('**/g/collect**', (route) => route.fulfill({ status: 204 }));
@@ -248,6 +232,7 @@ test('homepage exposes the features and FAQ sections in CMS-managed order', asyn
 });
 
 test('homepage blueprint previews, CTA routes and motion controls work on desktop and mobile', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   let processingRequests = 0;
   await page.route('**/api/jobs', route => { processingRequests++; return route.abort(); });
   for (const width of [1920, 390]) {
@@ -331,9 +316,10 @@ test('homepage matches blueprint geometry and keeps mobile comparisons and activ
   expect(mobile.noteBottom).toBeLessThanOrEqual(mobile.trustTop);
 });
 
-test('homepage hero pairs drag and reset when samples switch while scenarios remain single images', async ({ page }) => {
+test('homepage hero pairs drag and reset when samples switch', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   const home = JSON.parse(readFileSync(new URL('../../src/content/homepage/home.json', import.meta.url), 'utf8'));
   await expect(page.locator('.illustration-note')).toHaveText('Illustrative comparisons — not tested product outputs. Actual results depend on your image.');
   const buttons = page.locator('[data-hero-sample]');
@@ -387,9 +373,7 @@ test('homepage hero pairs drag and reset when samples switch while scenarios rem
       }, position)).toBeLessThan(2);
     }
   }
-  await page.locator('[data-scenario-direction=next]:visible').click();
-  await expect(page.locator('[data-scenario-panel]:visible [data-image-display]')).toBeVisible();
-  await expect(page.locator('[data-scenario-panel]:visible input[type=range],.fixed-watermark,.home-demo-watermark')).toHaveCount(0);
+  await expect(page.locator('.fixed-watermark,.home-demo-watermark')).toHaveCount(0);
 });
 
 test('homepage reference controls, tools, highlighted headings, and guide lists work together', async ({ page }) => {
@@ -425,7 +409,7 @@ test('homepage CMS PNG and JPEG images load generated responsive WebP variants',
 
   for (let index = 0; index < await panels.count(); index += 1) {
     await results.getByRole('tab').nth(index).click();
-    const image = panels.nth(index).locator('img');
+    const image = panels.nth(index).locator('[data-image-side="before"] img');
     await image.scrollIntoViewIfNeeded();
     await expect(image.locator('xpath=..')).toHaveJSProperty('tagName', 'PICTURE');
     await expect(image.locator('xpath=..').locator('source[type="image/webp"]')).toHaveAttribute(
@@ -438,6 +422,7 @@ test('homepage CMS PNG and JPEG images load generated responsive WebP variants',
 });
 
 test('original missing content keeps its fallback and network failures use the site-wide placeholder', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   const content = JSON.parse(readFileSync(new URL('../../src/content/landing-pages/remove-logo-from-image.json', import.meta.url), 'utf8'));
   const items = content.features.items.filter((item: { enabled?: boolean }) => item.enabled !== false);
   const writes: string[] = [];

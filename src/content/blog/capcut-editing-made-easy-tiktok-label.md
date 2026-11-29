@@ -38,6 +38,8 @@ An ending clip is part of the video timeline. Deleting it changes the frames in 
 
 This distinction explains conflicting tutorials. One person may say “remove the CapCut watermark” and mean the final branded clip. Another may mean a small clickable link beneath a TikTok post. Their steps can both sound plausible while addressing different objects.
 
+See also [removing a CapCut watermark from your own export](https://www.watermarkgemini.com/blog/how-to-remove-capcut-watermark).
+
 Community reports describe CapCut-related TikTok labels and inconsistent experiences removing them. Those reports are useful evidence that users encounter the issue, but they are not official proof of a universal trigger, a guaranteed workaround, or a supported removal control. In particular, do not assume that stripping metadata, renaming a file, or changing export resolution will reliably stop the label.
 
 Keep the local master and your editable project. They let you investigate without repeatedly downloading compressed copies from a published post or destroying the only version of the edit.
@@ -100,6 +102,8 @@ For footage you own or are authorized to edit, a crop may be acceptable when the
 A clickable TikTok attribution must be handled in TikTok. If the problem is instead a visible mark burned into an authorized MP4 and the original CapCut project is unavailable, consider [WatermarkGemini’s general video watermark remover](https://www.watermarkgemini.com/video-watermark-remover). It processes video pixels; it does not delete TikTok’s clickable “Editing made easy” link or change CapCut export entitlements.
 
 For an archived tutorial, a fixed obsolete export label may be the only defect in an otherwise useful clip. For an authorized product demonstration, removing a stationary corner overlay may preserve more of the composition than cropping around it. Recover the original project first when possible, and retain any attribution your license requires.
+
+See also [handling watermarks on your own TikTok videos](https://www.watermarkgemini.com/blog/how-to-remove-watermark-tiktok).
 
 ### Features for an exported video
 

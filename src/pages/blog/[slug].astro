@@ -5,7 +5,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { sortBlogEntries } from '../../lib/content/entries';
 import { resolveBlogMetadata } from '../../lib/content/blog-metadata';
 import { resolveImageAlt } from '../../lib/content/image-metadata';
-import { buildArticleSchema } from '../../lib/content/seo-schema';
+import { buildArticleSchema, representativeArticleImage } from '../../lib/content/seo-schema';
 import { optimizeTrustedHtmlImages } from '../../lib/content/optimized-html-images';
 import { resolvePublicImageSource } from '../../lib/content/image-fallback';
 
@@ -29,6 +29,8 @@ if (!imageSettingsEntry) throw new Error('Image metadata CMS content is missing.
 const coverAlt = post.data.coverImage
   ? resolveImageAlt(post.data.coverImage, post.data.coverAlt, imageSettingsEntry.data.images, post.data.title)
   : undefined;
+const representativeImage = representativeArticleImage(post.data.coverImage, post.data.contentMode === 'html' ? post.data.bodyHtml ?? '' : post.body ?? '');
+const resolvedRepresentative = representativeImage ? resolvePublicImageSource(representativeImage) : undefined;
 const schema = buildArticleSchema({
   canonicalOrigin: siteEntry.data.canonicalOrigin,
   path: `/blog/${post.data.slug}`,
@@ -39,11 +41,12 @@ const schema = buildArticleSchema({
   author: metadata.author,
   publisherName: siteEntry.data.name,
   logo: resolvePublicImageSource(siteEntry.data.logo),
-  image: post.data.coverImage ? resolvePublicImageSource(post.data.coverImage) : undefined,
+  image: resolvedRepresentative === representativeImage ? resolvedRepresentative : undefined,
 });
+const breadcrumbs = [{ name: 'Home', path: '/' }, { name: 'Guides', path: '/blog' }, { name: post.data.title, path: `/blog/${post.data.slug}` }];
 const optimizedBodyHtml = post.data.bodyHtml ? optimizeTrustedHtmlImages(post.data.bodyHtml) : undefined;
 ---
-<SiteLayout title={metadata.title} description={post.data.description} image={post.data.coverImage} type="article" schema={schema}>
+<SiteLayout title={metadata.title} description={post.data.description} image={post.data.coverImage} type="article" schema={schema} breadcrumbs={breadcrumbs}>
   <header class="article-header"><div class="article-meta">{metadata.category} · {post.data.publishedAt} · {post.data.readTime} · {metadata.author}</div><h1>{post.data.title}</h1></header>
   <div class="article-layout">
     <aside class="article-toc">

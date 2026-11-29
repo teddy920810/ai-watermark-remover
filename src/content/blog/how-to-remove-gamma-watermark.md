@@ -104,6 +104,8 @@ A gamma PPT watermark remover is therefore an export fallback, not a replacement
 
 If your task is how to remove made with Gamma watermark in PPT, first check whether the badge remains a separate slide or master-layout object. If it does, remove only that object instead of flattening the presentation.
 
+See also [addressing the Made with Gamma watermark](https://www.watermarkgemini.com/blog/how-to-remove-made-with-gamma-watermark).
+
 For how to remove Gamma watermark in PowerPoint, Slide Master is the first place to inspect when the same badge repeats across many slides.
 
 The same source check applies to how to remove made with Gamma watermark in PowerPoint: preserve editable text, themes, links, and accessibility elements while changing only the branding object you are authorized to remove.
@@ -163,6 +165,8 @@ If no clean source exists and the still image is yours or authorized, a verified
 ***Figure 4. Imported-image workflow inside a Gamma deck.***
 
 > **Product boundary:** Use WatermarkGemini only for a separate still image you are allowed to edit. Do not present it as a Gamma presentation or PDF watermark remover.
+
+For this workflow, see [PDF watermark editing options](https://www.watermarkgemini.com/pdf-watermark-remover).
 
 ## Gamma AI Watermark Remover: Use WatermarkGemini for Images Inside a Gamma Deck
 

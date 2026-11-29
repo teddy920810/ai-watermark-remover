@@ -17,6 +17,8 @@ bodyHtml: <p></p>
 ---
 Start with GPT Image 2.6 Flare when rapid iteration is your priority. Start with Sunburst when the image has demanding detail, layout, or editing requirements. Both are image-generation and editing models, so the practical choice should come from how reliably each meets your brief at an acceptable total cost.
 
+See also [comparing GPT Image 2.6 and 2.5](https://www.watermarkgemini.com/blog/gpt-image-2-6-vs-2-5).
+
 OpenAI's prompting guide describes Flare as the smaller model for work where speed matters most and Sunburst as the base model for more detailed or precise edits. That is useful selection guidance, not a universal benchmark. A simple concept and a product photograph with exact printing can reasonably lead to different choices.
 
 ## Choose a model for the current stage
@@ -171,6 +173,8 @@ The documented options relevant to this stage include:
 Open the image remover, choose one supported JPG, PNG, or WebP, and inspect the preview. Sign in when required, select the available processing mode, and review the current operation cost. Process the image, compare the original and returned detail, then download a suitable result to your chosen folder.
 
 For the reference-photo scenario, compare features that later edits must preserve. For the final-artwork scenario, re-read text and inspect the repaired boundary at normal display size and closer zoom. If the mark remains or important details change, return to the clean source or use a more controlled edit.
+
+See also [fixing GPT Image 2.6 grain and noise](https://www.watermarkgemini.com/blog/fix-gpt-image-2-6-grain-noise).
 
 The returned image may be JPG and may flatten transparency. This route does not preserve SVG editability or process every frame of a GIF. It also does not establish removal of C2PA, SynthID, or other invisible provenance. Keep it limited to the visible still-image task for which you have permission.
 

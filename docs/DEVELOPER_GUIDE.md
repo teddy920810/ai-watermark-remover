@@ -31,9 +31,11 @@ Google 登录还需要：
 
 当前操作、协议、数据与文档权威入口见[当前架构](CURRENT_ARCHITECTURE.md)和[总索引](INDEX.md)。每次从已登记维护根目录启动，先运行`npm run project:check -- --read-only`；既有改动分类后用`--classified <本机JSON>`核对。路径登记使用本机环境/已有Codex registry，不写进产品运行依赖。
 
-Astro 负责静态内容和 v1 服务端 API；React 承接交互工作区。浏览器先请求预签名地址，再直接上传到私有 R2。六类处理共用 v1 报价、明确确认和独立 Worker，费用、PNG、选区与恢复规则见[图片操作规范](product/IMAGE_OPERATIONS.md)。旧上传、`/api/jobs` 与 JobService 在本地第三批退役，部署状态另见发布记录。
+Astro 负责静态内容和 v1 服务端 API；React 承接交互工作区。浏览器先请求预签名地址，再直接上传到私有 R2。六类处理共用 v1 报价、明确确认和独立 Worker，费用、PNG、选区与恢复规则见[图片操作规范](product/IMAGE_OPERATIONS.md)。旧上传、`/api/jobs` 与 JobService 在第三批退役。当前文件接入、推荐与购买返回见[文件入口](product/FILE_INTAKE.md)。
 
 新图片/视频工作区位于 `/app/image`、`/app/video`，使用 `/api/v1` 报价、任务和临时下载接口。非收费媒体检查和已确认任务由独立 Worker 执行，金融预留和耐久 outbox 在 PostgreSQL，媒体与权威任务状态在私有 R2。新账户与已审核升级的账户可使用统一 Credits；旧账户、旧单位和已接受任务继续兼容。仓库开关默认关闭，实际启用、逐账户转换和来源账本见 [Credits 合同](PROCESSING_CREDITS.md)与[发布记录](product/RELEASE_READINESS.md)。
+
+报价与余额刷新见[工作区合同](product/APP_WORKSPACE.md)，视频返回和本机文件恢复见[文件入口](product/FILE_INTAKE.md)。
 
 新处理配置见 [配置说明](product/PROCESSING_CONFIGURATION.md)，独立 Web 构建见 [部署目标](../apps/DEPLOYMENT_TARGETS.md)，Worker、R2 清理和真实验收见 [部署说明](product/WORKER_DEPLOYMENT.md)。新账号和再次登录的稳定归属见 [Google 账户身份](ACCOUNT_IDENTITY.md)。现行规范从 [总索引](INDEX.md) 进入；重构阶段与原始验收见 [重构台账](product/REFACTOR_LEDGER.md)，后续交付见 [发布记录](product/RELEASE_READINESS.md)。原 [T0–T11 TODO](product/IMPLEMENTATION_TODO.md) 为历史记录，不能继承其中预算或测试结果。
 
@@ -64,6 +66,18 @@ npm run db:migrate
 
 ## 内容模型
 
+页面实体、面包屑、博客动态分页描述、文章代表图及定价 Offer 的当前合同见 [SEO 实体与导航](SEO_SCHEMA.md)。CMS 使用现有字段；分页内容变动后描述与 ItemList 从当前文章切片生成。
+
+### 外链硬性要求
+
+所有页面中指向站外 HTTP/HTTPS 地址的 `<a>` 必须包含 `target="_blank"` 和 `rel="nofollow noopener"`；已有 `sponsored`、`ugc`、`noreferrer` 等关系标记继续保留。本站 canonical 主机及其 www/裸域等价形式属于站内链接；站内路径、锚点、mailto、tel、blob 和 data 链接不适用。该策略只作用于导航链接，不改图片、脚本、第三方初始化代码或 API 响应。
+
+组合构建、独立 Site/App 构建和本地开发均注册 `scripts/external-links.mjs`，由 Astro middleware 在 HTML 输出处自动补齐，覆盖 Markdown、CMS HTML、法律页及后续新增页面；静态页在构建时处理，按需页面在响应时处理。只修改链接的 target/rel 属性，CMS 原稿、链接地址、文案和图片无需迁移。
+
+每次构建都在 `astro:build:generated` 检查全部生成 HTML，外链属性缺失即构建失败；该门禁也覆盖内容发布所使用的独立 Site 构建，不依赖 CI 是否选择浏览器全量测试。现有必需 CI 和产物门禁保持不变。
+
+客户端后生成的外链也必须显式设置上述属性（例如 TikTok 解析结果），不能依赖服务端处理已返回的 HTML。新增或修改此类链接时，须通过浏览器用例检查最终 DOM、打开方式及适用的下载行为。`tests/e2e/external-links.spec.ts` 覆盖博客、法律页和免费工具的最终 HTML，并验证引用在新标签页打开且 `window.opener` 为空。HTML 策略和响应边界由对应单元测试保护，包含站内链接、API、Cookie、缓存头和原内容保持检查。
+
 法律正文位于 `src/content/legal/`，由受信任的 CMS/Git 编辑者经受保护发布流程维护。现有 Markdown 编译管线的 `safeLegalMarkdown` 仅约束该目录：拒绝原始 HTML，链接只接受 HTTPS、mailto、站内绝对路径及锚点；代码块和行内代码仍按文本显示。不要把内容 API 的 Blog/landing 校验当作法律页已受保护，也不要为法律文本引入可执行 MDX。
 
 所有 `SiteLayout` 的 JSON-LD 在最终 `set:html` 输出处使用 `serializeJsonLd`，将 JSON 中的 `<` 转为 `\u003c`，避免元数据提前结束 script 节点；解析后的字段值保持不变。新增 schema 继续通过这一共享边界，不直接拼接 JSON 或以 HTML 实体替代 JSON 转义。规则依据见 [Astro Markdown 插件](https://docs.astro.build/en/guides/markdown-content/#markdown-plugins)和 [HTML script 内容限制](https://html.spec.whatwg.org/multipage/scripting.html#restrictions-for-contents-of-script-elements)。
@@ -73,6 +87,7 @@ SEO 运营 Agent 的服务端入口与部署前置见 [内容 API](CONTENT_API.m
 正式 PayPal 图片 Credits 的配置、批次账本、退款来源和 Web/Worker 发布顺序见 [PayPal 发布说明](PAYPAL_LIVE_RELEASE.md)。启用前先执行新增支付迁移，再更新支持 `purchasedImageCredits` 的既有 Worker，最后开启 Web 的已购额度与新收款；不要把旧 Sandbox 身份切换或测试部署覆盖到当前正式架构。运行中的已接受任务按原预留金额结算；暂停新购买时保留已购额度开关与明确的操作费率。
 
 - 博客 schema：`src/content.config.ts`，文件位于 `src/content/blog/`。
+- Blog 索引按 CMS 的 `postsPerPage` 生成 `/blog` 与后续 `/blog/page/<n>` 静态页面。新旧页互相链接，每页使用自己的 canonical，草稿不进入归档，文章路径和现有字段保持。
 - 落地页 schema：同上，文件位于 `src/content/landing-pages/`。
 - CMS 表单：`.pages.yml`。
 
@@ -84,7 +99,7 @@ Pages CMS 上传的 PNG/JPG 会在 `prebuild` 阶段自动生成 480、768、120
 
 图片生成器将结果缓存在已被 Git 和部署上传忽略的 `.vercel/cache/optimized-images/`。缓存键包含原图字节的 SHA-256、实际宽度、resize/WebP 参数、生成器源码摘要、Sharp/底层编码库版本及平台架构；同名替换或编码合同升级会重新生成。每个缓存衍生图读取时核对 SHA-256，缺失、损坏或无效清单只重算受影响结果。每次构建都会重新写入当前所需的公开衍生图，并删除已无原图或不再需要的宽度；原图、内容 URL、alt 和编码默认值不变。日志分别报告编码、复用数量和图片阶段耗时，原有内容、响应图片和发布检查继续执行，无 CMS 字段迁移。
 
-该目录是可丢弃的构建缓存；移除后下次自动冷构建，历史缓存不自动清理。GitHub 在 `CI / verify` 的 full/ui 路径和独立 Site 构建中用固定 SHA 的官方 cache v6 action 分开恢复、保存；路径只包含公开图片衍生图及校验清单，不缓存凭据、原始业务数据或整个 `.vercel`。外层键隔离系统、架构、Node 主版本、锁文件/生成器版本和提交，前缀恢复历史结果后仍逐图验证内容；沿用 GitHub 的默认分支/PR 缓存可见性，不跨系统归档。缓存未命中或图片缓存缺损时冷构建；保留官方动作的错误处理，不设置忽略步骤失败，验证、产物上传和必需门禁照常执行。精确命中不重复上传未变缓存；同 SHA 作业重跑重新验证并替换同名产物，不能以旧产物冒充通过。
+该目录是可丢弃的构建缓存；移除后下次自动冷构建，历史缓存不自动清理。GitHub 的浏览器检查和独立 Site 构建用固定 SHA 的官方 cache v6 action 恢复图片缓存；全量路径由 E2E 第一分片保存缓存。路径只包含公开图片衍生图及校验清单，不缓存凭据、原始业务数据或整个 `.vercel`。外层键隔离系统、架构、Node 主版本、锁文件/生成器版本和提交，前缀恢复历史结果后仍逐图验证内容；沿用 GitHub 的默认分支/PR 缓存可见性，不跨系统归档。缓存未命中或图片缓存缺损时冷构建；保留官方动作的错误处理，不设置忽略步骤失败，验证、产物上传和必需门禁照常执行。精确命中不重复上传未变缓存；同 SHA 作业重跑重新验证并替换同名产物，不能以旧产物冒充通过。
 
 Vercel Git 构建按[官方合同](https://vercel.com/docs/deployments/troubleshoot-a-build#what-is-cached)自动保留仓库根目录 `.vercel/cache`，在安装/构建前恢复、成功后保存；适用于当前 `apps/site`、Other preset，无需新增服务、环境变量或改写部署方式。App 不生成这批响应图片，两个目标的现有检查和边界不变。构建缓存不进入公开静态目录或 Worker 上传上下文。远端收益须从同一代码与数据的冷暖作业/部署日志测量恢复、构建、缓存创建/上传及总耗时；不把图片阶段或本机耗时当作完整构建收益。不要清除全项目缓存来制造对比；图片缓存首次接入自然冷启动，再用同 SHA 的一次重跑/预览重部署验证暖缓存。
 

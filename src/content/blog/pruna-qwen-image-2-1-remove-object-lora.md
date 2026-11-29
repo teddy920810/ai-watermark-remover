@@ -28,6 +28,8 @@ Pruna’s ComfyUI package also handles the input and comparison workflow. An opt
 
 The author's example shows an object-removal result, not a universal quality guarantee. A published before-and-after comparison can help you understand the intended task, but it does not establish how the workflow performs on your GPU or a different image.
 
+For object cleanup on video footage, see [removing video objects in Premiere](https://www.watermarkgemini.com/blog/premiere-generative-remove-guide).
+
 ![Pruna author comparison showing a phone and raised arm removed from a concert photo](/uploads/blog-20261114/pruna-qwen-image-2-1-remove-object-lora/figure-1.jpg)
 
 *Published Pruna example, not our benchmark. Original photo by Aliaksei Antropau on Unsplash; edited example supplied by Pruna. [Image source](https://huggingface.co/PrunaAI/P-Q-Image-2.1-Remove-Object-Comfy)*
@@ -103,6 +105,8 @@ Compare the instruction with the visible input. Add a positional description and
 ### The repaired texture looks smooth or patterned
 
 Examine the boundary and the surrounding texture. If the patch damages the image, try a revised selection or another seed and retain the source. For material that needs exact detail, use a clean original or manual editing rather than treating a plausible fill as recovery.
+
+See also [fixing shadows after AI object removal](https://www.watermarkgemini.com/blog/fix-shadows-after-ai-object-removal).
 
 ### Nearby content changes
 

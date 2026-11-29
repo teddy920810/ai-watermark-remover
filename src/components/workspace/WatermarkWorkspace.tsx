@@ -2,19 +2,20 @@ import { AppShell } from './AppShell';
 import { WorkspaceAccount } from './WorkspaceAccount';
 import { workspaceToolLabel } from './workspace-tools';
 import { appOperationPath } from './app-entry';
-import type { ProductOperation } from '../../lib/contracts/operation-catalog';
+import { operationCatalog, type ProductOperation } from '../../lib/contracts/operation-catalog';
 import { listenForAuthCompletion } from '../../lib/client/auth-completion';
-import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Brush, CloudUpload, Download, Eraser, Info, LoaderCircle, RefreshCw, RotateCcw, Undo2, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Brush, CloudUpload, Download, Eraser, Hand, Info, LoaderCircle, RefreshCw, RotateCcw, Undo2, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { authClient } from '../auth/auth-client';
 import { imageCreditPurchaseHref } from '../payments/BuyCreditsLink';
 import { cleanExpiredMediaDrafts, clearMediaDrafts, deleteMediaDraft, readMediaDraft, saveMediaDraft, workspacePath, type MediaDraft, type MediaKind } from '../../lib/client/media-drafts';
-import { identifyLauncherMedia } from '../../lib/client/media-identification';
+import { formatLauncherLimit, identifyLauncherMedia } from '../../lib/client/media-identification';
 import { ImageMaskEditor, type MaskEditorHandle } from './ImageMaskEditor';
+import { ImageCompareView } from './ImageCompareView';
 import { ObjectMaskEditor } from './ObjectMaskEditor';
 import { BackgroundOptions, downloadWithBackground, TRANSPARENT_BACKGROUND, type BackgroundChoice } from './BackgroundOptions';
 import { VideoEditor } from './VideoEditor';
-import { balanceForQuote, canConfirmQuote, canRefineResult, canSubmitConfirmation, creditLabel, jobIsActive, processingLabel } from './workspace-state';
+import { balanceForQuote, canConfirmQuote, canRefineResult, canSubmitConfirmation, creditLabel, jobIsActive, processingLabel, relatedReadyVersions } from './workspace-state';
 import { displayError, WorkspaceApiError, workspaceApi, type Capability, type MediaMetadata, type Operation, type PublicArtifact, type PublicBalances, type PublicJob, type PublicQuote, type PublicUpload } from './workspace-api';
 import { preparationReducer, quoteReducer } from './workspace-flow-state';
 import '../../styles/payments.css';
@@ -23,6 +24,8 @@ interface Props { kind: MediaKind; logo: string; siteName: string; initialMode?:
 const uploadPointer = (kind: MediaKind) => `watermarkgemini:upload:${kind}`;
 const confirmationPointer = (kind: MediaKind) => `watermarkgemini:confirmation:${kind}`;
 const delay = (milliseconds: number) => new Promise(resolve => setTimeout(resolve, milliseconds));
+const MASK_QUOTE_DEBOUNCE_MS = 750;
+const disconnectedTaskNotice = 'Connection interrupted. Your task remains saved. We will reconnect when a connection is available.';
 interface UploadContext { current(): boolean; stage(message: string): void; progress?(value: number): void }
 function artifactInfo(artifact?: PublicArtifact) { if (!artifact) return ''; const value = artifact.metadata; return `${value.width} × ${value.height} · ${value.contentType === 'video/mp4' ? 'MP4' : value.contentType === 'image/jpeg' ? 'JPG' : value.contentType === 'image/png' ? 'PNG' : 'WebP'}${value.durationSeconds ? ` · ${value.durationSeconds.toFixed(1)} sec` : ''}${value.fps ? ` · ${value.fps} fps` : ''}`; }
 function readLocalMetadata(file: File, kind: MediaKind): Promise<MediaMetadata> {
@@ -36,10 +39,14 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
   const { data: session, isPending: sessionPending, refetch: refetchSession } = authClient.useSession();
   const [capabilities, setCapabilities] = useState<Capability[]>([]); const [capabilityError, setCapabilityError] = useState(false);
   const [balance, setBalance] = useState<PublicBalances | null>(null);
+  const latestBalanceRequest = useRef<Promise<{ balance: PublicBalances } | { error: unknown }> | undefined>(undefined);
+  const pendingBalanceRefreshOwner = useRef<string | undefined>(undefined);
   const [localMedia, setLocalMedia] = useState<{ file: File | null; draft: MediaDraft | null; url: string; metadata: MediaMetadata | null }>({ file: null, draft: null, url: '', metadata: null });
   const { file, draft, url: localUrl, metadata: localMetadata } = localMedia;
   const [mediaRevision, setMediaRevision] = useState(0);
   const [inputArtifact, setInputArtifact] = useState<PublicArtifact | null>(null); const [job, setJob] = useState<PublicJob | null>(null); const [jobs, setJobs] = useState<PublicJob[]>([]);
+  const [versionsState, setVersionsState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
+  const lastCharge = useRef<{ id: string; status: PublicJob['charge']['status'] } | null>(null);
   const [mode, setMode] = useState<'standard' | 'pro' | 'background' | 'object'>(initialOperation === 'object-removal' ? 'object' : initialOperation === 'background-removal' ? 'background' : initialMode); const [fixedArea, setFixedArea] = useState(false); const [refining, setRefining] = useState(false);
   const [selectedBackground, setSelectedBackground] = useState<BackgroundChoice>(TRANSPARENT_BACKGROUND);
   const [quoteState, dispatchQuote] = useReducer(quoteReducer, { phase: 'idle' });
@@ -49,7 +56,7 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
   const quoteFailed = quoteState.phase === 'failed';
   const [busy, setBusy] = useState(''); const [error, setError] = useState(''); const [notice, setNotice] = useState('');
   const [tool, setTool] = useState<'brush' | 'eraser'>('brush'); const [brushSize, setBrushSize] = useState(36); const [showSelection, setShowSelection] = useState(true); const [hasSelection, setHasSelection] = useState(false); const [undoToken, setUndoToken] = useState(0);
-  const [view, setView] = useState<'original' | 'result' | 'compare'>('original'); const [zoom, setZoom] = useState(100); const [loadingDraft, setLoadingDraft] = useState(true);
+  const [view, setView] = useState<'original' | 'result' | 'compare'>('original'); const [zoom, setZoom] = useState(100); const [panMode, setPanMode] = useState(false); const [spacePanning, setSpacePanning] = useState(false); const [isPanning, setIsPanning] = useState(false); const [loadingDraft, setLoadingDraft] = useState(true);
   const [accountReady, setAccountReady] = useState(false); const [needsSignIn, setNeedsSignIn] = useState(false);
   const [preparation, dispatchPreparation] = useReducer(preparationReducer, { phase: 'idle' });
   const preparationStatus = preparation.phase === 'working' ? preparation.message : '';
@@ -58,12 +65,15 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
   const [preparationAttempt, setPreparationAttempt] = useState(0);
   const [quoteAttempt, setQuoteAttempt] = useState(0);
   const [selectionRevision, setSelectionRevision] = useState(0); const [selectionEditing, setSelectionEditing] = useState(false);
-  const input = useRef<HTMLInputElement>(null); const downloadLink = useRef<HTMLAnchorElement>(null); const mask = useRef<MaskEditorHandle>(null); const submitLock = useRef(false); const requests = useRef(new Set<XMLHttpRequest>()); const currentQuoteKey = useRef<{ quoteId: string; key: string; scope?: string } | null>(null);
+  const input = useRef<HTMLInputElement>(null); const downloadLink = useRef<HTMLAnchorElement>(null); const mask = useRef<MaskEditorHandle>(null); const imageScrollRef = useRef<HTMLDivElement>(null); const panDragRef = useRef<{ pointerId: number; x: number; y: number; left: number; top: number } | null>(null); const submitLock = useRef(false); const requests = useRef(new Set<XMLHttpRequest>()); const maskRequests = useRef(new Set<XMLHttpRequest>()); const currentQuoteKey = useRef<{ quoteId: string; key: string; scope?: string } | null>(null);
   const uploadGeneration = useRef(0); const quoteGeneration = useRef(0); const viewGeneration = useRef(0); const readingFile = useRef(false); const restartUpload = useRef(false);
   const automaticPreviewRefresh = useRef(new Set<string>());
   const preparedMask = useRef<{ scope: string; artifact: PublicArtifact } | null>(null);
   const ownerId = session?.user?.id; const activeOwner = useRef(ownerId); activeOwner.current = ownerId;
   const operation: Operation = refining ? 'image-refine' : kind === 'video' ? 'video-watermark' : mode === 'object' ? 'object-removal' : mode === 'background' ? 'background-removal' : mode === 'pro' ? 'image-watermark-pro' : 'image-watermark';
+  const currentCapability = capabilities.find(value => value.operation === operation);
+  const uploadLimit = formatLauncherLimit(currentCapability?.maxBytes ?? operationCatalog[operation].capability.maxBytes);
+  const videoLimits = operationCatalog['video-watermark'].capability;
   const backgroundOperation = operation === 'background-removal';
   const objectOperation = operation === 'object-removal';
   const capability = capabilities.find(value => value.operation === operation);
@@ -77,13 +87,41 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
   const quoteBalance = quote ? balanceForQuote(balance, quote.unit) : undefined;
   const balanceInsufficient = !!quote && quoteBalance !== undefined && quoteBalance < quote.amount;
   const editingLocked = !!busy || uncertainSubmission || processing || job?.status === 'UNKNOWN';
+  const panning = zoom > 100 && (panMode || spacePanning);
   const needsMask = objectOperation || refining || kind === 'video' && fixedArea;
   const parentJobId = refining ? job?.id : undefined;
   const quoteScope = JSON.stringify([ownerId, currentArtifact?.id, operation, parentJobId, needsMask, selectionRevision]);
   const activeQuoteScope = useRef(quoteScope); activeQuoteScope.current = quoteScope;
   const failedRefinement = !refining && job?.operation === 'image-refine' && ['FAILED', 'REFUNDED', 'EXPIRED'].includes(job.status);
 
-  function invalidateQuote() { quoteGeneration.current += 1; currentQuoteKey.current = null; dispatchQuote({ type: 'reset' }); }
+  function invalidateQuote() {
+    quoteGeneration.current += 1;
+    for (const request of maskRequests.current) request.abort();
+    maskRequests.current.clear();
+    currentQuoteKey.current = null;
+    dispatchQuote({ type: 'reset' });
+  }
+  useEffect(() => {
+    if (zoom <= 100) { setPanMode(false); setSpacePanning(false); setIsPanning(false); panDragRef.current = null; }
+  }, [zoom]);
+  useEffect(() => {
+    if (kind !== 'image' || zoom <= 100) return;
+    const isInteractiveTarget = (target: EventTarget | null) =>
+      target instanceof HTMLElement && Boolean(target.closest('input, textarea, select, button, a, summary, [role="button"], [contenteditable="true"]'));
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.code !== 'Space' || event.repeat || isInteractiveTarget(event.target)) return;
+      event.preventDefault();
+      setSpacePanning(true);
+    };
+    const onKeyUp = (event: KeyboardEvent) => {
+      if (event.code === 'Space') setSpacePanning(false);
+    };
+    const onBlur = () => setSpacePanning(false);
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', onBlur);
+    return () => { window.removeEventListener('keydown', onKeyDown); window.removeEventListener('keyup', onKeyUp); window.removeEventListener('blur', onBlur); };
+  }, [kind, zoom]);
   function selectionStarted() { if (submitLock.current || uncertainSubmission) return; invalidateQuote(); setSelectionEditing(true); setSelectionRevision(value => value + 1); }
   function selectionChanged(selected: boolean) { if (submitLock.current || uncertainSubmission) return; invalidateQuote(); setHasSelection(selected); setSelectionEditing(false); setSelectionRevision(value => value + 1); }
   function stopPreparation() { uploadGeneration.current += 1; for (const request of requests.current) request.abort(); dispatchPreparation({ type: 'reset' }); }
@@ -95,12 +133,33 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
   }, [quote, uncertainSubmission]);
   useEffect(() => { if (job?.status === 'READY') setView('result'); }, [job?.status]);
   useEffect(() => () => { if (localUrl) URL.revokeObjectURL(localUrl); }, [localUrl]);
-  useEffect(() => () => { uploadGeneration.current += 1; quoteGeneration.current += 1; for (const request of requests.current) request.abort(); }, []);
+  useEffect(() => () => { uploadGeneration.current += 1; quoteGeneration.current += 1; latestBalanceRequest.current = undefined; for (const request of requests.current) request.abort(); }, []);
   const refreshCapabilities = useCallback(async () => { try { const data = await workspaceApi<{ operations: Capability[] }>('/capabilities'); setCapabilities(data.operations); setCapabilityError(false); } catch { setCapabilityError(true); } }, []);
-  const refreshAccount = useCallback(async () => { if (!ownerId) return; try { const next = await workspaceApi<PublicBalances>('/me'); if (activeOwner.current === ownerId) setBalance(next); return next; } catch { if (activeOwner.current === ownerId) setBalance(null); } }, [ownerId]);
+  const refreshAccount = useCallback(() => {
+    if (!ownerId || activeOwner.current !== ownerId) return;
+    const request = workspaceApi<PublicBalances>('/me').then(
+      balance => ({ balance }),
+      (error: unknown) => ({ error }),
+    );
+    latestBalanceRequest.current = request;
+    void request.then(result => {
+      if (activeOwner.current === ownerId && latestBalanceRequest.current === request) {
+        setBalance('balance' in result ? result.balance : null);
+      }
+    });
+    return request;
+  }, [ownerId]);
   useEffect(() => {
     if (!ownerId) return;
-    const refresh = () => { void refreshAccount(); if (!submitLock.current) setQuoteAttempt(value => value + 1); };
+    const refresh = () => {
+      if (submitLock.current) {
+        void refreshAccount();
+        return;
+      }
+      pendingBalanceRefreshOwner.current = ownerId;
+      quoteGeneration.current += 1;
+      setQuoteAttempt(value => value + 1);
+    };
     window.addEventListener('focus', refresh);
     window.addEventListener('benefits:changed', refresh);
     return () => { window.removeEventListener('focus', refresh); window.removeEventListener('benefits:changed', refresh); };
@@ -128,17 +187,66 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
     let cancelled = false; setAccountReady(false);
     if (sessionPending) return;
     if (!ownerId) { setBalance(null); setAccountReady(true); return; }
-    setNeedsSignIn(false); void refreshAccount(); void refreshJobs().catch(() => {});
+    setNeedsSignIn(false); void refreshAccount();
     const id = new URLSearchParams(window.location.search).get('job');
     const restore = id ? refreshCurrentJob(id).catch(cause => { if (!cancelled) setError(displayError(cause)); }) : Promise.resolve();
     void restore.finally(() => { if (!cancelled) setAccountReady(true); });
     return () => { cancelled = true; };
-  }, [ownerId, sessionPending, refreshAccount, refreshJobs, refreshCurrentJob]);
+  }, [ownerId, sessionPending, refreshAccount, refreshCurrentJob]);
+  const jobId = job?.id;
+  const jobStatus = job?.status;
+  const chargeStatus = job?.charge?.status;
   useEffect(() => {
-    if (!job || (!jobIsActive(job.status) && job.status !== 'UNKNOWN') || !session?.user) return;
-    const timeout = setTimeout(() => { void refreshCurrentJob(job.id).then(() => refreshAccount()).catch(() => setNotice('Connection interrupted. Your task remains saved. Use Refresh status to reconnect.')); }, job.status === 'UNKNOWN' ? 15000 : 3000);
-    return () => clearTimeout(timeout);
-  }, [job, session?.user, refreshCurrentJob, refreshAccount]);
+    const previous = lastCharge.current;
+    lastCharge.current = jobId && chargeStatus ? { id: jobId, status: chargeStatus } : null;
+    if (previous?.id === jobId && previous?.status !== chargeStatus) void refreshAccount();
+  }, [jobId, chargeStatus, refreshAccount]);
+  useEffect(() => {
+    if (!jobId || !jobStatus || (!jobIsActive(jobStatus) && jobStatus !== 'UNKNOWN') || !ownerId) return;
+    let timeout: ReturnType<typeof setTimeout>;
+    let running = false;
+    let stopped = false;
+    let failures = 0;
+    const interval = jobStatus === 'UNKNOWN' ? 15_000 : 3_000;
+    const visible = () => document.visibilityState !== 'hidden';
+    function schedule(milliseconds: number) {
+      clearTimeout(timeout);
+      if (!stopped && navigator.onLine) timeout = setTimeout(poll, milliseconds);
+    }
+    async function poll() {
+      if (stopped || running || !navigator.onLine) return;
+      running = true;
+      try {
+        const next = await refreshCurrentJob(jobId!);
+        if (stopped) return;
+        if (failures) setNotice(value => value === disconnectedTaskNotice ? '' : value);
+        failures = 0;
+        if (jobIsActive(next.status) || next.status === 'UNKNOWN') schedule(visible() ? interval : 30_000);
+      } catch (error) {
+        if (stopped) return;
+        if (error instanceof WorkspaceApiError && [401, 403, 404, 410].includes(error.status)) {
+          stopped = true;
+          setNotice(displayError(error));
+          return;
+        }
+        failures += 1;
+        setNotice(disconnectedTaskNotice);
+        schedule(Math.max(visible() ? 0 : 30_000, Math.min(60_000, interval * 2 ** Math.min(5, failures))));
+      } finally {
+        running = false;
+      }
+    }
+    const reconnect = () => schedule(visible() ? 0 : 30_000);
+    schedule(visible() ? interval : 30_000);
+    window.addEventListener('online', reconnect);
+    document.addEventListener('visibilitychange', reconnect);
+    return () => {
+      stopped = true;
+      clearTimeout(timeout);
+      window.removeEventListener('online', reconnect);
+      document.removeEventListener('visibilitychange', reconnect);
+    };
+  }, [jobId, jobStatus, ownerId, refreshCurrentJob]);
   useEffect(() => listenForAuthCompletion({
     target: window,
     channel: typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('clearmark-auth'),
@@ -187,9 +295,20 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
 
   useEffect(() => {
     const generation = ++quoteGeneration.current;
-    if (loadingDraft || uncertainSubmission || submitLock.current) return;
+    function takePendingBalanceRefresh() {
+      if (!ownerId || pendingBalanceRefreshOwner.current !== ownerId) return false;
+      pendingBalanceRefreshOwner.current = undefined;
+      return true;
+    }
+    if (loadingDraft || uncertainSubmission || submitLock.current) {
+      if (takePendingBalanceRefresh()) void refreshAccount();
+      return;
+    }
     currentQuoteKey.current = null; dispatchQuote({ type: 'reset' });
-    if (!ownerId || !accountReady || !currentArtifact || !canOperate || processing || readyResult && !refining || failedRefinement || needsSignIn || needsMask && (!hasSelection || selectionEditing)) return;
+    if (!ownerId || !accountReady || !currentArtifact || !canOperate || processing || readyResult && !refining || failedRefinement || needsSignIn || needsMask && (!hasSelection || selectionEditing)) {
+      if (takePendingBalanceRefresh()) void refreshAccount();
+      return;
+    }
     let cancelled = false;
     const scope = quoteScope; const artifactId = currentArtifact.id;
     const current = () => !cancelled && generation === quoteGeneration.current && activeOwner.current === ownerId && activeQuoteScope.current === scope && !submitLock.current;
@@ -212,16 +331,26 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
         const next = await workspaceApi<PublicQuote>('/quotes', { operation, inputArtifactId: artifactId, ...(maskArtifact ? { maskArtifactId: maskArtifact.id } : {}), ...(parentJobId ? { parentJobId } : {}) });
         if (!current()) return;
         if (next.operation !== operation || !canConfirmQuote(next, false)) throw new Error('The processing cost could not be confirmed. Try again.');
-        const available = await workspaceApi<PublicBalances>('/me'); if (!current()) return;
-        setBalance(available); currentQuoteKey.current = { quoteId: next.id, key: crypto.randomUUID(), scope }; dispatchQuote({ type: 'ready', quote: next });
+        takePendingBalanceRefresh();
+        // A newer account refresh can replace this read while the quote waits.
+        for (let request = refreshAccount(); request; request = latestBalanceRequest.current) {
+          const result = await request;
+          if (!current()) return;
+          if (request !== latestBalanceRequest.current) continue;
+          if ('error' in result) throw result.error;
+          currentQuoteKey.current = { quoteId: next.id, key: crypto.randomUUID(), scope };
+          dispatchQuote({ type: 'ready', quote: next });
+          return;
+        }
       } catch (cause) {
         if (!current()) return;
+        if (takePendingBalanceRefresh()) void refreshAccount();
         setError(displayError(cause)); dispatchQuote({ type: 'fail' });
         if (cause instanceof WorkspaceApiError && cause.status === 401) setNeedsSignIn(true);
       }
-    })(); }, needsMask ? 400 : 150);
+    })(); }, needsMask ? MASK_QUOTE_DEBOUNCE_MS : 150);
     return () => { cancelled = true; clearTimeout(timeout); };
-  }, [ownerId, accountReady, loadingDraft, currentArtifact?.id, operation, parentJobId, canOperate, processing, readyResult, refining, failedRefinement, needsMask, hasSelection, selectionEditing, selectionRevision, quoteScope, quoteAttempt, uncertainSubmission, needsSignIn]);
+  }, [ownerId, accountReady, loadingDraft, currentArtifact?.id, operation, parentJobId, canOperate, processing, readyResult, refining, failedRefinement, needsMask, hasSelection, selectionEditing, selectionRevision, quoteScope, quoteAttempt, uncertainSubmission, needsSignIn, refreshAccount]);
 
   async function chooseFile(picked?: File) {
     if (!picked) return;
@@ -310,9 +439,9 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
     if (!context.current()) throw new Error('Preparation superseded');
     if (uploadKind !== 'mask') { sessionStorage.setItem(uploadPointer(kind), created.id); }
     await new Promise<void>((resolve, reject) => {
-      const request = new XMLHttpRequest(); requests.current.add(request); request.open('PUT', created.uploadUrl); request.setRequestHeader('Content-Type', blob.type);
+      const request = new XMLHttpRequest(); requests.current.add(request); if (uploadKind === 'mask') maskRequests.current.add(request); request.open('PUT', created.uploadUrl); request.setRequestHeader('Content-Type', blob.type);
       request.upload.onprogress = event => { if (event.lengthComputable && context.current()) context.progress?.(Math.round(event.loaded / event.total * 100)); };
-      request.onloadend = () => requests.current.delete(request);
+      request.onloadend = () => { requests.current.delete(request); maskRequests.current.delete(request); };
       request.onload = () => request.status >= 200 && request.status < 300 ? resolve() : reject(new Error('The upload could not finish. Your local file is still available.'));
       request.timeout = 300000; request.ontimeout = () => reject(new Error('The upload timed out. Your file has not been processed. Please try again.'));
       request.onerror = () => reject(new Error('Connection interrupted while uploading. Try the upload again.')); request.onabort = () => reject(new Error('Upload stopped. Your file has not been processed.')); request.send(blob);
@@ -357,17 +486,23 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
   function startRefinement() { if (editingLocked || !job || !canRefineResult(job)) return; invalidateQuote(); setRefining(true); setHasSelection(false); setSelectionEditing(false); setView('result'); setError(''); }
   function cancelRefinement() { if (editingLocked) return; invalidateQuote(); setRefining(false); mask.current?.clear(); setHasSelection(false); setSelectionEditing(false); }
   function selectRecent(next: PublicJob) { if (editingLocked) return; viewGeneration.current += 1; stopPreparation(); invalidateQuote(); acceptJob(next); setLocalMedia(previous => ({ ...previous, file: null, url: '', metadata: null })); setMediaRevision(value => value + 1); setRefining(false); setHasSelection(false); setSelectionEditing(false); setView('result'); setError(''); window.history.replaceState({}, '', `/app/${kind}?job=${encodeURIComponent(next.id)}`); void refreshCurrentJob(next.id).catch(cause => setError(displayError(cause))); }
+  function openVersions() {
+    if (versionsState === 'loading') return;
+    setVersionsState('loading');
+    void refreshJobs().then(() => setVersionsState('ready'), () => setVersionsState('error'));
+  }
   const resultSrc = job?.result?.previewUrl;
   const imageSrc = refining ? resultSrc ?? previewUrl : readyResult && view !== 'original' ? resultSrc ?? previewUrl : previewUrl;
-  const recent = jobs.filter(value => (value.operation === 'video-watermark') === (kind === 'video'));
+  const previousVersions = useMemo(() => job && versionsState === 'ready' ? relatedReadyVersions(job, jobs) : [], [job, jobs, versionsState]);
   const actionLabel = refining ? 'Refine image' : objectOperation ? 'Remove object' : backgroundOperation ? 'Remove background' : 'Remove watermarks';
+  const creditsOrdersHref = kind === 'video' ? `/app/credits?returnTo=${encodeURIComponent(workspacePath(kind))}` : '/app/credits';
   const submissionDisabled = !canSubmitConfirmation(quote, !!busy, balanceInsufficient || quoteBalance === undefined, uncertainSubmission) || !uncertainSubmission && (!!preparationStatus || !!quoteStatus || selectionEditing || needsMask && !hasSelection || !canOperate || balance?.walletMode === 'unified' && !balance.admissionEnabled);
   const actionBlock = <div className="workspace-action-block">
     {(preparationStatus || quoteStatus) && <p className="workspace-preparation-status" role="status" aria-live="polite"><LoaderCircle className="workspace-spinner" size={17} />{preparationStatus || quoteStatus}</p>}
     {preparationStatus === 'Uploading your file' && <progress aria-label="File upload progress" max={100} value={uploadProgress} />}
     {quote && <div className="workspace-inline-quote" aria-label="Processing cost"><strong>{creditLabel(quote.amount, quote.unit)}</strong><dl><div><dt>Your balance</dt><dd>{quoteBalance === undefined ? 'Checking…' : creditLabel(quoteBalance, quote.unit)}</dd></div><div><dt>Output</dt><dd>{quote.expectedOutput.format ?? (kind === 'video' ? 'MP4' : 'JPG')}{quote.expectedOutput.width ? ` · ${quote.expectedOutput.width} × ${quote.expectedOutput.height}` : ''}</dd></div></dl></div>}
     {balanceInsufficient && !uncertainSubmission && <p className="workspace-error" role="alert">You do not have enough {quote?.unit === 'credits' ? 'Credits' : quote?.unit === 'freeUses' ? 'free image uses' : quote?.unit === 'purchasedImageCredits' ? 'purchased image credits' : 'processing credits'}. No processing has started.{quote?.unit === 'processingCredits' ? ' Ask an administrator to allocate processing credits.' : ''}</p>}
-    {quote?.unit === 'credits' && balanceInsufficient && !uncertainSubmission ? <p className="workspace-small"><a href="/app/credits">Credits & orders</a></p> : kind === 'image' && mode !== 'pro' && !refining && balanceInsufficient && !uncertainSubmission && <p className="workspace-small"><a className="workspace-image-use-link" href={imageCreditPurchaseHref()} target="_blank" rel="noopener noreferrer">Buy image credits</a> in a new tab, then return to this image.</p>}
+    {quote?.unit === 'credits' && balanceInsufficient && !uncertainSubmission ? <p className="workspace-small"><a href={creditsOrdersHref}>Credits & orders</a></p> : kind === 'image' && mode !== 'pro' && !refining && balanceInsufficient && !uncertainSubmission && <p className="workspace-small"><a className="workspace-image-use-link" href={imageCreditPurchaseHref()} target="_blank" rel="noopener noreferrer">Buy image credits</a> in a new tab, then return to this image.</p>}
     {uncertainSubmission && <p className="workspace-small">Check the same submission to recover its confirmation. This does not create another charge.</p>}
     {needsMask && !hasSelection && !uncertainSubmission && !preparationStatus && <p className="workspace-small">{refining ? 'Paint over the remaining watermark.' : objectOperation ? 'Brush or lasso over the object.' : 'Draw an area over the watermark.'} The cost will update automatically.</p>}
     <button className="button button-primary" type="button" onClick={() => void (!session?.user || needsSignIn ? signIn() : confirmProcessing())} disabled={!session?.user || needsSignIn ? !!busy || sessionPending : submissionDisabled}>{busy ? <LoaderCircle className="workspace-spinner" size={18} /> : refining ? <Brush size={18} /> : <ArrowRight size={18} />}{busy || (!session?.user || needsSignIn ? 'Sign in to continue' : uncertainSubmission ? 'Check submission' : quote ? `${actionLabel} · ${creditLabel(quote.amount, quote.unit)}` : actionLabel)}</button>
@@ -412,19 +547,47 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
         {notice && <div className="workspace-notice" role="status"><Info size={17} /><p>{notice}</p><button type="button" aria-label="Dismiss message" onClick={() => setNotice('')}><X size={16} /></button></div>}
         {!canOperate && capabilities.length > 0 && <p className="workspace-notice" role="status">{capability?.reason ?? 'This operation is unavailable. Your file is retained; choose another operation.'}</p>}
         {capabilityError && <div className="workspace-notice">Processing availability could not be loaded.<button type="button" onClick={() => void refreshCapabilities()}>Try again</button></div>}
-        {loadingDraft ? <div className="workspace-empty"><LoaderCircle className="workspace-spinner" size={28} /><p>Opening your workspace…</p></div> : !selectedMedia && !uncertainSubmission && !preparationStatus && !preparationFailed ? <div className="workspace-empty"><CloudUpload size={42} /><h2>Choose a file</h2><p>JPG, PNG or WebP · up to 10 MB<br />MP4 · 24 fps · up to 9 minutes · 100 MB</p><button className="button button-primary" type="button" onClick={() => input.current?.click()}><CloudUpload size={20} />Upload file</button><small>File checks are automatic. You choose when to process.</small></div> : <>
-          <div className={`workspace-editor-grid ${refining ? 'is-refining' : ''}`}>
-            {refining && <div className="workspace-tools" aria-label="Refinement tools"><button type="button" aria-pressed={tool === 'brush'} onClick={() => setTool('brush')} disabled={editingLocked}><Brush size={22} />Brush</button><button type="button" aria-pressed={tool === 'eraser'} onClick={() => setTool('eraser')} disabled={editingLocked}><Eraser size={22} />Eraser</button><button type="button" onClick={() => { selectionStarted(); setUndoToken(value => value + 1); }} disabled={editingLocked}><Undo2 size={22} />Undo</button><button type="button" onClick={() => mask.current?.clear()} disabled={editingLocked}><RotateCcw size={22} />Clear</button></div>}
+        {loadingDraft ? <div className="workspace-empty"><LoaderCircle className="workspace-spinner" size={28} /><p>Opening your workspace…</p></div> : !selectedMedia && !uncertainSubmission && !preparationStatus && !preparationFailed ? <div className="workspace-empty"><CloudUpload size={42} /><h2>Choose a file</h2><p>{kind === 'video' ? `MP4 · ${currentCapability?.requiredFps ?? videoLimits.requiredFps} fps · up to ${Math.round((currentCapability?.maxDurationSeconds ?? videoLimits.maxDurationSeconds) / 60)} minutes · ${uploadLimit}` : `JPG, PNG or WebP · up to ${uploadLimit}`}</p><button className="button button-primary" type="button" onClick={() => input.current?.click()}><CloudUpload size={20} />Upload file</button><small>File checks are automatic. You choose when to process.</small><a className="workspace-text-button" href={workspacePath(kind === 'video' ? 'image' : 'video')}>{kind === 'video' ? 'Switch to image tool' : 'Switch to video tool'}</a></div> : <>
+          <div className="workspace-editor-grid">
             <section className="workspace-stage-panel" aria-label="Media editor">
-              {kind === 'image' && <div className="workspace-stage-toolbar"><div className="workspace-view-tabs" aria-label="Image view">{(['original', 'result', 'compare'] as const).map(value => <button key={value} type="button" aria-pressed={view === value} disabled={!readyResult || refining} onClick={() => setView(value)}>{value[0].toUpperCase() + value.slice(1)}</button>)}</div><div className="workspace-zoom"><button type="button" aria-label="Zoom out" onClick={() => setZoom(value => Math.max(50, value - 25))}><ZoomOut size={17} /></button><span>{zoom}%</span><button type="button" aria-label="Zoom in" onClick={() => setZoom(value => Math.min(300, value + 25))}><ZoomIn size={17} /></button><button type="button" onClick={() => setZoom(100)}>Fit</button></div></div>}
-              {kind === 'image' && metadata && <div className={`workspace-image-scroll ${view === 'compare' && readyResult && !refining ? 'is-comparing' : ''}`}><div style={{ width: zoom === 100 ? '100%' : `${zoom}%`, minWidth: zoom === 100 ? undefined : `${zoom}%` }}>{view === 'compare' && readyResult && !refining ? <div className="workspace-image-comparison"><figure><figcaption>Original</figcaption><img src={previewUrl} alt="Original image" /></figure><figure><figcaption>Result</figcaption><img src={resultSrc} alt="Watermark removal result" /></figure></div> : objectOperation && !readyResult ? <ObjectMaskEditor ref={mask} src={localUrl || previewUrl} width={metadata.width} height={metadata.height} revision={mediaRevision} disabled={editingLocked} onSelection={selectionChanged} onSelectionStart={selectionStarted} /> : <ImageMaskEditor key={`${currentArtifact?.id ?? draft?.id ?? 'local'}:${refining}`} ref={mask} src={imageSrc} width={refining ? job?.result?.metadata.width ?? metadata.width : metadata.width} height={refining ? job?.result?.metadata.height ?? metadata.height : metadata.height} editable={refining} backgroundColor={backgroundOperation && readyResult && view !== 'original' ? selectedBackground.color : undefined} onPreviewError={backgroundOperation && readyResult && view === 'result' && job ? () => { if (automaticPreviewRefresh.current.has(job.id)) return; automaticPreviewRefresh.current.add(job.id); void refreshCurrentJob(job.id).catch(cause => setError(displayError(cause))); } : undefined} disabled={editingLocked} tool={tool} brushSize={brushSize} showSelection={showSelection} onSelection={selectionChanged} onSelectionStart={selectionStarted} undoToken={undoToken} />}</div></div>}
+              {kind === 'image' && <div className="workspace-stage-toolbar"><div className="workspace-view-tabs" aria-label="Image view">{(['original', 'result', 'compare'] as const).map(value => <button key={value} type="button" aria-pressed={view === value} disabled={!readyResult || refining} onClick={() => setView(value)}>{value[0].toUpperCase() + value.slice(1)}</button>)}</div><div className="workspace-zoom"><button type="button" aria-label="Zoom out" onClick={() => setZoom(value => Math.max(50, value - 25))}><ZoomOut size={17} /></button><span>{zoom}%</span><button type="button" aria-label="Zoom in" onClick={() => setZoom(value => Math.min(300, value + 25))}><ZoomIn size={17} /></button><button type="button" onClick={() => setZoom(100)}>Fit</button><button type="button" aria-label="Pan zoomed image" aria-pressed={panMode} disabled={zoom <= 100} onClick={() => setPanMode(value => !value)}><Hand size={16} /></button></div></div>}
+              {kind === 'image' && metadata && <div ref={imageScrollRef} className={`workspace-image-scroll ${view === 'compare' && readyResult && !refining ? 'is-comparing' : ''}${panning || (zoom > 100 && !refining && !(objectOperation && !readyResult)) ? ' is-pannable' : ''}${isPanning ? ' is-panning' : ''}`} onPointerDown={event => {
+                if (event.target instanceof Element && event.target.closest('input, button, a, select, textarea')) return;
+                const canDragPan = panning || (zoom > 100 && !refining && !(objectOperation && !readyResult));
+                const container = imageScrollRef.current;
+                if (!canDragPan || !container || event.button !== 0) return;
+                event.preventDefault();
+                container.setPointerCapture(event.pointerId);
+                panDragRef.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, left: container.scrollLeft, top: container.scrollTop };
+                setIsPanning(true);
+              }} onPointerMove={event => {
+                const drag = panDragRef.current;
+                const container = imageScrollRef.current;
+                if (!drag || !container || drag.pointerId !== event.pointerId) return;
+                container.scrollLeft = drag.left - (event.clientX - drag.x);
+                container.scrollTop = drag.top - (event.clientY - drag.y);
+              }} onPointerUp={event => {
+                const drag = panDragRef.current;
+                const container = imageScrollRef.current;
+                if (!drag || drag.pointerId !== event.pointerId) return;
+                if (container?.hasPointerCapture(event.pointerId)) container.releasePointerCapture(event.pointerId);
+                panDragRef.current = null;
+                setIsPanning(false);
+              }} onPointerCancel={event => {
+                const drag = panDragRef.current;
+                const container = imageScrollRef.current;
+                if (!drag || drag.pointerId !== event.pointerId) return;
+                if (container?.hasPointerCapture(event.pointerId)) container.releasePointerCapture(event.pointerId);
+                panDragRef.current = null;
+                setIsPanning(false);
+              }}><div style={{ width: zoom === 100 ? '100%' : `${zoom}%`, minWidth: zoom === 100 ? undefined : `${zoom}%` }}>{view === 'compare' && readyResult && !refining ? <ImageCompareView originalSrc={previewUrl} resultSrc={resultSrc ?? previewUrl} backgroundColor={backgroundOperation ? selectedBackground.color : undefined} onImageError={backgroundOperation && job ? () => { if (automaticPreviewRefresh.current.has(job.id)) return; automaticPreviewRefresh.current.add(job.id); void refreshCurrentJob(job.id).catch(cause => setError(displayError(cause))); } : undefined} /> : objectOperation && !readyResult ? <ObjectMaskEditor ref={mask} src={localUrl || previewUrl} width={metadata.width} height={metadata.height} revision={mediaRevision} disabled={editingLocked || panning} onSelection={selectionChanged} onSelectionStart={selectionStarted} /> : <ImageMaskEditor key={`${currentArtifact?.id ?? draft?.id ?? 'local'}:${refining}`} ref={mask} src={imageSrc} width={refining ? job?.result?.metadata.width ?? metadata.width : metadata.width} height={refining ? job?.result?.metadata.height ?? metadata.height : metadata.height} editable={refining} backgroundColor={backgroundOperation && readyResult && view !== 'original' ? selectedBackground.color : undefined} onPreviewError={backgroundOperation && readyResult && view === 'result' && job ? () => { if (automaticPreviewRefresh.current.has(job.id)) return; automaticPreviewRefresh.current.add(job.id); void refreshCurrentJob(job.id).catch(cause => setError(displayError(cause))); } : undefined} disabled={editingLocked || panning} tool={tool} brushSize={brushSize} showSelection={showSelection} onSelection={selectionChanged} onSelectionStart={selectionStarted} undoToken={undoToken} />}</div></div>}
               {kind === 'video' && metadata && <VideoEditor key={`${job?.id ?? mediaRevision}:${readyResult}`} ref={mask} src={previewUrl} resultSrc={readyResult ? resultSrc : undefined} width={metadata.width} height={metadata.height} duration={metadata.durationSeconds} fixedArea={fixedArea && !readyResult && !processing} disabled={editingLocked} onSelection={selectionChanged} onSelectionStart={selectionStarted} />}
               <div className="workspace-file-info"><span>{file?.name ?? (kind === 'image' ? 'Image' : 'Video')}</span><span>{currentArtifact ? artifactInfo(currentArtifact) : metadata ? `${metadata.width} × ${metadata.height}${metadata.durationSeconds ? ` · ${metadata.durationSeconds.toFixed(1)} sec` : ''} · Local preview` : ''}</span></div>
               {readyResult && <p className="workspace-media-caption">{artifactInfo(job?.result)}{job?.result?.metadata.kind === 'video' ? ` · ${job.result.metadata.hasAudio ? 'Audio present' : 'No audio track'}` : ''}{job?.isDemo ? ' · Test result from Mock Provider' : ''}</p>}
-              {readyResult && recent.length > 1 && <div className="workspace-versions"><span>Previous versions</span>{recent.filter(value => value.status === 'READY' && value.id !== job?.id && (value.id === job?.parentJobId || value.parentJobId === job?.id || value.parentJobId === job?.parentJobId && !!job?.parentJobId)).map(value => <button type="button" key={value.id} onClick={() => selectRecent(value)}>{value.result?.previewUrl && kind === 'image' && <img src={value.result.previewUrl} alt="" />}<span>Result · {new Date(value.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span></button>)}</div>}
+              {readyResult && (job?.operation === 'image-watermark' || job?.operation === 'image-refine') && <details key={job.id} onToggle={event => { if (event.currentTarget.open) openVersions(); }}><summary>Previous versions</summary><div className="workspace-versions">{versionsState === 'loading' ? <span role="status">Loading versions…</span> : versionsState === 'error' ? <button type="button" onClick={openVersions}>Retry loading versions</button> : previousVersions.length ? previousVersions.map(value => <button type="button" key={value.id} onClick={() => selectRecent(value)}>{value.result?.previewUrl && <img src={value.result.previewUrl} alt="" />}<span>Result · {new Date(value.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span></button>) : <span>No other versions yet.</span>}</div></details>}
             </section>
             <aside className="workspace-controls">
-              {uncertainSubmission ? <><h2>Check your saved submission</h2>{actionBlock}</> : refining ? <><h2>Refine selected area</h2><p>Paint only over the watermark.</p><label className="workspace-range-label">Brush size <span>{brushSize} px</span><input type="range" min={4} max={160} value={brushSize} onChange={event => setBrushSize(Number(event.target.value))} disabled={editingLocked} /></label><label className="workspace-switch">Show selection<input type="checkbox" checked={showSelection} onChange={event => setShowSelection(event.target.checked)} disabled={editingLocked} /></label>{actionBlock}<button className="workspace-text-button" type="button" onClick={cancelRefinement} disabled={editingLocked}>Keep current version</button></> : processing || job?.status === 'UNKNOWN' ? <><h2>{processingLabel(job?.status ?? '')}</h2>{processing && <LoaderCircle className="workspace-spinner" size={30} />}{typeof job?.progress === 'number' && job.status === 'PROCESSING' ? <><progress aria-label="Provider processing progress" max={1} value={job.progress} /><p>{Math.round(job.progress * 100)}%</p></> : <p>{job?.status === 'UNKNOWN' ? 'The provider has not confirmed this request. We are checking it. Do not start it again.' : 'You can leave this page and return to this task from Recent work.'}</p>}<button className="button button-ghost" type="button" onClick={() => job && void refreshCurrentJob(job.id).catch(cause => setError(displayError(cause)))}><RefreshCw size={17} />Refresh status</button><p className="workspace-small">{job?.charge ? `${creditLabel(job.charge.amount, job.charge.unit)} · ${job.charge.status}` : ''}</p></> : readyResult ? <><h2>Download result</h2><p>{artifactInfo(job?.result)}</p>{backgroundOperation && <BackgroundOptions selected={selectedBackground} onChange={setSelectedBackground} disabled={!!busy} />}<button className="button button-primary" type="button" onClick={() => void download()} disabled={!!busy}><Download size={19} />{busy === 'Preparing your download' ? 'Preparing…' : `Download ${kind === 'video' ? 'video' : job?.result?.format ?? 'JPG'}`}</button>{job?.result?.expiresAt && <p className="workspace-small">Available until {new Date(job.result.expiresAt).toLocaleString()}</p>}<button className="button button-ghost" type="button" disabled={!!busy} onClick={() => job && void refreshCurrentJob(job.id).catch(cause => setError(displayError(cause)))}><RefreshCw size={16} />Refresh preview link</button>{kind === 'image' && job && canRefineResult(job) && <button className="workspace-text-button" type="button" onClick={startRefinement} disabled={!capabilities.find(value => value.operation === 'image-refine')?.enabled}><Brush size={17} />Refine remaining marks</button>}{kind === 'video' && <button className="workspace-text-button" type="button" onClick={() => { if (editingLocked) return; invalidateQuote(); setJob(null); setHasSelection(false); setFixedArea(true); mask.current?.clear(); window.history.replaceState({}, '', '/app/video'); }} disabled={editingLocked}><RefreshCw size={17} />Adjust area & process again</button>}<p className="workspace-small">Each new processing task shows its cost on the button.</p></> : <>
+              {uncertainSubmission ? <><h2>Check your saved submission</h2>{actionBlock}</> : refining ? <><h2>Refine selected area</h2><p>Paint only over the watermark.</p><div className="workspace-refinement-tools" role="group" aria-label="Refinement tools"><button type="button" aria-pressed={tool === 'brush'} onClick={() => setTool('brush')} disabled={editingLocked}><Brush size={18} /><span>Brush</span></button><button type="button" aria-pressed={tool === 'eraser'} onClick={() => setTool('eraser')} disabled={editingLocked}><Eraser size={18} /><span>Eraser</span></button><button type="button" onClick={() => { selectionStarted(); setUndoToken(value => value + 1); }} disabled={editingLocked}><Undo2 size={18} /><span>Undo</span></button><button type="button" onClick={() => mask.current?.clear()} disabled={editingLocked}><RotateCcw size={18} /><span>Clear</span></button></div><label className="workspace-range-label">Brush size <span>{brushSize} px</span><input type="range" min={4} max={160} value={brushSize} onChange={event => setBrushSize(Number(event.target.value))} disabled={editingLocked} /></label><label className="workspace-switch">Show selection<input type="checkbox" checked={showSelection} onChange={event => setShowSelection(event.target.checked)} disabled={editingLocked} /></label>{actionBlock}<button className="workspace-text-button" type="button" onClick={cancelRefinement} disabled={editingLocked}>Keep current version</button></> : processing || job?.status === 'UNKNOWN' ? <><h2>{processingLabel(job?.status ?? '')}</h2>{processing && <LoaderCircle className="workspace-spinner" size={30} />}{typeof job?.progress === 'number' && job.status === 'PROCESSING' ? <><progress aria-label="Provider processing progress" max={1} value={job.progress} /><p>{Math.round(job.progress * 100)}%</p></> : <p>{job?.status === 'UNKNOWN' ? 'The provider has not confirmed this request. We are checking it. Do not start it again.' : 'You can leave this page and return to this task from Recent work.'}</p>}<button className="button button-ghost" type="button" onClick={() => job && void refreshCurrentJob(job.id).catch(cause => setError(displayError(cause)))}><RefreshCw size={17} />Refresh status</button><p className="workspace-small">{job?.charge ? `${creditLabel(job.charge.amount, job.charge.unit)} · ${job.charge.status}` : ''}</p></> : readyResult ? <><h2>Download result</h2><p>{artifactInfo(job?.result)}</p>{backgroundOperation && <BackgroundOptions selected={selectedBackground} onChange={setSelectedBackground} disabled={!!busy} />}<button className="button button-primary" type="button" onClick={() => void download()} disabled={!!busy}><Download size={19} />{busy === 'Preparing your download' ? 'Preparing…' : `Download ${kind === 'video' ? 'video' : job?.result?.format ?? 'JPG'}`}</button>{job?.result?.expiresAt && <p className="workspace-small">Available until {new Date(job.result.expiresAt).toLocaleString()}</p>}<button className="button button-ghost" type="button" disabled={!!busy} onClick={() => job && void refreshCurrentJob(job.id).catch(cause => setError(displayError(cause)))}><RefreshCw size={16} />Refresh preview link</button>{kind === 'image' && job && canRefineResult(job) && <button className="workspace-text-button" type="button" onClick={startRefinement} disabled={!capabilities.find(value => value.operation === 'image-refine')?.enabled}><Brush size={17} />Refine remaining marks</button>}{kind === 'video' && <button className="workspace-text-button" type="button" onClick={() => { if (editingLocked) return; invalidateQuote(); setJob(null); setHasSelection(false); setFixedArea(true); mask.current?.clear(); window.history.replaceState({}, '', '/app/video'); }} disabled={editingLocked}><RefreshCw size={17} />Adjust area & process again</button>}<p className="workspace-small">Each new processing task shows its cost on the button.</p></> : <>
                 <h2>{kind === 'video' ? 'Choose what to remove' : 'Processing details'}</h2>
                 {kind === 'video' ? <><label className="workspace-radio"><input type="radio" name="video-mode" checked={!fixedArea} onChange={() => { if (editingLocked) return; invalidateQuote(); setFixedArea(false); mask.current?.clear(); }} disabled={editingLocked} /><span><strong>Automatic detection</strong><small>Let AI find visible watermarks.</small></span></label><label className="workspace-radio"><input type="radio" name="video-mode" checked={fixedArea} onChange={() => { if (editingLocked) return; invalidateQuote(); setFixedArea(true); }} disabled={editingLocked} /><span><strong>Fixed area</strong><small>For watermarks that stay in one place.</small></span></label><p className="workspace-small">The area applies to the entire video. Moving-watermark tracking is not supported.</p></> : <><p className="workspace-small">{balance?.walletMode === 'unified' ? 'Uses your shared Credits balance. Reward Credits are used first.' : mode === 'pro' ? 'PRO uses administrator processing credits. Purchased image credits do not apply.' : backgroundOperation || objectOperation ? 'Uses free image uses first, then purchased image credits. Administrator processing credits do not apply.' : 'Standard uses free image uses first, then purchased image credits.'}</p><p className="workspace-small">{objectOperation ? 'Output full-resolution PNG. Paint or lasso the object before processing.' : backgroundOperation ? 'Output transparent PNG. Background color changes are local and use no credits.' : 'Output JPG. Transparency is flattened to white. Prepare an image with its longest edge at 6000 px or less.'}</p></>}
                 {!failedRefinement && actionBlock}
@@ -432,7 +595,7 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
                 {capability && !canOperate && <p className="workspace-small">{capability.reason ?? 'This operation is not available yet. Your file has not been processed.'}</p>}
                 {job && ['FAILED', 'REFUNDED', 'EXPIRED'].includes(job.status) && <div className="workspace-task-failure"><h3>{processingLabel(job.status)}</h3><p>{job.error}</p><p>{job.charge.status === 'refunded' ? 'Your reserved credits were returned.' : `Credit status: ${job.charge.status}.`}</p>{job.status === 'EXPIRED' && <p>Choose the original file to prepare a new task.</p>}</div>}
               </>}
-              {!processing && !uncertainSubmission && <button className="workspace-replace" type="button" onClick={() => input.current?.click()} disabled={editingLocked}><CloudUpload size={16} />Upload file</button>}
+              {!processing && !uncertainSubmission && <button className="workspace-replace" type="button" onClick={() => input.current?.click()} disabled={editingLocked}><CloudUpload size={16} />Replace file</button>}
               {file && !inputArtifact && !processing && !uncertainSubmission && <button className="workspace-text-button" type="button" onClick={() => void discardDraft()} disabled={!!busy}>Discard local draft</button>}
             </aside>
           </div>

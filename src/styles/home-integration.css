@@ -7,6 +7,7 @@
 .home-blueprint .hero-copy > p { max-width:690px; margin:16px auto 0; }
 .home-blueprint .hero-workbench { width:1160px; max-width:calc(100% - 120px); grid-template-columns:minmax(0,640fr) minmax(0,480fr); gap:40px; align-items:start; }
 .home-blueprint .compare-panel,.home-blueprint .upload-panel { min-height:0; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+.home-blueprint [data-hero-preview] > .image-display { border-radius:18px; }
 .home-blueprint .upload-panel > astro-island > .tool-card { padding:0; border:0; box-shadow:none; background:transparent; }
 .home-blueprint .upload-panel .tool-heading { display:none; }
 .home-blueprint .result-panel img { height:200px; object-fit:contain; }
@@ -159,7 +160,8 @@
 .home-blueprint .guides-section,.home-blueprint .faq-section { border:0; }
 .home-blueprint .guides-section .section-heading { display:block; text-align:center; }
 .home-blueprint .guides-section .section-heading > div { max-width:none; }
-.home-blueprint .guides-section .section-heading :is(.eyebrow,p,.outline-button),.home-blueprint .removal-section .section-heading > p,.home-blueprint .faq-section .section-heading > p { display:none; }
+.home-blueprint .guides-section .section-heading :is(.eyebrow,p),.home-blueprint .removal-section .section-heading > p,.home-blueprint .faq-section .section-heading > p { display:none; }
+.home-blueprint .guides-section .section-heading .outline-button { margin-top:18px; display:inline-flex; }
 .home-blueprint .guides-list-grid { width:1200px; max-width:100%; margin:auto; gap:26px; }
 .home-blueprint .guides-list { padding:9px 28px; border-radius:18px; }
 .home-blueprint .guides-list li a { min-height:67px; padding:14px 2px; font-size:14px; line-height:1.35; }

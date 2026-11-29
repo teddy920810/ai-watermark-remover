@@ -60,6 +60,8 @@ Give the new export an unambiguous filename. Compare its slide count with the so
 
 For a PDF reading copy, Gamma also documents a separate browser-print path for personal printing. That does not produce an editable PPTX and should not replace this PowerPoint workflow. Choose the output according to the recipient’s actual editing requirements.
 
+See also [converting Gamma to PowerPoint](https://www.watermarkgemini.com/blog/gamma-to-ppt-converter).
+
 ## Part 2 Edit an existing PowerPoint copy
 
 Use local editing only when you have permission and the presentation structure allows it. This can be practical for an authorized old export when the original project is unavailable, but it is not a promise that every Gamma file contains a removable badge object.
@@ -139,6 +141,8 @@ In PowerPoint, use the picture replacement command for the selected photo, then 
 Review every slide in Slide Show view as well as Normal view. Look for remaining badges, displaced objects and missing content at the edges. Test a hyperlink, edit one table cell and inspect speaker notes if those are part of the delivery. Save, close and reopen the file to confirm that the checked version is the one being shared.
 
 Create a PDF proof only after the PowerPoint looks correct. It is useful for checking appearance, but it does not prove that the PPTX remains editable. Give the recipient the required editable copy and, when useful, the corresponding proof from the same revision.
+
+See also [handling a Gamma watermark in a PDF](https://www.watermarkgemini.com/blog/remove-gamma-watermark-pdf).
 
 ## Frequently asked questions
 

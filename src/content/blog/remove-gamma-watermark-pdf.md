@@ -125,6 +125,8 @@ Check the document at normal reading size and, where appropriate, print a sample
 
 Name the final copy clearly and keep the original. When the recipient needs editable slides as well as a PDF, provide the source presentation separately. PDF appearance and PowerPoint editability are different requirements and should be checked independently.
 
+See also [handling a Gamma watermark in PowerPoint](https://www.watermarkgemini.com/blog/remove-gamma-watermark-powerpoint).
+
 ## Frequently asked questions
 
 ### Is there a free Gamma watermark remover for PDF

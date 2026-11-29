@@ -25,6 +25,8 @@ A mark you can point to in the image is a visual element. It may have been gener
 
 Content Credentials are different. OpenAI's provenance documentation describes C2PA as signed metadata containing issuer and AI-use information. It also describes supported SynthID signals embedded in media. The verification service checks those signals separately from visible watermarks and labels.
 
+See also [how ChatGPT image watermarking works](https://www.watermarkgemini.com/blog/does-chatgpt-watermark-images).
+
 | **What you have** | **What it means for cleanup** |
 | --- | --- |
 | A selectable logo or text layer | Edit the layer and export a new copy |
@@ -129,6 +131,8 @@ Visual cleanup and provenance verification answer different questions. The first
 If you need to understand the file's origin signals, use an appropriate verification service on the original file and read each result independently. OpenAI's API documentation distinguishes C2PA and SynthID results and explains that the absence of a detected signal does not establish human authorship.
 
 Do not make a “provenance removed” claim from a before-and-after screenshot. A screenshot shows appearance, not the presence or absence of signed metadata or an embedded signal. WatermarkGemini's visible-overlay workflow does not establish support for removing C2PA, SynthID, or other invisible provenance.
+
+See also [checking AI provenance with Google’s SynthID Detector](https://www.watermarkgemini.com/blog/google-synthid-detector).
 
 Also check ordinary image quality. A soft patch can be more distracting than the original mark. Look at the repair at normal size, then zoom in to inspect edges and text. A different crop, clean source, or deliberate redesign may be preferable to repeated reconstruction.
 

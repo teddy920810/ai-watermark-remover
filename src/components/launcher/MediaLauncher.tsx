@@ -95,7 +95,7 @@ export default function MediaLauncher({ source = 'landing', recommendation, comp
       <div className="launcher-link-field"><input ref={linkInput} id={linkId} type="url" inputMode="url" autoComplete="off" spellCheck={false} placeholder="https://www.tiktok.com/@user/video/…" maxLength={resolverOperationCatalog['tiktok-video-resolve'].maxUrlLength} value={link} disabled={!hydrated} required aria-describedby={`${linkId}-help`} onChange={event => { setLink(event.target.value); setError(''); }} />{link && <button className="launcher-link-clear" type="button" aria-label="Clear TikTok URL" onClick={() => { setLink(''); setError(''); linkInput.current?.focus(); }}><X size={17} aria-hidden="true" /></button>}</div>
       <button className={compact ? buttonClassName : 'button button-primary'} type="submit" disabled={!hydrated || !link.trim()}><Download size={18} aria-hidden="true" />Save Video</button>
     </div>
-    <p id={`${linkId}-help`} className="launcher-link-help">Paste a full TikTok video link to preview and save an MP4.</p>
+    <p id={`${linkId}-help`} className="launcher-link-help">Paste a full tiktok.com/@user/video/… link (short vt.tiktok.com / vm.tiktok.com links are not supported yet).</p>
     {error && <p className="launcher-link-error" role="alert">{error}</p>}
   </form>;
   if (linkWorkspace) return <div className={`media-launcher media-launcher-link${compact ? ' media-launcher-compact' : ''}`} data-link-tool-launcher="tiktok">

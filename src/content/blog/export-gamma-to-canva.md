@@ -39,9 +39,13 @@ Open the deck in a browser and verify that you can export it. View it in Present
 
 If your deck contains a live chart or an interactive block, record what the destination must preserve. For a live chart, save the underlying numbers in an approved source and plan to rebuild the chart if necessary. For a web embed, prepare an approved still or a link if the imported deck cannot reproduce it.
 
+See also [exporting Gamma to PDF, PowerPoint, or PNG](https://www.watermarkgemini.com/blog/how-to-export-gamma).
+
 ### Export the cards as PowerPoint
 
 Open Share and then Export, or use Gamma’s documented export action in the deck menu. Select all cards if you are moving the whole presentation. Choose the PowerPoint option and save the downloaded PPTX. If you are testing only a representative card, confirm the selected range before exporting.
+
+See also [converting Gamma to PowerPoint](https://www.watermarkgemini.com/blog/gamma-to-ppt-converter).
 
 ### Verify the downloaded PPTX
 

@@ -70,6 +70,8 @@
 .credits-header nav { margin-left: auto; }
 .credits-header .header-auth { margin-left: auto; }
 .credits-back { display: none; width: fit-content; margin-bottom: 12px; color: var(--brand-blue-text); font-size: .78rem; }
+.pricing-mobile-nav { display: none; justify-content: center; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 14px; font-size: .82rem; font-weight: 700; color: var(--brand-blue-text); }
+.pricing-mobile-nav a { padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--card); }
 .workspace-balances { flex-wrap: wrap; }
 .workspace-image-use-link { color: var(--brand-blue-text); text-decoration: underline; font-weight: 700; }
 .image-credit-price { margin: 12px 0; color: var(--muted); font-size: .82rem; line-height: 1.65; }
@@ -78,6 +80,7 @@
   .credit-package { padding: 30px; }
   .credits-header nav { display: none; }
   .credits-back { display: block; }
+  .pricing-mobile-nav { display: flex; }
   .payment-rates { align-items: stretch; flex-direction: column; gap: 22px; }
   .payment-rates-intro, .payment-rates dl { flex-basis: auto; }
   .payment-rates dl > div:first-child { padding-left: 0; border-left: 0; }

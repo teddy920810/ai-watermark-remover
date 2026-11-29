@@ -35,6 +35,8 @@ For an authorized saved photo, consider an image editor. For a project you can s
 
 Open the file and look at the picture itself. If the Facetune name is visible over the image, it is part of what you see in the saved frame. If the name appears only in a filename or a device's information screen, changing that information is a different task and does not remove pixels from the image. Check a video during playback, because a mark may not appear in the same place throughout the clip.
 
+See also [iPhone watermark remover apps](https://www.watermarkgemini.com/blog/best-watermark-remover-apps-iphone).
+
 ## Part 2. Remove a Watermark from an Existing Facetune Export
 
 ### Way 1. Remove a Facetune Photo Watermark with WatermarkGemini

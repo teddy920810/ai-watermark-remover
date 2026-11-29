@@ -47,6 +47,8 @@ Before choosing a workflow, record the effect or model name, account plan, and w
 
 Use a small, non-sensitive input that you own or are authorized to upload. A single test is usually enough to establish whether that workflow’s exported file carries a visible logo; you do not need to generate a whole campaign first.
 
+See also [Seedream export options for visible watermarks](https://www.watermarkgemini.com/blog/seedream-5-5-watermark).
+
 1.  Open the specific effect page and read the free-use wording. Check the remaining allowance and whether signing in changes the available options.
 2.  Choose the effect and supported input. If it animates a photo, use a sharp image with clear subject boundaries and appropriate permission from any identifiable person.
 3.  Read the generation or export cost before proceeding. A free daily effect does not make every model, quality setting, or studio operation free.
@@ -81,6 +83,8 @@ If the pricing page is unclear about old generations, ask a concrete question: �
 ## If a paid export still shows a watermark
 
 Start with identification rather than immediately processing the picture. Is the visible mark PixelDojo branding, an element generated inside the scene, a template’s graphic, or a social platform’s overlay? The remedy depends on that distinction.
+
+See also [Qwen Studio watermark and export options](https://www.watermarkgemini.com/blog/qwen-studio-watermark).
 
 First, verify that the correct account and plan are active. Then return to the original generation and use the download route supplied for that plan. Avoid relying on a cached preview, a previously saved free file, or a social repost. Give the downloaded file a new name so you can compare versions reliably.
 

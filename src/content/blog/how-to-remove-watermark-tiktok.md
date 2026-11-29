@@ -28,6 +28,8 @@ If you saved one of your own TikTok videos and only have the watermarked copy, s
 
 For an authorized TikTok video, first look for the clean source file or original export. If that is not available, use a video editor that can handle a selected area across the clip, then preview every position where the moving mark appears before exporting. Crop only when the mark sits at an edge and the new composition still works. A sticker or blur is a visual workaround, not a true removal. For a separate cover or Photo Mode image, use the WatermarkGemini still-image route below; its TikTok video feature is currently marked Coming Soon. \[3, 4\]
 
+See also [CapCut’s Editing Made Easy label on TikTok](https://www.watermarkgemini.com/blog/capcut-editing-made-easy-tiktok-label).
+
 | **Route** | **Best for** | **Main trade-off** |
 | --- | --- | --- |
 | Restore a clean original | You own the source or project | May not be available after saving |
@@ -178,7 +180,7 @@ Official feature and help pages checked September 19, 2026. Product descriptions
 
 \[1\] CapCut desktop guide — Desktop AI removal controls and visual alternatives. [https://www.capcut.com/resource/removing-tiktok-watermark-free](https://www.capcut.com/resource/removing-tiktok-watermark-free)
 
-\[2\] Apple Photos crop guide — Cropping a video on iPhone. [https://support.apple.com/en-za/guide/iphone/iph0f3ebb1dd/ios](https://support.apple.com/en-za/guide/iphone/iph0f3ebb1dd/ios)
+\[2\] Apple Photos crop guide — Cropping a video on iPhone. [Apple’s guide to cropping videos on iPhone](https://support.apple.com/en-za/guide/iphone/iph0f3ebb1dd/ios)
 
 \[3\] WatermarkGemini homepage — Supported image files, sign-in, pricing statement and retention policy. [https://www.watermarkgemini.com/](https://www.watermarkgemini.com/)
 

@@ -1,5 +1,7 @@
 ---
 slug: jpg-png-webp-image-format-guide
+coverImage: /uploads/seo-20261129/image-format-guide.svg
+coverAlt: "Editorial comparison of JPG for photographs, PNG for transparency and WebP for web delivery."
 title: "JPG vs PNG vs WebP: Best Image Format for Your Website"
 description: Understand the practical differences between JPG, PNG, and WEBP
   before cleaning or exporting an image.
@@ -18,6 +20,10 @@ JPG is widely compatible and efficient for photos. Because it uses lossy compres
 
 PNG supports transparent backgrounds and sharp graphic edges. It is a strong choice for logos and interface assets, but photographs may produce larger files.
 
+See also [making a signature transparent as a PNG](https://www.watermarkgemini.com/blog/make-signature-transparent-png).
+
 ## WEBP for the web
 
 WEBP offers modern compression and can support transparency. It is often a good delivery format for websites when browser compatibility is not a concern.
+
+If the delivery copy needs less file-level information, see [checking and removing image metadata](https://www.watermarkgemini.com/blog/how-to-remove-metadata-from-image).

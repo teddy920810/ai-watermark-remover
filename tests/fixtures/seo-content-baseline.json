@@ -4,7 +4,7 @@
   "files": [
     {
       "file": "src/content/blog/how-to-remove-date-stamp-from-photo.md",
-      "semanticSha256": "4061f3826cca76105e9a717995afcb7121dcddc42099c7e24595b3fd815ed8b0",
+      "semanticSha256": "6b1f6874fc1349f20af1ded5d6b8dcddf478d0d406e33cfc2674a5e4768f35d5",
       "images": [
         {
           "path": "/frontmatter/coverImage",
@@ -29,11 +29,12 @@
           "image": "/uploads/how-to-remove-date-stamp-from-photo-figure-4.jpg",
           "alt": "Illustrative desktop photo-retouching scene showing a date-stamp repair, not an official Photoshop screenshot."
         }
-      ]
+      ],
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187"
     },
     {
       "file": "src/content/blog/how-to-remove-gpt-image-2-5-grain-noise.md",
-      "semanticSha256": "e7efae2c7c0196e5f0d756097887d900b35da69331da15ac783118bbb7e2a81a",
+      "semanticSha256": "06fcf65d29862f42b7b94828a50afca9313b5747f72c3be089bc7bf8aed280af",
       "images": [
         {
           "path": "/frontmatter/coverImage",
@@ -58,11 +59,12 @@
           "image": "/uploads/how-to-remove-gpt-image-2-5-grain-noise-figure-4.png",
           "alt": "Creator comparing two product photo versions beside a camera"
         }
-      ]
+      ],
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187"
     },
     {
       "file": "src/content/blog/how-to-remove-grok-watermark.md",
-      "semanticSha256": "81f27a9c586d3f95ae6ab2072e89497f168883a0e0e0f4393d564255ede362b3",
+      "semanticSha256": "c31d46c2a0d2e5f3e091083da498850ee612df83b67130cde431e5077bd3af89",
       "images": [
         {
           "path": "markdown",
@@ -79,11 +81,12 @@
           "image": "/uploads/how-to-remove-grok-watermark-figure-3.png",
           "alt": "WatermarkGemini workflow for a separate authorized supporting image in a Grok-centered content project."
         }
-      ]
+      ],
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187"
     },
     {
       "file": "src/content/blog/how-to-remove-instagram-watermark.md",
-      "semanticSha256": "0cbe5a7b7be95ee048e9f19c8de230ba65a4d3b62cafc1955cfba7ed7220d589",
+      "semanticSha256": "76594613ee95ca79f5b4bf896adeb6460808e0d1afe2ceb3630baf95f476d0b3",
       "images": [
         {
           "path": "/frontmatter/coverImage",
@@ -178,11 +181,12 @@
           "image": "/uploads/how-to-remove-instagram-watermark-figure-18.jpg",
           "alt": "Clean vertical beach sunset video frame with no platform watermark."
         }
-      ]
+      ],
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187"
     },
     {
       "file": "src/content/blog/how-to-remove-metadata-from-image.md",
-      "semanticSha256": "670b85d48bfd794e64e1a664204c88e1e849782a3b9eca57b634d7babb9c95c0",
+      "semanticSha256": "2e30a5a855a9f140dad1c33a61457edefa36707bf3c31497146cb2f3846660fc",
       "images": [
         {
           "path": "/frontmatter/coverImage",
@@ -207,11 +211,12 @@
           "image": "/uploads/how-to-remove-metadata-from-image-figure-3.png",
           "alt": "Person reviewing a visible label on an authorized product image."
         }
-      ]
+      ],
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187"
     },
     {
       "file": "src/content/blog/how-to-remove-samsung-watermark-from-photos.md",
-      "semanticSha256": "fbf8dc975447010e6acd8cdbc428aaf630d6c076f356b12190cb5425d22af81c",
+      "semanticSha256": "b4940f79fc27400a8d521c4122351f6363199d6c8da4fce5a14db3bc1ca9313a",
       "images": [
         {
           "path": "/frontmatter/coverImage",
@@ -291,63 +296,69 @@
           "image": "/uploads/how-to-remove-samsung-watermark-from-photos-figure-15.jpg",
           "alt": "Clean illustrative photo of alpine mountains and lake without visible phone model watermark."
         }
-      ]
+      ],
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187"
     },
     {
       "file": "src/content/blog/remove-moving-watermark-from-video.md",
-      "semanticSha256": "88189f9c36838ef0ab9db57227f72fbe6b710fbcf2654c0aa08abafb20bc40fb",
+      "semanticSha256": "62b814ee4dc940d84f23928082bcf1914b5a9555340a3ec89f33d0f0ddac70a3",
       "images": [
         {
           "path": "markdown",
           "image": "/uploads/moving-watermark-situation.png",
-          "alt": ""
+          "alt": "Match the moving-watermark situation before choosing a tool."
         },
         {
           "path": "markdown",
           "image": "/uploads/moving-watermark-methods-compared.png",
-          "alt": ""
+          "alt": "Crop, tracked cover, temporal repair, and shot replacement compared."
         },
         {
           "path": "markdown",
           "image": "/uploads/remove-moving-watermark-from-original-object.png",
-          "alt": ""
+          "alt": "Source-layer removal keeps the original composition intact and is the preferred route whenever an editable project is available."
         },
         {
           "path": "markdown",
           "image": "/uploads/crop-watermark.png",
-          "alt": ""
+          "alt": "Crop only when the watermark stays in a safe edge zone and the new composition still supports the subject."
         },
         {
           "path": "markdown",
           "image": "/uploads/track-the-moving-watermark.png",
-          "alt": ""
+          "alt": "Track the moving region within one shot, then review it in motion."
         },
         {
           "path": "markdown",
           "image": "/uploads/temporal-repair-for-moving-watermark.png",
-          "alt": ""
+          "alt": "Temporal repair needs a tracked area and a clean surrounding background; inspect the whole motion path before export."
         },
         {
           "path": "markdown",
           "image": "/uploads/replace-the-shot-for-moving-watermark.png",
-          "alt": ""
+          "alt": "Replace a shot when repair would visibly damage a face, text, product detail, or a complex edit point."
         },
         {
           "path": "markdown",
           "image": "/uploads/temporal-qa-before-the-final-export.png",
-          "alt": ""
+          "alt": "Temporal QA before the final export."
         },
         {
           "path": "markdown",
           "image": "/uploads/watermarkgemini-workflow-for-moving-watermark.png",
-          "alt": ""
+          "alt": "WatermarkGemini workflow for a video thumbnail, cover, poster, screenshot, or exported still."
         }
-      ]
+      ],
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187"
     },
     {
       "file": "src/content/homepage/home.json",
-      "semanticSha256": "6752c0f7dee51c4484c0e2afdeef1c67d562d75528247220aad661e22291fe41",
+      "semanticSha256": "8c1f053c7189d6abea08a042a23cbbf6e0fa2155c41bacd29d846d808392d666",
       "images": [
+        {
+          "path": "/shareImage",
+          "value": "/uploads/og-card.svg"
+        },
         {
           "path": "/hero/samples/0/image",
           "value": "/uploads/content-api/7e8cdeb0709d4133eb01d84d/gemini-watermark-remover-hero-03-serum-product-before-d397e6da83740ca6.webp"
@@ -382,75 +393,111 @@
         },
         {
           "path": "/useCases/0/image",
-          "value": "/uploads/home-blueprint/results/result-01-logo-hiker.png"
+          "value": "/uploads/home-blueprint/results/result-01-logo-hiker-before.png"
         },
         {
           "path": "/useCases/0/imageAlt",
           "value": "Hiker in a mountain landscape for a branded logo removal comparison"
         },
         {
+          "path": "/useCases/0/afterImage",
+          "value": "/uploads/home-blueprint/results/result-01-logo-hiker.png"
+        },
+        {
           "path": "/useCases/1/image",
-          "value": "/uploads/home-blueprint/results/result-02-magazine-model.png"
+          "value": "/uploads/home-blueprint/results/result-02-magazine-model-before.png"
         },
         {
           "path": "/useCases/1/imageAlt",
           "value": "Fashion model for a magazine-cover text removal comparison"
         },
         {
+          "path": "/useCases/1/afterImage",
+          "value": "/uploads/home-blueprint/results/result-02-magazine-model.png"
+        },
+        {
           "path": "/useCases/2/image",
-          "value": "/uploads/home-blueprint/results/result-03-gemini-water.png"
+          "value": "/uploads/home-blueprint/results/result-03-gemini-water-before.png"
         },
         {
           "path": "/useCases/2/imageAlt",
           "value": "Portrait in water for an AI-generated mark removal comparison"
         },
         {
+          "path": "/useCases/2/afterImage",
+          "value": "/uploads/home-blueprint/results/result-03-gemini-water.png"
+        },
+        {
           "path": "/useCases/3/image",
-          "value": "/uploads/home-blueprint/results/result-04-date-pyramids.png"
+          "value": "/uploads/home-blueprint/results/result-04-date-pyramids-before.png"
         },
         {
           "path": "/useCases/3/imageAlt",
           "value": "Tourist in front of pyramids for a date stamp removal comparison"
         },
         {
+          "path": "/useCases/3/afterImage",
+          "value": "/uploads/home-blueprint/results/result-04-date-pyramids.png"
+        },
+        {
           "path": "/useCases/4/image",
-          "value": "/uploads/home-blueprint/results/result-05-signature-invoice.png"
+          "value": "/uploads/home-blueprint/results/result-05-signature-invoice-before.png"
         },
         {
           "path": "/useCases/4/imageAlt",
           "value": "Invoice document for a handwritten signature removal comparison"
         },
         {
+          "path": "/useCases/4/afterImage",
+          "value": "/uploads/home-blueprint/results/result-05-signature-invoice.png"
+        },
+        {
           "path": "/features/items/0/image",
-          "value": "/uploads/home-blueprint/features/feature-01-cream-branded-base.png"
+          "value": "/uploads/home-blueprint/features/feature-01-cream-branded-base-before.png"
         },
         {
           "path": "/features/items/0/imageAlt",
           "value": "Branded cream jar product photo for transparent watermark removal comparison"
         },
         {
+          "path": "/features/items/0/afterImage",
+          "value": "/uploads/home-blueprint/features/feature-01-cream-branded-base.png"
+        },
+        {
           "path": "/features/items/1/image",
-          "value": "/uploads/home-blueprint/features/feature-02-date-base.png"
+          "value": "/uploads/home-blueprint/features/feature-02-date-base-before.png"
         },
         {
           "path": "/features/items/1/imageAlt",
           "value": "Portrait in front of a detailed stone building for date watermark removal comparison"
         },
         {
+          "path": "/features/items/1/afterImage",
+          "value": "/uploads/home-blueprint/features/feature-02-date-base.png"
+        },
+        {
           "path": "/features/items/2/image",
-          "value": "/uploads/home-blueprint/features/feature-03-travel-clean-base.png"
+          "value": "/uploads/home-blueprint/features/feature-03-travel-clean-base-before.png"
         },
         {
           "path": "/features/items/2/imageAlt",
           "value": "Clean travel portrait with a dog in Santorini for multi-element watermark removal comparison"
         },
         {
+          "path": "/features/items/2/afterImage",
+          "value": "/uploads/home-blueprint/features/feature-03-travel-clean-base.png"
+        },
+        {
           "path": "/features/items/3/image",
-          "value": "/uploads/home-blueprint/features/feature-04-laptop-clean-base.png"
+          "value": "/uploads/home-blueprint/features/feature-04-laptop-clean-base-before.png"
         },
         {
           "path": "/features/items/3/imageAlt",
           "value": "Laptop showing a clean travel image ready for watermark removal comparison"
+        },
+        {
+          "path": "/features/items/3/afterImage",
+          "value": "/uploads/home-blueprint/features/feature-04-laptop-clean-base.png"
         },
         {
           "path": "/audiences/cards/0/image",
@@ -541,42 +588,131 @@
           "value": "Before-and-after architecture sketch showing a handwritten signature removed"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/117#issuecomment-6606766433"
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187",
+      "previousContentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/169"
     },
     {
       "file": "src/content/landing-pages/batch-watermark-remover.json",
-      "semanticSha256": "42cee0098c41f9c781ce8eb68a5f177544705e534b7281eab624b394ab1cd2fc",
+      "semanticSha256": "04db3dcc579839cb1d5a948d1b7d74713263319c430c12aa4e980d5c0dc55bdb",
       "images": [
         {
           "path": "/heroSamples/0/image",
-          "value": "/uploads/workflow-upload-step.png"
+          "value": "/uploads/landing-20261121/batch-watermark-remover/Hero_01_Before_538x436.png"
         },
         {
           "path": "/heroSamples/0/imageAlt",
-          "value": "Image entering the secure upload workflow"
+          "value": "Illustrative before view of a ceramic pitcher and cups with an old shop label."
+        },
+        {
+          "path": "/heroSamples/0/afterImage",
+          "value": "/uploads/landing-20261121/batch-watermark-remover/Hero_01_After_538x436.png"
+        },
+        {
+          "path": "/heroSamples/0/afterImageAlt",
+          "value": "Illustrative after view of the same ceramic catalog photo without the old label."
         },
         {
           "path": "/heroSamples/1/image",
-          "value": "/uploads/workflow-ai-detection-step.png"
+          "value": "/uploads/landing-20261121/batch-watermark-remover/Hero_02_Before_538x436.png"
         },
         {
           "path": "/heroSamples/1/imageAlt",
-          "value": "AI detecting a visible watermark area in an image"
+          "value": "Illustrative before view of an interior photo with a studio label along the rug."
+        },
+        {
+          "path": "/heroSamples/1/afterImage",
+          "value": "/uploads/landing-20261121/batch-watermark-remover/Hero_02_After_538x436.png"
+        },
+        {
+          "path": "/heroSamples/1/afterImageAlt",
+          "value": "Illustrative after view of the same interior photo without the studio label."
         },
         {
           "path": "/heroSamples/2/image",
-          "value": "/uploads/workflow-download-step.png"
+          "value": "/uploads/landing-20261121/batch-watermark-remover/Hero_03_Before_538x436.png"
         },
         {
           "path": "/heroSamples/2/imageAlt",
-          "value": "Before and after image ready for secure download"
+          "value": "Illustrative before view of a family portrait with a date stamp."
+        },
+        {
+          "path": "/heroSamples/2/afterImage",
+          "value": "/uploads/landing-20261121/batch-watermark-remover/Hero_03_After_538x436.png"
+        },
+        {
+          "path": "/heroSamples/2/afterImageAlt",
+          "value": "Illustrative after view of the same portrait without the date stamp."
+        },
+        {
+          "path": "/features/items/0/image",
+          "value": "/uploads/landing-20261121/batch-watermark-remover/Feature_01_Before_640x347.png"
+        },
+        {
+          "path": "/features/items/0/afterImage",
+          "value": "/uploads/landing-20261121/batch-watermark-remover/Feature_01_After_640x347.png"
+        },
+        {
+          "path": "/features/items/0/imageAlt",
+          "value": "Illustrative before view of folded linens with an old label along the edge."
+        },
+        {
+          "path": "/features/items/0/afterImageAlt",
+          "value": "Illustrative after view of the same linen photo without the old label."
+        },
+        {
+          "path": "/features/items/1/image",
+          "value": "/uploads/landing-20261121/batch-watermark-remover/Feature_02_Before_640x347.png"
+        },
+        {
+          "path": "/features/items/1/afterImage",
+          "value": "/uploads/landing-20261121/batch-watermark-remover/Feature_02_After_640x347.png"
+        },
+        {
+          "path": "/features/items/1/imageAlt",
+          "value": "Illustrative before view of a sneaker product photo with a logo in the bottom corner."
+        },
+        {
+          "path": "/features/items/1/afterImageAlt",
+          "value": "Illustrative after view of the same sneaker photo without the corner logo."
+        },
+        {
+          "path": "/features/items/2/image",
+          "value": "/uploads/landing-20261121/batch-watermark-remover/Feature_03_Before_640x347.png"
+        },
+        {
+          "path": "/features/items/2/afterImage",
+          "value": "/uploads/landing-20261121/batch-watermark-remover/Feature_03_After_640x347.png"
+        },
+        {
+          "path": "/features/items/2/imageAlt",
+          "value": "Illustrative before view of a lakeside cabin photo with a small signature in the frame."
+        },
+        {
+          "path": "/features/items/2/afterImageAlt",
+          "value": "Illustrative after view of the same cabin photo without the signature."
+        },
+        {
+          "path": "/features/items/3/image",
+          "value": "/uploads/landing-20261121/batch-watermark-remover/Feature_04_Before_640x347.png"
+        },
+        {
+          "path": "/features/items/3/afterImage",
+          "value": "/uploads/landing-20261121/batch-watermark-remover/Feature_04_After_640x347.png"
+        },
+        {
+          "path": "/features/items/3/imageAlt",
+          "value": "Illustrative before view of a botanical print with old edition text."
+        },
+        {
+          "path": "/features/items/3/afterImageAlt",
+          "value": "Illustrative after view of the same botanical print without the edition text."
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/130"
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/170"
     },
     {
       "file": "src/content/landing-pages/capcut-watermark-remover.json",
-      "semanticSha256": "e991b80e3d5e154c1159357c7a37ea3670c3775fa45be422da64d4529b05ccaa",
+      "semanticSha256": "f519d9eaabd22847eeeb80bea26a9884d3dcaa12f23b39145fe24c6f743705e1",
       "images": [
         {
           "path": "/process/steps/0/image",
@@ -604,54 +740,118 @@
         },
         {
           "path": "/features/items/0/image",
-          "value": "/uploads/capcut-operations-feature-1.png"
+          "value": "/uploads/landing-20261121/capcut-watermark-remover/Feature_01_Before_640x347.png"
+        },
+        {
+          "path": "/features/items/0/afterImage",
+          "value": "/uploads/landing-20261121/capcut-watermark-remover/Feature_01_After_640x347.png"
         },
         {
           "path": "/features/items/0/imageAlt",
-          "value": "Use an export you can edit"
+          "value": "Illustrative before view of a portable speaker with a CapCut-style mark in the corner."
+        },
+        {
+          "path": "/features/items/0/afterImageAlt",
+          "value": "Illustrative after view of the same speaker frame without that mark."
         },
         {
           "path": "/features/items/1/image",
-          "value": "/uploads/capcut-operations-feature-2.png"
+          "value": "/uploads/landing-20261121/capcut-watermark-remover/Feature_02_Before_640x347.png"
+        },
+        {
+          "path": "/features/items/1/afterImage",
+          "value": "/uploads/landing-20261121/capcut-watermark-remover/Feature_02_After_640x347.png"
         },
         {
           "path": "/features/items/1/imageAlt",
-          "value": "Identify the visible area"
+          "value": "Illustrative before view of a potted plant and watering can with a CapCut-style mark."
+        },
+        {
+          "path": "/features/items/1/afterImageAlt",
+          "value": "Illustrative after view of the same plant and watering-can frame without that mark."
         },
         {
           "path": "/features/items/2/image",
-          "value": "/uploads/capcut-operations-feature-3.png"
+          "value": "/uploads/landing-20261121/capcut-watermark-remover/Feature_03_Before_640x347.png"
+        },
+        {
+          "path": "/features/items/2/afterImage",
+          "value": "/uploads/landing-20261121/capcut-watermark-remover/Feature_03_After_640x347.png"
         },
         {
           "path": "/features/items/2/imageAlt",
-          "value": "Review before you export"
+          "value": "Illustrative before view of a courtyard door with a CapCut-style mark in the corner."
+        },
+        {
+          "path": "/features/items/2/afterImageAlt",
+          "value": "Illustrative after view of the same courtyard frame without that mark."
+        },
+        {
+          "path": "/features/items/3/image",
+          "value": "/uploads/landing-20261121/capcut-watermark-remover/Feature_04_Before_640x347.png"
+        },
+        {
+          "path": "/features/items/3/afterImage",
+          "value": "/uploads/landing-20261121/capcut-watermark-remover/Feature_04_After_640x347.png"
+        },
+        {
+          "path": "/features/items/3/imageAlt",
+          "value": "Illustrative before view of a lantern and lavender with a CapCut-style mark in the corner."
+        },
+        {
+          "path": "/features/items/3/afterImageAlt",
+          "value": "Illustrative after view of the same lantern frame without that mark."
         },
         {
           "path": "/heroSamples/0/image",
-          "value": "/uploads/capcut-operations-feature-1.png"
+          "value": "/uploads/landing-20261121/capcut-watermark-remover/Hero_01_Before_538x436.png"
         },
         {
           "path": "/heroSamples/0/imageAlt",
-          "value": "Use an export you can edit"
+          "value": "Illustrative before view of a camper by the sea with a CapCut-style mark in the corner."
+        },
+        {
+          "path": "/heroSamples/0/afterImage",
+          "value": "/uploads/landing-20261121/capcut-watermark-remover/Hero_01_After_538x436.png"
+        },
+        {
+          "path": "/heroSamples/0/afterImageAlt",
+          "value": "Illustrative after view of the same coastal camper frame without that mark."
         },
         {
           "path": "/heroSamples/1/image",
-          "value": "/uploads/capcut-operations-feature-2.png"
+          "value": "/uploads/landing-20261121/capcut-watermark-remover/Hero_02_Before_538x436.png"
         },
         {
           "path": "/heroSamples/1/imageAlt",
-          "value": "Identify the visible area"
+          "value": "Illustrative before view of a strawberry tart beside a cup of coffee with a CapCut-style mark."
+        },
+        {
+          "path": "/heroSamples/1/afterImage",
+          "value": "/uploads/landing-20261121/capcut-watermark-remover/Hero_02_After_538x436.png"
+        },
+        {
+          "path": "/heroSamples/1/afterImageAlt",
+          "value": "Illustrative after view of the same café frame without that mark."
         },
         {
           "path": "/heroSamples/2/image",
-          "value": "/uploads/capcut-operations-feature-3.png"
+          "value": "/uploads/landing-20261121/capcut-watermark-remover/Hero_03_Before_538x436.png"
         },
         {
           "path": "/heroSamples/2/imageAlt",
-          "value": "Review before you export"
+          "value": "Illustrative before view of a red canoe on a mountain lake with a CapCut-style mark."
+        },
+        {
+          "path": "/heroSamples/2/afterImage",
+          "value": "/uploads/landing-20261121/capcut-watermark-remover/Hero_03_After_538x436.png"
+        },
+        {
+          "path": "/heroSamples/2/afterImageAlt",
+          "value": "Illustrative after view of the same lake frame without that mark."
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/130"
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/170"
     },
     {
       "file": "src/content/landing-pages/facebook-watermark-remover.json",
@@ -770,7 +970,7 @@
     },
     {
       "file": "src/content/landing-pages/gemini-watermark-remover.json",
-      "semanticSha256": "cc49a823409e8133dd70bd27862748042fd7a80c1392f3947dd2b77406045f31",
+      "semanticSha256": "cf3dfb422f5e3d3d410ccdd56561babd3265f7b5c2eb675725fed5b712442749",
       "images": [
         {
           "path": "/heroSamples/0/image",
@@ -881,7 +1081,8 @@
           "value": "/uploads/landing-20261114/gemini-watermark-remover/Feature_538x436/feature-04-after.webp"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187",
+      "previousContentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
     },
     {
       "file": "src/content/landing-pages/grok-watermark-remover.json",
@@ -976,38 +1177,126 @@
     },
     {
       "file": "src/content/landing-pages/instagram-watermark-remover.json",
-      "semanticSha256": "4cfd4c596200c68d3b9450a2640caa47425906ed65d9214bec478fd39aa7c8f6",
+      "semanticSha256": "0eeb57e0b360b4621dd462ea5bf74cbe2e1846623da64c682dfffd282ff72912",
       "images": [
         {
           "path": "/heroSamples/0/image",
-          "value": "/uploads/workflow-upload-step.png"
+          "value": "/uploads/landing-20261121/instagram-watermark-remover/Hero_01_Before_538x436.png"
         },
         {
           "path": "/heroSamples/0/imageAlt",
-          "value": "Image entering the secure upload workflow"
+          "value": "Illustrative before view of a dance rehearsal frame with an Instagram logo and handle."
+        },
+        {
+          "path": "/heroSamples/0/afterImage",
+          "value": "/uploads/landing-20261121/instagram-watermark-remover/Hero_01_After_538x436.png"
+        },
+        {
+          "path": "/heroSamples/0/afterImageAlt",
+          "value": "Illustrative after view of the same dance rehearsal frame without the logo and handle."
         },
         {
           "path": "/heroSamples/1/image",
-          "value": "/uploads/workflow-ai-detection-step.png"
+          "value": "/uploads/landing-20261121/instagram-watermark-remover/Hero_02_Before_538x436.png"
         },
         {
           "path": "/heroSamples/1/imageAlt",
-          "value": "AI detecting a visible watermark area in an image"
+          "value": "Illustrative before view of a latte preparation frame with an Instagram logo and handle."
+        },
+        {
+          "path": "/heroSamples/1/afterImage",
+          "value": "/uploads/landing-20261121/instagram-watermark-remover/Hero_02_After_538x436.png"
+        },
+        {
+          "path": "/heroSamples/1/afterImageAlt",
+          "value": "Illustrative after view of the same latte preparation frame without the logo and handle."
         },
         {
           "path": "/heroSamples/2/image",
-          "value": "/uploads/workflow-download-step.png"
+          "value": "/uploads/landing-20261121/instagram-watermark-remover/Hero_03_Before_538x436.png"
         },
         {
           "path": "/heroSamples/2/imageAlt",
-          "value": "Before and after image ready for secure download"
+          "value": "Illustrative before view of a pottery demonstration frame with an Instagram logo and handle."
+        },
+        {
+          "path": "/heroSamples/2/afterImage",
+          "value": "/uploads/landing-20261121/instagram-watermark-remover/Hero_03_After_538x436.png"
+        },
+        {
+          "path": "/heroSamples/2/afterImageAlt",
+          "value": "Illustrative after view of the same pottery demonstration frame without the logo and handle."
+        },
+        {
+          "path": "/features/items/0/image",
+          "value": "/uploads/landing-20261121/instagram-watermark-remover/Feature_01_Before_640x347.png"
+        },
+        {
+          "path": "/features/items/0/afterImage",
+          "value": "/uploads/landing-20261121/instagram-watermark-remover/Feature_01_After_640x347.png"
+        },
+        {
+          "path": "/features/items/0/imageAlt",
+          "value": "Illustrative before view of a fitness rehearsal frame with a visible Instagram identifier."
+        },
+        {
+          "path": "/features/items/0/afterImageAlt",
+          "value": "Illustrative after view of the same fitness frame without the Instagram identifier."
+        },
+        {
+          "path": "/features/items/1/image",
+          "value": "/uploads/landing-20261121/instagram-watermark-remover/Feature_02_Before_640x347.png"
+        },
+        {
+          "path": "/features/items/1/afterImage",
+          "value": "/uploads/landing-20261121/instagram-watermark-remover/Feature_02_After_640x347.png"
+        },
+        {
+          "path": "/features/items/1/imageAlt",
+          "value": "Illustrative before view of a jewelry close-up with an Instagram identifier in the corner."
+        },
+        {
+          "path": "/features/items/1/afterImageAlt",
+          "value": "Illustrative after view of the same jewelry close-up without the identifier."
+        },
+        {
+          "path": "/features/items/2/image",
+          "value": "/uploads/landing-20261121/instagram-watermark-remover/Feature_03_Before_640x347.png"
+        },
+        {
+          "path": "/features/items/2/afterImage",
+          "value": "/uploads/landing-20261121/instagram-watermark-remover/Feature_03_After_640x347.png"
+        },
+        {
+          "path": "/features/items/2/imageAlt",
+          "value": "Illustrative before view of a frame of a cyclist in a park with an Instagram identifier."
+        },
+        {
+          "path": "/features/items/2/afterImageAlt",
+          "value": "Illustrative after view of the same cycling frame without the identifier."
+        },
+        {
+          "path": "/features/items/3/image",
+          "value": "/uploads/landing-20261121/instagram-watermark-remover/Feature_04_Before_640x347.png"
+        },
+        {
+          "path": "/features/items/3/afterImage",
+          "value": "/uploads/landing-20261121/instagram-watermark-remover/Feature_04_After_640x347.png"
+        },
+        {
+          "path": "/features/items/3/imageAlt",
+          "value": "Illustrative before view of a baking demonstration frame with an Instagram identifier."
+        },
+        {
+          "path": "/features/items/3/afterImageAlt",
+          "value": "Illustrative after view of the same baking frame without the identifier."
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/130"
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/170"
     },
     {
       "file": "src/content/landing-pages/kling-watermark-remover.json",
-      "semanticSha256": "ac025d82e4f6b92c471a41ded6926644fc6aa352fd8d84d409d67e4873ed925b",
+      "semanticSha256": "33ab9c9683fe11bd33185c4990c3dd4a7ee654293b1fea1ad467366d0731bfc1",
       "images": [
         {
           "path": "/process/steps/0/image",
@@ -1118,11 +1407,12 @@
           "value": "/uploads/landing-20261114/kling-watermark-remover/Feature_1076x872/feature-04-after.webp"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187",
+      "previousContentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
     },
     {
       "file": "src/content/landing-pages/notebooklm-watermark-remover.json",
-      "semanticSha256": "ca13a8a8416fa270c968575746832e6d973877a3a7bc8b9750ce1cbbca415161",
+      "semanticSha256": "d0c58651d1737f80505870bc608a13079982aa48fe961e25df8fa8efb12e1877",
       "images": [
         {
           "path": "/process/steps/0/image",
@@ -1233,11 +1523,12 @@
           "value": "/uploads/landing-20261114/notebooklm-watermark-remover/Feature_1076x872/feature-04-after.webp"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187",
+      "previousContentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
     },
     {
       "file": "src/content/landing-pages/pdf-watermark-remover.json",
-      "semanticSha256": "e1d0ed8f7dd40ac46a79a98cb2a0ad160129c23cadc5089c24be1ff4220ff2e0",
+      "semanticSha256": "accc880be275a2179c25644d0021b3144feec54d4d7316cc7bbf6a5813f3ca80",
       "images": [
         {
           "path": "/process/steps/0/image",
@@ -1348,11 +1639,12 @@
           "value": "/uploads/landing-20261114/pdf-watermark-remover/Hero_1280x694/hero-03-after.webp"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187",
+      "previousContentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
     },
     {
       "file": "src/content/landing-pages/remove-background.json",
-      "semanticSha256": "09757031cd1a80bb02cf4044cbc8c881c127669ab44211410488f6958bdb9ed6",
+      "semanticSha256": "2610be3f6a6c2e9331c4af6b52c145c8918189d3a48fbdf99c795d98f3b93456",
       "images": [
         {
           "path": "/process/steps/0/image",
@@ -1380,53 +1672,118 @@
         },
         {
           "path": "/features/items/0/image",
-          "value": "/uploads/background-remover-product-photo.png"
+          "value": "/uploads/landing-20261121/remove-background/Feature_01_Product_PNG_Before_640x347.png"
+        },
+        {
+          "path": "/features/items/0/afterImage",
+          "value": "/uploads/landing-20261121/remove-background/Feature_01_Product_PNG_After_640x347.png"
         },
         {
           "path": "/features/items/0/imageAlt",
-          "value": "Product photo shown before and after background removal"
+          "value": "Illustrative before view of a purple and white sneaker in a studio setting."
+        },
+        {
+          "path": "/features/items/0/afterImageAlt",
+          "value": "Illustrative after view of the sneaker isolated against a checkerboard illustration."
         },
         {
           "path": "/features/items/1/image",
-          "value": "/uploads/background-remover-hair-detail.png"
+          "value": "/uploads/landing-20261121/remove-background/Feature_02_Hair_Edges_Before_640x347.png"
+        },
+        {
+          "path": "/features/items/1/afterImage",
+          "value": "/uploads/landing-20261121/remove-background/Feature_02_Hair_Edges_After_640x347.png"
         },
         {
           "path": "/features/items/1/imageAlt",
-          "value": "Detailed hair edges preserved on a transparent background"
+          "value": "Illustrative before view of a backlit portrait with loose strands of hair."
+        },
+        {
+          "path": "/features/items/1/afterImageAlt",
+          "value": "Illustrative after view of the same portrait isolated against a checkerboard illustration."
         },
         {
           "path": "/features/items/2/image",
-          "value": "/uploads/background-remover-background-colors.png"
+          "value": "/uploads/landing-20261121/remove-background/Feature_03_Background_Color_Before_640x347.png"
+        },
+        {
+          "path": "/features/items/2/afterImage",
+          "value": "/uploads/landing-20261121/remove-background/Feature_03_Background_Color_After_640x347.png"
         },
         {
           "path": "/features/items/2/imageAlt",
-          "value": "Background-removed subject previewed on several color options"
+          "value": "Illustrative before view of a perfume bottle with pink flowers in the background."
+        },
+        {
+          "path": "/features/items/2/afterImageAlt",
+          "value": "Illustrative after view of the perfume bottle against a solid lilac background."
+        },
+        {
+          "path": "/features/items/3/image",
+          "value": "/uploads/landing-20261121/remove-background/Feature_04_Online_Three_Steps_Before_640x347.png"
+        },
+        {
+          "path": "/features/items/3/afterImage",
+          "value": "/uploads/landing-20261121/remove-background/Feature_04_Online_Three_Steps_After_640x347.png"
+        },
+        {
+          "path": "/features/items/3/imageAlt",
+          "value": "Illustrative before view of a plant in a pot beside a bright window."
+        },
+        {
+          "path": "/features/items/3/afterImageAlt",
+          "value": "Illustrative after view of the potted plant isolated against a checkerboard illustration."
         },
         {
           "path": "/heroSamples/0/image",
-          "value": "/uploads/background-remover-product-photo.png"
+          "value": "/uploads/landing-20261121/remove-background/Hero_01_Product_Photography_Before_538x436.png"
         },
         {
           "path": "/heroSamples/0/imageAlt",
-          "value": "Product photo shown before and after background removal"
+          "value": "Illustrative before view of a skincare bottle on a bathroom counter."
+        },
+        {
+          "path": "/heroSamples/0/afterImage",
+          "value": "/uploads/landing-20261121/remove-background/Hero_01_Product_Photography_After_538x436.png"
+        },
+        {
+          "path": "/heroSamples/0/afterImageAlt",
+          "value": "Illustrative after view of the skincare bottle isolated against a checkerboard illustration."
         },
         {
           "path": "/heroSamples/1/image",
-          "value": "/uploads/background-remover-hair-detail.png"
+          "value": "/uploads/landing-20261121/remove-background/Hero_02_Portrait_Hair_Before_538x436.png"
         },
         {
           "path": "/heroSamples/1/imageAlt",
-          "value": "Detailed hair edges preserved on a transparent background"
+          "value": "Illustrative before view of a portrait against a blue sky."
+        },
+        {
+          "path": "/heroSamples/1/afterImage",
+          "value": "/uploads/landing-20261121/remove-background/Hero_02_Portrait_Hair_After_538x436.png"
+        },
+        {
+          "path": "/heroSamples/1/afterImageAlt",
+          "value": "Illustrative after view of the portrait and loose hair against a checkerboard illustration."
         },
         {
           "path": "/heroSamples/2/image",
-          "value": "/uploads/background-remover-background-colors.png"
+          "value": "/uploads/landing-20261121/remove-background/Hero_03_Pet_Fur_Before_538x436.png"
         },
         {
           "path": "/heroSamples/2/imageAlt",
-          "value": "Background-removed subject previewed on several color options"
+          "value": "Illustrative before view of a golden retriever in a garden."
+        },
+        {
+          "path": "/heroSamples/2/afterImage",
+          "value": "/uploads/landing-20261121/remove-background/Hero_03_Pet_Fur_After_538x436.png"
+        },
+        {
+          "path": "/heroSamples/2/afterImageAlt",
+          "value": "Illustrative after view of the retriever isolated against a checkerboard illustration."
         }
-      ]
+      ],
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/170"
     },
     {
       "file": "src/content/landing-pages/remove-logo-from-image.json",
