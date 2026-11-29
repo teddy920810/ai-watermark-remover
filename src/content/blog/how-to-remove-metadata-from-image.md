@@ -24,9 +24,13 @@ The safest workflow is to keep the original unchanged, work on a duplicate, and 
 
 *Review the copy you intend to share, not the original you may need to keep for editing or evidence.*
 
+See also [assessing whether a photo is AI-generated](https://www.watermarkgemini.com/blog/how-to-tell-if-photo-is-ai-generated).
+
 ## What Metadata Removal Can and Cannot Do
 
 Metadata removal can reduce file-level information such as EXIF, GPS, IPTC, XMP, comments, and some editor-generated fields when the selected method supports them. It cannot guarantee that every possible private detail is gone: format support differs, a platform may add its own data later, and visible details remain part of the pixels. It also is not a way to erase authorship disputes, a visible watermark, or an AI provenance signal. Treat a cleaned file as one privacy control, not a proof that the image is anonymous.
+
+See also [checking AI provenance with Google’s SynthID Detector](https://www.watermarkgemini.com/blog/google-synthid-detector).
 
 ## Method 1: Remove Properties on Windows
 

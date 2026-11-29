@@ -22,6 +22,8 @@ The result is generated imagery, not a recovery of the exact pixels hidden behin
 
 Start with an unwanted object that can be isolated in a supported short shot. A microphone stand at the edge of an interview, a small sign in an authorized location shot, or a distracting person crossing the background can each be a candidate. The cleaner and more consistent the surrounding background, the easier it is to evaluate the generated fill. A subject that covers an actor’s face, moves behind complex foreground detail or casts a large moving reflection deserves extra care.
 
+For this workflow, see [video object removal](https://www.watermarkgemini.com/remove-object-from-video).
+
 Adobe currently documents these limits for Generative Remove in Premiere (beta):
 
 | **Condition** | **Documented beta limit or requirement** |
@@ -81,6 +83,8 @@ Generative Remove and Generative Extend are different tasks. The former replaces
 ## Step 4: review, regenerate or return to the original
 
 Play the result on the timeline at normal speed and then inspect the edited region more closely. Compare against the original, especially when the object crosses a textured wall, shadow, reflection or person. Watch for changes that appear briefly as the camera moves: a fill can look convincing on a single paused frame and still flicker in motion.
+
+See also [fixing shadows after AI object removal](https://www.watermarkgemini.com/blog/fix-shadows-after-ai-object-removal).
 
 Check the edited region in context with the shots immediately before and after it. Look for a sudden change in lighting, perspective, repeated patterns or details that appear and disappear. Play the complete interval instead of checking only the frame where you started the mask. Also check the soundtrack and final export separately; this is a video-content operation, not proof that the delivered file has the correct audio or format.
 

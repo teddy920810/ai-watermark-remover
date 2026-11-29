@@ -200,22 +200,22 @@
   "faq": {
     "eyebrow": "Gemini watermark FAQ",
     "heading": "FAQs About Removing Gemini Watermarks",
-    "intro": "Answers about removing the visible Gemini watermark from saved images, limited free image uses, image quality, Nano Banana, and Google’s watermark settings.",
+    "intro": "Answers about free browser-based Gemini cleanup, optional cloud processing, image formats, quality, and provenance.",
     "items": [
       {
         "enabled": true,
         "question": "How do I remove a Gemini watermark from an image?",
-        "answer": "Upload the original JPG, PNG, or WebP image to WatermarkGemini and sign in with Google. Review the cost before processing, start the cleanup, then compare the returned JPG with your original. Inspect the former watermark area at full size before downloading. This workflow is for visible marks on images you own or have permission to edit; it does not remove invisible provenance information."
+        "answer": "Choose Upload file on this page to open the free Gemini tool with your original JPG, PNG, or WebP image. Supported visible Gemini marks are processed locally without sign-in, media upload or Credits, and the image result downloads as PNG. Inspect the edited corner at full size and keep the original. Optional cloud image processing is a separate workflow that requires Google sign-in and shows its cost before you start. Neither workflow removes invisible provenance information."
       },
       {
         "enabled": true,
         "question": "Can I remove a Gemini watermark online?",
-        "answer": "Yes. WatermarkGemini provides a browser-based workflow for supported still images. You can select an image, sign in, review its processing cost, inspect the returned result, and download an edited JPG without installing a desktop photo editor. However, the selected file is uploaded to private processing storage when you prepare the task, so the service is not entirely local to your device."
+        "answer": "Yes. The free Gemini tool runs in your browser without installing desktop software. Image selection, processing and PNG download happen on your device without sign-in or a media upload. If you choose optional cloud image cleanup, that separate workflow uploads the file to private processing storage after sign-in and shows the applicable cost before processing."
       },
       {
         "enabled": true,
         "question": "Is Gemini Watermark Remover free to use?",
-        "answer": "Eligible standard image processing includes limited free uses: one on first sign-in and one added through daily check-in, up to a free-use balance of three. The workspace displays the cost and available allowance before you run a task. This is not unlimited free processing. The pricing page currently says new purchases are paused; check the latest on-screen availability rather than assuming a paid plan can be purchased."
+        "answer": "The separate free Gemini tool at /app/free/gemini processes supported files locally without sign-in or Credits. Cloud image processing has separate rules. New or upgraded Credits accounts receive 100 Credits on first sign-in and 100 Credits through daily check-in, up to a reward balance of 300 Credits. Older accounts may retain one initial free image use and one daily check-in use, up to three free uses. The workspace shows your account’s current unit, allowance and full operation cost before processing. Check /pricing for current package and checkout availability; purchases are available only when checkout is enabled."
       },
       {
         "enabled": true,
@@ -235,17 +235,17 @@
       {
         "enabled": true,
         "question": "Will removing a Gemini watermark reduce image quality?",
-        "answer": "Results depend on watermark size, location, and the details behind it. WatermarkGemini aims to make the cleaned region blend with its surroundings, but fine texture can change and the output JPG may have different compression from your source image. Compare both versions at 100% zoom and keep the original. No tool can guarantee identical pixels or a perfect result in every case."
+        "answer": "Results depend on the visible mark, its placement and the image behind it. The free image workflow exports PNG at the original displayed dimensions; optional cloud image cleanup returns JPG and may introduce different compression. Compare the edited region at 100% zoom, check fine texture and keep your original. A visually cleaner corner does not guarantee identical pixels or remove AI provenance."
       },
       {
         "enabled": true,
         "question": "Which image formats are supported?",
-        "answer": "The Gemini image workflow accepts one JPG, PNG, or WebP image up to 10 MB at a time and currently returns a JPG. Start with the original Gemini export when possible. Screenshots, heavily compressed re-saves, or unusually placed marks can make cleanup harder to evaluate. The separate site-wide uploader also lists MP4, but video jobs use a different workspace and processing rules."
+        "answer": "The free Gemini image tool accepts one JPG, PNG, or WebP image up to 10 MB and 40 megapixels, and downloads the result as PNG. Start with the original Gemini export when possible. Screenshots, compressed copies or unusual watermark positions can make cleanup harder to evaluate. The free tool also has a separate MP4 workflow with its own browser compatibility checks; cloud image and video processing have separate limits and costs."
       },
       {
         "enabled": true,
         "question": "Do I need to sign in before removing a watermark?",
-        "answer": "Yes. You can select and preview a file locally first, but Google sign-in is required to prepare and process it. After sign-in, the workspace may upload the selected file to validate it and calculate the processing cost before you click the final processing action. Do not upload confidential material without reviewing the Privacy Policy and the processing-provider terms."
+        "answer": "The free Gemini tool at /app/free/gemini processes supported original Gemini images and MP4 files locally without sign-in. The separate cloud image workflow requires Google sign-in to prepare and process a file; it may upload the selected file to validate it and calculate its cost before you click the final processing action. Review the Privacy Policy before using cloud processing for confidential files."
       },
       {
         "enabled": true,

@@ -7,6 +7,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { splitFeatureCopy } from '../lib/content/feature-copy';
 import { splitInlineLinks } from '../lib/content/inline-links';
 import { visibleItems } from '../lib/content/item-visibility';
+import { buildToolPageSchema } from '../lib/content/seo-schema';
 import { resolveImagePair } from '../lib/content/image-pair';
 import { pageRecommendation } from '../lib/client/media-recommendation';
 import { publicLandingEntries, sortBlogEntries } from '../lib/content/entries';
@@ -75,9 +76,12 @@ const faqSchema = visibleFaqItems.length > 0 ? {
     acceptedAnswer: { '@type': 'Answer', text: item.answerParts.map(part => part.text).join('') },
   })),
 } : undefined;
+const schemas: Array<Record<string, unknown>> = [buildToolPageSchema({ ...page, canonicalOrigin: site.canonicalOrigin })];
+if (faqSchema) schemas.push(faqSchema);
+const breadcrumbs = [{ name: 'Home', path: '/' }, { name: page.heading, path: '/' + page.slug }];
 ---
 
-<SiteLayout title={page.title} description={page.description} image={page.shareImage} schema={faqSchema} cta={cta} ctaButtonLabel={page.relatedTools?.items && page.cta ? cta.buttonLabel : undefined}>
+<SiteLayout title={page.title} description={page.description} image={page.shareImage} schema={schemas} breadcrumbs={breadcrumbs} cta={cta} ctaButtonLabel={page.relatedTools?.items && page.cta ? cta.buttonLabel : undefined}>
   <div class="tool-landing">
   <section class="hero landing-hero section-shell" id="upload">
     <div class="hero-inner">

@@ -75,6 +75,8 @@ An old company promotional graphic with a dated label is one example. If the des
 
 **Step 5. Run the cleanup.** Use the current processing control and review the returned preview.
 
+See also [authorized watermark cleanup in Photoshop](https://www.watermarkgemini.com/blog/remove-watermark-in-photoshop).
+
 **Step 6. Compare and download.** Inspect the repaired area against the original and download the JPG if acceptable.
 
 The tool processes raster images rather than native AI, EPS or SVG files. Do not use this workflow to bypass licensing an Adobe Stock preview.
@@ -165,6 +167,8 @@ Adobe Stock has a **Free Collection** of selected assets. Confirm that the speci
 | Illustrator Libraries licensing | License and use a Stock image in Illustrator | Adobe Stock license; verify linked versus static copy | Licensed original is preferable to repaired preview |
 
 If the intended result is a licensed stock photo, use the official file. Choose an AI cleanup tool for a different task: repairing an image you already have the right to change.
+
+See also [Shutterstock licensing and watermark options](https://www.watermarkgemini.com/blog/how-to-remove-shutterstock-watermark).
 
 ## Why Is an Adobe Stock Watermark Still Visible After Licensing?
 

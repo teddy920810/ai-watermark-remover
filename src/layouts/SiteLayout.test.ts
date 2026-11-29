@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { buildHomeSchemas } from '../lib/content/seo-schema';
+import site from '../content/settings/site.json';
 
 const layoutSource = readFileSync(new URL('./SiteLayout.astro', import.meta.url), 'utf8');
 const globalCss = readFileSync(new URL('../styles/design-system.css', import.meta.url), 'utf8') + readFileSync(new URL('../styles/global.css', import.meta.url), 'utf8');
@@ -28,9 +30,9 @@ describe('SiteLayout Google Analytics integration', () => {
     expect(globalCss).toContain('--font-display: "Plus Jakarta Sans"');
     expect(globalCss).toContain('font-size: clamp(3rem, 4.8vw, 4.35rem);');
     expect(globalCss).toContain('font-size: clamp(2.125rem, 3.2vw, 3rem);');
-    expect(layoutSource).toContain('applicationCategory: site.structuredData.applicationCategory');
-    expect(layoutSource).toContain('operatingSystem: site.structuredData.operatingSystem');
-    expect(layoutSource).toContain('priceCurrency: site.structuredData.priceCurrency');
+    const application = buildHomeSchemas(site, { name: site.name, description: site.defaultDescription }).find(schema => schema['@type'] === 'WebApplication');
+    expect(application).toMatchObject({ applicationCategory: site.structuredData.applicationCategory, operatingSystem: site.structuredData.operatingSystem });
+    expect(application).not.toHaveProperty('offers');
   });
 
   it('queues commands with the official Google tag arguments object', () => {

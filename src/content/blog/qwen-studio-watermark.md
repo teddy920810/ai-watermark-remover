@@ -51,6 +51,8 @@ Open the original generation session and inspect the available download or expor
 4.  Read any output, attribution or labeling conditions linked from the service.
 5.  Check the controls actually available to your account. If no documented unmarked export appears, ask the provider or choose a supported alternative route.
 
+See also [PixelDojo watermark and export options](https://www.watermarkgemini.com/blog/pixeldojo-watermark).
+
 Do not treat a “no watermark” instruction in the prompt as an export setting. A prompt can influence drawn content, but a service may add its own badge after generation. The reliable way to control that badge is through the service’s supported settings, if they exist and apply to your account.
 
 If you are comparing outputs with a colleague, exchange original downloads rather than chat screenshots. Check that both people used the same service, model and export path before diagnosing a difference as an account problem.
@@ -58,6 +60,8 @@ If you are comparing outputs with a colleague, exchange original downloads rathe
 ## What the Qwen-Image API watermark setting actually means
 
 Alibaba Cloud’s Qwen-Image API reference documents a Boolean watermark parameter, with false shown in its request example. It describes an optional visible QwenImage mark. The documented parameter belongs to the supported API request; it is not a guarantee about an unrelated consumer interface or a different provider’s endpoint.
+
+See also [the Pruna Qwen object-removal LoRA](https://www.watermarkgemini.com/blog/pruna-qwen-image-2-1-remove-object-lora).
 
 For an API project, verify the model and region together. Alibaba Cloud notes that its Beijing and Singapore credentials and endpoints are separate. A valid key from one region should not be assumed to work against the other region’s endpoint.
 

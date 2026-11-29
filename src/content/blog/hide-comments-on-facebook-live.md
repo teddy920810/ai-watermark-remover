@@ -78,6 +78,8 @@ Pause briefly and observe the text’s behavior if you need to distinguish the l
 
 Also distinguish comments from subtitles. A captions control may affect accessibility text while leaving the discussion unchanged. Turning off captions is not a substitute for a comment-display control, and it may make the content harder to understand.
 
+If the words are captions, see [hiding or removing captions from Instagram Reels](https://www.watermarkgemini.com/blog/remove-captions-from-instagram-reels).
+
 If the player behaves incorrectly, reopen the same post, check connectivity and update the app through its ordinary update path. Do not delete your account data or change unrelated privacy settings as an initial troubleshooting step. Those actions are disproportionate to a viewing-layout problem.
 
 ## If you are hosting the live video
@@ -107,6 +109,8 @@ If you only have an authorized recording with embedded comments, an editor can s
 WatermarkGemini’s static-image workflow is not a solution for hiding a live Facebook overlay. A cleaned screenshot is still a single image; it cannot turn a moving broadcast into a clean video. No product recommendation is needed to complete the viewer task described here.
 
 If someone sends you a recording and asks for “comments removed,” clarify the deliverable before editing. A clean still, a cropped video and an original source recording have different value. Name the output you can actually provide so a stakeholder does not mistake one for another.
+
+See also [handling a name displayed on a Facebook Reel](https://www.watermarkgemini.com/blog/remove-name-from-facebook-reel).
 
 ## Check that you solved the right problem
 

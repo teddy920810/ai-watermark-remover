@@ -70,6 +70,8 @@ Export at the size and frame rate your destination needs. Open the new file from
 
 Choose a crop when the text stays in an edge band and the subject has enough breathing room. Set the destination aspect ratio before choosing how much of the image to lose. A crop that works in landscape can cut off a product in a vertical social version. Scrub the full range, including the frame where the product gets closest to the edge. Reject the crop if it hides a feature the customer needs to see.
 
+See also [fixing garbled text in AI video](https://www.watermarkgemini.com/blog/fix-ai-video-garbled-text).
+
 Covering an outdated badge with a deliberate graphic can make sense when a new price or approved caption belongs in that position. Add the new design as a track above the video, size it to cover the old pixels, and match its duration to the affected segment. Check entry and exit frames for a flash of the old words. A solid design element is often easier to judge than a soft blur over sharp packaging.
 
 If neither route works, look for a clean alternate take, a short cutaway, or a product still you can use with permission. A shot can be replaced for the few seconds that contain the problem. Match the color and timing, and leave a little room before and after the replacement so the cuts feel intentional. This is particularly useful when the lettering passes over hands, reflections, or a label the viewer needs to read.
@@ -82,6 +84,8 @@ If neither route works, look for a clean alternate take, a short cutaway, or a p
 - **Fixed-area selection.** Draw a consistent region when you know the exact position and want to avoid unrelated parts of the image.
 - **Local input preview.** Confirm the chosen clip and inspect where the text sits before signing in.
 - **Original and result review.** Inspect the returned file against the source before accepting the repair.
+
+For this workflow, see [WatermarkGemini’s video text remover](https://www.watermarkgemini.com/remove-text-from-video).
 
 ### Prepare a short compatible sample
 

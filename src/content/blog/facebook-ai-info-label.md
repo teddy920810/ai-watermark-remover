@@ -22,6 +22,8 @@ The useful next step is to open the label or the post’s information menu, read
 
 AI info is a platform disclosure associated with a post. Meta says it uses industry signals and people’s own disclosures to identify relevant AI content. A label can therefore reflect information attached to the file or information provided during publishing, rather than a judgment made solely by looking at the picture.
 
+See also [how Meta AI watermarks images](https://www.watermarkgemini.com/blog/does-meta-ai-watermark-images).
+
 Consider two examples. A creator may generate an entire imaginary landscape with an image model. A photographer may instead use an AI editing tool on an otherwise genuine camera photo. Both involve AI, but they tell very different stories about how the image was made. The label is an invitation to investigate that difference; it is not a complete editing history.
 
 Meta’s published approach also separates generated content from some AI-edited content. Its September 2024 update says the AI info label for content identified as only modified or edited by AI was moved into the post’s menu, while labeling for content identified as generated remained visible. The exact presentation can change by surface, app version and rollout. If you do not see a badge next to the image, inspect the menu before assuming the information is absent.
@@ -80,6 +82,8 @@ If the explanation is unavailable in your version, record that limitation. Do no
 Begin with your editing history. Save the camera original, the edited version and the exact copy you uploaded. Note whether you used generative fill, an AI retouching extension, a background replacement tool or a model that generated the entire image. This gives you a concrete basis for understanding the disclosure.
 
 Inspect the actual published post and its explanation next. A label caused by an editing indicator is a different issue from a disclosure you selected while posting. Check your current publishing controls and account notices; do not assume there is one universal “remove AI label” switch available to everyone.
+
+For a separate ad-policy example, see [how Reddit’s AI Info label applies to ads](https://www.watermarkgemini.com/blog/reddit-ai-info-label-ads).
 
 If the label accurately reflects AI use, give readers the context they need. For instance, a product photo caption can say that the product was photographed and the background was generated. An event image should not be presented as documentary evidence if the scene itself was invented. Clear wording often answers the reader’s real concern more effectively than trying to make the label disappear.
 

@@ -49,6 +49,8 @@ For a chair on a plain floor, the selection might include the chair and the shad
 
 A larger mask is not automatically better. Selecting half the room gives the model more freedom to invent architecture and lighting. Include the complete problem, while preserving enough trustworthy context to guide the reconstruction.
 
+See also [using the Pruna Qwen object removal LoRA](https://www.watermarkgemini.com/blog/pruna-qwen-image-2-1-remove-object-lora).
+
 ## Method 2: use Photoshop’s Related elements option
 
 Photoshop’s current desktop documentation describes removing an object together with related elements, such as its shadow or other traces. This is useful when the feature is available in your installed version and you want the removal tool to consider more than the obvious object boundary.
@@ -151,6 +153,8 @@ Judge the lighting as a system. Objects that remain on the same surface should h
 Check long straight edges through the repair, reflections on nearby surfaces, and any texture that repeats at regular intervals. Toggle the edit layer or compare original/result views to catch changes outside the intended area. Finally, export at the resolution needed for the destination and inspect that actual file. A compressed thumbnail can hide problems that become visible in a full-size product listing or print.
 
 Keep the source, editable version, and accepted export separately. That makes later corrections possible without repeatedly inpainting an already reconstructed region.
+
+See also [removing an object from an iPhone photo](https://www.watermarkgemini.com/blog/remove-objects-from-photos-on-iphone).
 
 ## Repair the trace while preserving believable lighting
 

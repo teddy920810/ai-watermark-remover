@@ -61,6 +61,8 @@ When a Samsung photo is already saved and the phone model name, date, or custom 
 
 For example, consider a travel photo with a Samsung model name in the lower-left sky. Cropping may cut into the intended framing, while online cleanup gives you a chance to review a version that retains the overall scene. A date stamp across grass, hair, or fine architecture is harder: always inspect the returned details instead of assuming perfect restoration.
 
+See also [removing a date stamp from an authorized photo](https://www.watermarkgemini.com/blog/how-to-remove-date-stamp-from-photo).
+
 ![A sunset beach camera watermarked photo and a matching example without the mark, illustrative.](/uploads/how-to-remove-samsung-watermark-from-photos-figure-5.jpg)
 
 ### How to Remove a Samsung Watermark Online: Step by Step
@@ -92,6 +94,8 @@ WatermarkGemini’s website displays illustrative comparison scenes, not indepen
 ## Method 2: Remove a Watermark from Samsung Photos with Gallery Object Eraser
 
 If you prefer to work directly on your Galaxy device, Samsung Gallery includes **Object Eraser** or related AI erase controls on supported phones. The exact location differs across Gallery and One UI versions, but the idea is the same: select the visible watermark, let the editor replace the marked pixels, and save a separate copy when possible.
+
+For this workflow, see [WatermarkGemini’s Object Remover](https://www.watermarkgemini.com/remove-object).
 
 ![Conceptual close-up of a person selecting a Samsung-style camera watermark in a phone photo eraser.](/uploads/how-to-remove-samsung-watermark-from-photos-figure-8.jpg)
 

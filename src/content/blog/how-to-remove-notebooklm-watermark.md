@@ -159,6 +159,8 @@ If you are asking how to remove NotebookLM watermark in Canva, first separate No
 
 For users asking how to remove NotebookLM watermark from video, Google’s current Video Overview help explains how to generate, customize, share, and download the video but does not document a watermark-removal control. That means the Slide Deck/Infographic premium feature should not be generalized to Video Overviews.
 
+For this workflow, see [NotebookLM watermark options](https://www.watermarkgemini.com/notebooklm-watermark-remover).
+
 ### NotebookLM Watermark Remover Video: Why Video Overview Is Different
 
 A NotebookLM watermark remover video workflow is not currently documented as a native control. If a Video Overview is unusable because of composition, wording, or visual style, regenerate it or use the official download/share path rather than applying a slide-only watermark feature to video.
@@ -220,6 +222,8 @@ Product boundary: Do not present WatermarkGemini as a NotebookLM Video Overview,
 -   Cropping or covering a video provenance mark because a slide-deck feature exists.
 -   Using an image tool for NotebookLM video and describing it as a native video solution.
 -   Removing a source citation or attribution while trying to clean the layout.
+
+For this workflow, see [PDF watermark editing options](https://www.watermarkgemini.com/pdf-watermark-remover).
 
 ## FAQ: NotebookLM Watermark Remover Questions
 

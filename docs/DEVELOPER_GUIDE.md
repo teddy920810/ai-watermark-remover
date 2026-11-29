@@ -66,6 +66,8 @@ npm run db:migrate
 
 ## 内容模型
 
+页面实体、面包屑、博客动态分页描述、文章代表图及定价 Offer 的当前合同见 [SEO 实体与导航](SEO_SCHEMA.md)。CMS 使用现有字段；分页内容变动后描述与 ItemList 从当前文章切片生成。
+
 ### 外链硬性要求
 
 所有页面中指向站外 HTTP/HTTPS 地址的 `<a>` 必须包含 `target="_blank"` 和 `rel="nofollow noopener"`；已有 `sponsored`、`ugc`、`noreferrer` 等关系标记继续保留。本站 canonical 主机及其 www/裸域等价形式属于站内链接；站内路径、锚点、mailto、tel、blob 和 data 链接不适用。该策略只作用于导航链接，不改图片、脚本、第三方初始化代码或 API 响应。

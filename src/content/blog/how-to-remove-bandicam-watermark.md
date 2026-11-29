@@ -141,11 +141,15 @@ To judge a crop, preview the resulting frame at the final destination's aspect r
 
 Start with the least destructive choice. If a video is going into a tutorial, client demo or other publication where small UI details matter, don't choose an AI output purely because it looks clean in the thumbnail.
 
+See also [free video editors without watermarks](https://www.watermarkgemini.com/blog/best-free-video-editors-without-watermark).
+
 For a published technical tutorial, prioritize accurate small text and stable edges. For a rough internal draft, a crop may be acceptable if the lost area contains no useful material. For client-facing work, check whether the source or a licensed export is available before attempting reconstruction.
 
 ## Common Problems When Removing a Bandicam Watermark
 
 **The mark moves.** A fixed selection may fail; consider automatic detection or the original recording.
+
+See also [dealing with a moving watermark without flicker](https://www.watermarkgemini.com/blog/remove-moving-watermark-from-video).
 
 **The MP4 won't upload.** Check codec compatibility, frame rate, duration and size—not just the file extension.
 

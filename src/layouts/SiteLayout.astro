@@ -9,7 +9,8 @@ import { ArrowRight, ChevronDown, Menu, X } from '@lucide/astro';
 import { resolvePublicImageSource } from '../lib/content/image-fallback';
 import type { SiteSettings } from '../lib/content/site-settings';
 import { publicNavigation } from '../lib/content/entries';
-import { serializeJsonLd } from '../lib/content/seo-schema';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { buildBreadcrumbSchema, buildWebPageSchema, serializeJsonLd, type Breadcrumb } from '../lib/content/seo-schema';
 
 interface Props {
   title?: string;
@@ -20,6 +21,7 @@ interface Props {
   noindex?: boolean;
   cta?: SiteSettings['cta'];
   ctaButtonLabel?: string;
+  breadcrumbs?: Breadcrumb[];
 }
 
 const [siteEntry] = await getCollection('siteSettings');
@@ -38,26 +40,16 @@ const {
   noindex = false,
   cta = site.cta,
   ctaButtonLabel,
+  breadcrumbs,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const siteLogo = resolvePublicImageSource(site.logo);
 const favicon = resolvePublicImageSource(site.favicon);
 const socialImage = new URL(resolvePublicImageSource(image), Astro.site);
 const analyticsId = site.analytics.googleMeasurementId;
-const defaultSchema = {
-  '@type': 'WebApplication',
-  name: site.name,
-  applicationCategory: site.structuredData.applicationCategory,
-  operatingSystem: site.structuredData.operatingSystem,
-  url: canonical.toString(),
-  description,
-  offers: {
-    '@type': 'Offer',
-    price: site.structuredData.price,
-    priceCurrency: site.structuredData.priceCurrency,
-  },
-};
-const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [defaultSchema];
+const defaultSchema = buildWebPageSchema({ canonicalOrigin: site.canonicalOrigin, path: Astro.url.pathname, name: title, description });
+const schemas: Array<Record<string, unknown>> = schema ? (Array.isArray(schema) ? schema : [schema]) : [defaultSchema];
+if (breadcrumbs) schemas.push(buildBreadcrumbSchema(site.canonicalOrigin, breadcrumbs));
 ---
 
 <!doctype html>
@@ -120,7 +112,7 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [defaultS
       </nav>
       <div class="header-auth"><AuthControls client:only="react" /></div>
     </header>
-    <main><slot /></main>
+    <main>{breadcrumbs && <Breadcrumbs items={breadcrumbs} />}<slot /></main>
     <section class="site-cta" aria-labelledby="site-cta-heading">
       <div><span class="eyebrow">{cta.eyebrow}</span><h2 id="site-cta-heading">{cta.heading}</h2><p>{cta.description}</p></div>
       <MediaLauncher compact source={Astro.url.pathname} recommendation={intakeRecommendation} buttonLabel={ctaButtonLabel} client:visible />

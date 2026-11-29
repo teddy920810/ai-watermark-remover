@@ -29,6 +29,8 @@ This guide explains how to remove hardcoded subtitles from video, including MP4 
 
 Hardcoded subtitles (also called burned-in subtitles or hardsubs) are pixels in the video frame. Soft subtitles are separate selectable streams or external files such as .srt or .ass. MP4 and MKV describe containers, not subtitle types: either format can have soft tracks, hardcoded text, or both.
 
+For this workflow, see [burned-in subtitle removal](https://www.watermarkgemini.com/remove-subtitle-from-video).
+
 ### How to Check and Remove Subtitles in VLC
 
 1\. Open the video in VLC and select Subtitle > Sub Track (or the current subtitle-track menu, depending on your version).
@@ -62,6 +64,8 @@ Start with the least destructive option. Removing a subtitle layer is different 
 ## 3\. Best Quality: Remove the Subtitle Layer in the Original Project
 
 If you made the video and still have its editable project, this is the preferred way to remove hardcoded subtitles before they become part of the exported file. Open a copy of the project, find the caption, subtitle, or text layer, disable or delete it, and render a fresh file. Review a frame that previously displayed captions to confirm they were not also present in the source footage.
+
+See also [Vmake’s burned-in subtitle workflow](https://www.watermarkgemini.com/blog/vmake-subtitle-remover-review).
 
 ![Kdenlive editing timeline with a selectable subtitle track above the audio track](/uploads/remove-hardcoded-subtitles-from-video/image4.png)
 

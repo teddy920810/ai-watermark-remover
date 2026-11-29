@@ -81,6 +81,8 @@ Play the saved file independently. Inspect its first frame, ending and intervals
 
 If your original project is in Clipchamp for personal accounts, remove the unwanted editable overlay from that project, then choose Export and an appropriate available video resolution. Wait until export finishes and locate the saved MP4 through your browser’s downloads. Microsoft says Clipchamp itself does not add a watermark; premium assets or features can instead prevent export until you remove them or have the required plan. A saved project and a downloaded video are separate items.
 
+See also [handling a watermark in an authorized Facebook Reel](https://www.watermarkgemini.com/blog/remove-watermark-from-facebook-reels).
+
 Open the downloaded copy and check the corrected interval before uploading it to Facebook. This example illustrates source re-export, not a guarantee that Facebook will clear a notice.
 
 ### Step 3 Check the upload and any resulting notice
@@ -112,6 +114,8 @@ For account-level recommendation or monetization decisions, check the account’
 Meta uses AI-related information and disclosures as a separate transparency system. A visible corner logo and an AI label do not necessarily refer to the same thing. Read the applicable disclosure controls and describe the work accurately when a platform asks for that information.
 
 Do not remove provenance information on the assumption that it is a guaranteed fix for a watermark warning. The practical first step remains to inspect the local video and the exact notice. If there is no visible mark, keep that distinction explicit in any report you submit through the available help or review route.
+
+See also [Facebook’s AI Info label](https://www.watermarkgemini.com/blog/facebook-ai-info-label).
 
 ## Prepare a separate cover image
 

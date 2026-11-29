@@ -1,7 +1,7 @@
 ---
 slug: how-to-export-gamma
 title: How to Export Gamma to PDF PowerPoint or PNG
-seoTitle: How to Export Gamma to PDF PowerPoint or PNG
+seoTitle: "How to Export Gamma to PDF, PowerPoint, or PNG 【Export Settings】"
 description: Export a Gamma presentation as PDF, PPTX or PNG. Learn how to
   download all or selected cards and check the exported file.
 publishedAt: 2026-11-10
@@ -51,6 +51,8 @@ Use Share and then Export in the web editor. The three-dot menu is another docum
 ### Select PDF PPTX or PNG
 
 Choose PDF, PowerPoint or PNG based on the handoff. Adjust image quality only when the delivery needs a different balance of file size and clarity. Gamma documents editable table export for PPTX, with a setting that can switch to a visual representation. Keep tables editable when the recipient needs to change their data or styling. If appearance matters more, compare a PDF proof with the editable copy.
+
+See also [converting Gamma to PowerPoint](https://www.watermarkgemini.com/blog/gamma-to-ppt-converter).
 
 A larger image setting can make photographs clearer, but it cannot turn an image of a chart into an editable chart. Check both the visual result and the required editing action separately. A PDF can be sharp while a chart is unavailable as live data.
 
@@ -128,6 +130,8 @@ PPTX is the appropriate starting format for PowerPoint. Test the downloaded copy
 ### Can I export to Google Slides directly from the mobile app
 
 Gamma’s documented handoff uses PPTX and then imports it into Google Slides. Use the web route when the mobile app lacks the required option.
+
+See also [exporting Gamma to Google Slides](https://www.watermarkgemini.com/blog/export-gamma-to-google-slide).
 
 ### Why does an export look different from the editor
 

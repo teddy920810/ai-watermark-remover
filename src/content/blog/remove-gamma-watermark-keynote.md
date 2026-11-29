@@ -23,6 +23,8 @@ A fresh unbranded export from Gamma is usually the cleanest starting point when 
 
 Download the original presentation as PPTX rather than taking screenshots or importing a PDF when the goal is editable slides. On your Mac, open the PPTX with Keynote. Read any import warnings, including missing fonts, and save a separate Keynote working copy before making changes.
 
+If your remaining deliverable is a PDF, see [handling a Gamma watermark in a PDF](https://www.watermarkgemini.com/blog/remove-gamma-watermark-pdf).
+
 Inspect a title, a chart and a dense text slide. Imported presentation content does not always map perfectly between applications. A heading may remain editable while a more complex element becomes an image. Keep a PDF reference or access to the Gamma source so you can judge whether a change is an import issue or the result of your edit.
 
 | Selection behavior in Keynote | Likely condition | Next action |
@@ -132,6 +134,8 @@ If the mark crosses text, numbers or a detailed face, a cleaner-looking region c
 If the recipient uses Keynote, reopen the saved .key file and play the presentation. Check object positions, fonts, charts and any media required for the delivery. Confirm that the marked corner is clean on every affected slide and that the slide count matches the intended deck.
 
 If the recipient needs PowerPoint, choose **File > Export To > PowerPoint** and save a separate .pptx. Open the exported file in the recipient’s application when possible. An editable object in Keynote does not establish identical behavior after another format conversion.
+
+See also [handling a Gamma watermark in PowerPoint](https://www.watermarkgemini.com/blog/remove-gamma-watermark-powerpoint).
 
 Use a PDF proof for visual comparison when helpful. A proof can show appearance, but it does not replace checking whether a text box or table can be edited. Label the .key, .pptx and PDF copies clearly so reviewers do not confuse the original import with the checked final version.
 

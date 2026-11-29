@@ -149,6 +149,8 @@ The vendor calls Retouch a free utility without AI credits and offers it on the 
 
 The best free AI watermark remover for your file is the one that lets you save a usable result within its actual free allowance. “Free” may mean free previews, a few standard image tasks, a resolution-limited download or trial credits. Treat the cost at export—not a “free” label on the landing page—as the decisive check.
 
+See also [iPhone watermark remover apps](https://www.watermarkgemini.com/blog/best-watermark-remover-apps-iphone).
+
 ![Illustrative scene: Two versions of a landscape photo, a marked preview and a clean image. Not a screenshot of the named software or evidence of a completed product test.](/uploads/best-ai-watermark-remover/image6.jpeg)
 
 | **If you need…** | **Try first** | **Free-tier catch / decision** |
@@ -171,6 +173,8 @@ For professional or print output, check dimensions, file format, download qualit
 - A stationary video watermark: a fixed-area workflow may work if the mark does not shift throughout the clip. Check frames at the beginning, middle and end.
 - A moving video watermark: use a tool with an appropriately documented tracking or timeline workflow, or return to the original edit. Do not assume fixed-area selection tracks motion.
 - A paid stock-image preview: license and download the clean original instead of trying to erase the agency’s watermark.
+
+See also [Android watermark remover apps](https://www.watermarkgemini.com/blog/best-watermark-remover-apps-android).
 
 ### A Five-Point Quality Check Before You Download
 

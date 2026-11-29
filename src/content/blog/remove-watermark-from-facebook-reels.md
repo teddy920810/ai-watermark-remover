@@ -16,6 +16,8 @@ bodyHtml: <p></p>
 ---
 To remove a watermark from a Facebook Reel, open the video file you are allowed to edit in a separate player. If the mark only appears in Facebook, it may be part of playback or the interface. If the mark appears in the local MP4, look for the original camera file or editing project before trying to repair the picture. An editable title or logo layer can usually be changed with less damage than a mark already rendered into the video.
 
+For this workflow, see [Facebook Reels watermark options](https://www.watermarkgemini.com/facebook-watermark-remover).
+
 A Reel can have several kinds of branding at once. Separate your own campaign logo, an editor’s outro, attribution from another source, and platform text. Confirm that your rights cover the file and the requested edit before changing any mark.
 
 ## Identify the mark and the file you have
@@ -23,6 +25,8 @@ A Reel can have several kinds of branding at once. Separate your own campaign lo
 ![Meta’s full-screen Facebook player shows interface controls around the video. Compare the local file to identify which elements are part of the picture.](/uploads/remove-watermark-from-facebook-reels/image1.png)
 
 *Meta’s full-screen Facebook player shows interface controls around the video. Compare the local file to identify which elements are part of the picture.*
+
+See also [handling a baked-in username on a Facebook Reel](https://www.watermarkgemini.com/blog/remove-name-from-facebook-reel).
 
 [Meta — Interface source](https://about.fb.com/news/2024/04/exploring-videos-on-facebook-just-got-easier/)
 

@@ -1,7 +1,7 @@
 ---
 slug: how-to-remove-canva-watermark
 title: How to Remove a Canva Watermark from Your Design
-seoTitle: How to Remove a Canva Watermark from Your Design
+seoTitle: "How to Remove a Canva Watermark from Your Design （Free Options）"
 description: Remove Canva watermarks by licensing or replacing premium elements,
   fixing account access, or deleting your own overlay. Learn what exported files
   can change.
@@ -40,6 +40,8 @@ Open the original Canva project rather than starting from a downloaded JPG. Sele
 Inspect every page you plan to export. A free template can still contain a premium element added later, and a mostly original design can include one paid decorative item. Check backgrounds and overlapping graphics too; the obvious central photograph may not be the only source of the mark.
 
 If the watermark arrived inside an uploaded image, Canva may not control it at all. A supplier's stock-preview watermark, your old brand logo, and a text annotation you exported previously are different cases. Trace the image back to its source and look for an authorized clean copy before attempting pixel repair.
+
+See also [adding a watermark to a photo](https://www.watermarkgemini.com/blog/how-to-add-watermark-to-photo).
 
 Finally, distinguish a photo watermark from website branding. If the issue appears only after publishing a Canva website, changing a JPG will not alter the hosted site's footer or branding controls. Work in the website publishing settings and current plan conditions instead.
 
@@ -86,6 +88,8 @@ Canva Print proofs create another distinction. The help page explains that a pro
 ## Part 4 Delete a watermark you added yourself
 
 If your own logo or draft label is a separate text or image element, select it and delete it in the editable project. Unlock the item or enter its group if necessary, then check that you did not remove the underlying photo. Duplicate the design before making changes when you need both branded and unbranded versions.
+
+For this workflow, see [remove an outdated logo from a flattened image](https://www.watermarkgemini.com/remove-logo-from-image).
 
 ![Canva’s own tutorial shows a logo selected separately over a photograph. A mark added as an element can be selected independently.](/uploads/blog-20261118/how-to-remove-canva-watermark/figure-3.jpg)
 

@@ -1,7 +1,7 @@
 ---
 slug: gpt-image-2-6-svg
 title: How to Generate SVG with GPT Image 2.6
-seoTitle: How to Generate SVG with GPT Image 2.6
+seoTitle: "How to Generate SVG with GPT Image 2.6 — Using the Image API"
 description: Generate SVG with GPT Image 2.6 using the Image API. Learn how to
   save, inspect and validate the output before using it in design or on the web.
 publishedAt: 2026-11-08
@@ -15,6 +15,8 @@ contentMode: markdown
 bodyHtml: <p></p>
 ---
 To generate SVG with GPT Image 2.6, send a request to the OpenAI Image API generation endpoint with a supported 2.6 model, SVG as the output format, and one result. Decode the returned base64 data into a file and open the resulting SVG in a browser and a vector editor. OpenAI’s published examples use both Flare and Sunburst for this route.
+
+See also [comparing GPT Image 2.6 and 2.5](https://www.watermarkgemini.com/blog/gpt-image-2-6-vs-2-5).
 
 SVG is useful when a graphic needs to scale or when designers need to select and recolor paths. A PNG or JPEG is often a better delivery format for a photographic scene, an app that expects pixels, or an approved appearance you want to freeze. Decide which file your final destination accepts before generating anything.
 
@@ -120,6 +122,8 @@ A website can use an SVG badge next to a raster product photo, and a campaign ca
 *WatermarkGemini image upload entry for the separate raster companion.*
 
 Choose one authorized JPG, PNG or WebP up to 10 MB. Keep the source SVG and photo separate, then review the raster preview before signing in.
+
+See also [adding a watermark to a photo](https://www.watermarkgemini.com/blog/how-to-add-watermark-to-photo).
 
 ### Review the mode and run a sample
 

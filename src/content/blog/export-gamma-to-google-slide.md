@@ -1,7 +1,7 @@
 ---
 slug: export-gamma-to-google-slide
 title: How to Export Gamma to Google Slides
-seoTitle: How to Export Gamma to Google Slides
+seoTitle: "How to Export Gamma to Google Slides: Direct Export or PPTX"
 description: Move Gamma to Google Slides using the direct web option where
   available or a PPTX upload. Check fonts, charts, file ownership and
   permissions.
@@ -55,6 +55,8 @@ Open the resulting presentation from Drive or the returned link. Count the slide
 ### Download the intended cards from Gamma
 
 Preview the deck, open Export, choose the required cards and select PowerPoint. Wait for the PPTX to finish downloading. Open it locally to check the slide count and the busiest page, then save a clearly named copy. Gamma’s editable-table setting can be useful when teammates need to update cells. Confirm it matches your needs before exporting.
+
+See also [converting Gamma to PowerPoint](https://www.watermarkgemini.com/blog/gamma-to-ppt-converter).
 
 Use a small test deck if you have a complex presentation. Include a table, a linked chart, speaker notes, an uncommon font and a representative image. It is faster to discover a limitation on a few cards than to repair it across a full deck after sharing.
 
@@ -136,6 +138,8 @@ Gamma has announced a direct export. Check the web export menu for your account.
 ### How do I add Gamma slides to a deck I already have
 
 Export the relevant material as PPTX, then use Import slides in the destination Google Slides file. Check the selected pages and theme before saving.
+
+See also [handling a Gamma watermark in Google Slides](https://www.watermarkgemini.com/blog/remove-gamma-watermark-google-slides).
 
 ### Why are fonts different in Google Slides
 
