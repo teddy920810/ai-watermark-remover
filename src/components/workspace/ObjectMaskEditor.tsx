@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { Brush, Eraser, LassoSelect, RotateCcw, Undo2 } from 'lucide-react';
-import { canvasPoint, MaskUndoHistory, writeBinaryMask } from '../../lib/client/canvas-mask';
+import { brushCursorMetrics, canvasPoint, MaskUndoHistory, writeBinaryMask } from '../../lib/client/canvas-mask';
 import type { MaskEditorHandle } from './ImageMaskEditor';
 import '../../styles/image-editor.css';
 
@@ -14,6 +14,7 @@ export const ObjectMaskEditor = forwardRef<MaskEditorHandle, Props>(function Obj
   const lassoPointsRef = useRef<Point[]>([]); const history = useRef(new MaskUndoHistory(20));
   const [tool, setTool] = useState<'brush' | 'lasso' | 'eraser'>('brush');
   const [brushSize, setBrushSize] = useState(44); const [hasMask, setHasMask] = useState(false);
+  const [cursor, setCursor] = useState<{ x: number; y: number; size: number } | null>(null);
   function resetMask() {
     const canvas = canvasRef.current; const context = canvas?.getContext('2d');
     if (canvas && context) context.clearRect(0, 0, canvas.width, canvas.height);
@@ -22,11 +23,16 @@ export const ObjectMaskEditor = forwardRef<MaskEditorHandle, Props>(function Obj
   }
   // A signed URL can change for the same source without discarding its current selection.
   useEffect(() => { resetMask(); }, [width, height, revision]);
+  useEffect(() => { if (disabled || tool === 'lasso') setCursor(null); }, [disabled, tool]);
   useImperativeHandle(ref, () => ({ clear: resetMask, exportMask }));
   function toCanvasPoint(event: ReactPointerEvent<HTMLCanvasElement>): Point {
     const canvas = event.currentTarget;
     const rect = canvas.getBoundingClientRect();
     return canvasPoint(rect, canvas.width, canvas.height, event.clientX, event.clientY, true);
+  }
+  function updateCursor(event: ReactPointerEvent<HTMLCanvasElement>) {
+    if (disabled || tool === 'lasso') return;
+    setCursor(brushCursorMetrics(event.currentTarget.getBoundingClientRect(), width || 1, event.clientX, event.clientY, brushSize));
   }
 
   function refreshHasMask() {
@@ -59,6 +65,7 @@ export const ObjectMaskEditor = forwardRef<MaskEditorHandle, Props>(function Obj
 
   function pointerDown(event: ReactPointerEvent<HTMLCanvasElement>) {
     if (disabled || drawingRef.current) return;
+    updateCursor(event);
     onSelectionStart();
     event.currentTarget.setPointerCapture(event.pointerId);
     history.current.begin();
@@ -70,6 +77,7 @@ export const ObjectMaskEditor = forwardRef<MaskEditorHandle, Props>(function Obj
   }
 
   function pointerMove(event: ReactPointerEvent<HTMLCanvasElement>) {
+    updateCursor(event);
     if (!drawingRef.current) return;
     const point = toCanvasPoint(event);
     if (tool === 'lasso') lassoPointsRef.current.push(point);
@@ -144,7 +152,8 @@ export const ObjectMaskEditor = forwardRef<MaskEditorHandle, Props>(function Obj
   return <div className="workspace-image-options object-selection">
     <div className="object-editor-stage" style={{ aspectRatio: `${width}/${height}` }}>
       <img src={src} alt="Image to edit" draggable={false} />
-      <canvas ref={canvasRef} width={width} height={height} aria-label="Object removal mask canvas" style={{ pointerEvents: disabled ? 'none' : 'auto' }} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={pointerUp} />
+      <canvas ref={canvasRef} width={width} height={height} aria-label="Object removal mask canvas" style={{ pointerEvents: disabled ? 'none' : 'auto', cursor: !disabled && tool !== 'lasso' && cursor ? 'none' : 'crosshair' }} onPointerDown={pointerDown} onPointerEnter={updateCursor} onPointerMove={pointerMove} onPointerLeave={() => setCursor(null)} onPointerUp={pointerUp} onPointerCancel={event => { setCursor(null); pointerUp(event); }} />
+      {!disabled && tool !== 'lasso' && cursor && <div className={`workspace-brush-cursor${tool === 'eraser' ? ' is-eraser' : ''}`} data-brush-cursor aria-hidden="true" style={{ left: `${cursor.x}px`, top: `${cursor.y}px`, width: `${cursor.size}px`, height: `${cursor.size}px` }} />}
     </div>
     <div className="object-selection-tools" aria-label="Mask tools">
       <div className="object-tool-grid">{(['brush', 'lasso', 'eraser'] as const).map(value => <button key={value} className={tool === value ? 'is-selected' : ''} type="button" aria-pressed={tool === value} disabled={disabled} onClick={() => setTool(value)}>{value === 'brush' ? <Brush size={21} /> : value === 'lasso' ? <LassoSelect size={21} /> : <Eraser size={21} />}<span>{value[0].toUpperCase() + value.slice(1)}</span></button>)}</div>

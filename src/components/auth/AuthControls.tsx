@@ -2,10 +2,11 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { ChevronDown, LogOut, UserRound } from 'lucide-react';
 import { authClient } from './auth-client';
 import type { BenefitSummary } from '../../lib/benefits/benefit-store';
+import { startGooglePopupSignIn } from '../../lib/client/auth-completion';
 import { creditsContractVersion } from '../../lib/contracts/credits-client';
 
 export default function AuthControls() {
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session, isPending, refetch } = authClient.useSession();
   const [actionPending, setActionPending] = useState(false);
   const [benefits, setBenefits] = useState<BenefitSummary | null>(null);
   const [benefitPending, setBenefitPending] = useState(false);
@@ -13,6 +14,7 @@ export default function AuthControls() {
   const [accountOpen, setAccountOpen] = useState(false);
   const accountMenuRef = useRef<HTMLDivElement>(null);
   const accountButtonRef = useRef<HTMLButtonElement>(null);
+  const authStopRef = useRef<(() => void) | null>(null);
   const accountPanelId = useId();
 
   const loadBenefits = useCallback(async () => {
@@ -51,10 +53,20 @@ export default function AuthControls() {
     return () => document.removeEventListener('pointerdown', dismissOutside);
   }, [accountOpen]);
 
+  useEffect(() => () => authStopRef.current?.(), []);
+
   async function signIn() {
+    authStopRef.current?.();
     setActionPending(true);
     try {
-      await authClient.signIn.social({ provider: 'google', callbackURL: window.location.href });
+      const { cancel } = await startGooglePopupSignIn({
+        authClient,
+        onConfirmed: async () => {
+          await refetch();
+          window.dispatchEvent(new Event('benefits:changed'));
+        },
+      });
+      authStopRef.current = cancel;
     } finally {
       setActionPending(false);
     }

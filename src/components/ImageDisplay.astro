@@ -1,4 +1,5 @@
 ---
+import { MoveHorizontal } from '@lucide/astro';
 import ResponsiveImage from './ResponsiveImage.astro';
 import { resolvePublicImageDimensions } from '../lib/content/public-image-dimensions';
 interface Props {
@@ -29,7 +30,7 @@ const initialPosition = 50;
     <div class="image-display-layer" data-image-side="after" hidden><ResponsiveImage src={afterImage!} alt={afterImageAlt ?? alt} sizes={sizes} loading={eager ? 'eager' : 'lazy'} /></div>
     <div class="image-display-controls" hidden>
       <span class="image-display-label image-display-before">Before</span><span class="image-display-label image-display-after">After</span>
-      <span class="image-display-divider" aria-hidden="true"><span>↔</span></span>
+      <span class="image-display-divider" aria-hidden="true"><span><MoveHorizontal size={16} stroke-width={2.2} /></span></span>
       <input type="range" min="0" max="100" value={initialPosition} aria-label={`Compare before and after: ${alt}`} />
     </div>
     <p class="image-display-loading" role="status" hidden>Loading comparison…</p>

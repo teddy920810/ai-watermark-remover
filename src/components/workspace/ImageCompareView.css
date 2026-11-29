@@ -1,0 +1,37 @@
+.workspace-compare { display: grid; gap: 10px; width: 100%; }
+.workspace-compare-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.workspace-compare-modes { display: inline-flex; gap: 4px; padding: 3px; border: 1px solid var(--line, #e5eaf3); border-radius: 10px; background: var(--section-mist, #f7faff); }
+.workspace-compare-modes button { min-height: 32px; padding: 4px 12px; border: 0; border-radius: 7px; background: transparent; color: var(--muted, #626e82); font-size: 12px; font-weight: 600; cursor: pointer; }
+.workspace-compare-modes button[aria-pressed="true"] { background: var(--brand-blue-action, #326ae8); color: #fff; }
+.workspace-compare-hint { font-size: 12px; color: var(--muted, #626e82); }
+.workspace-compare-overlay { position: relative; width: 100%; overflow: hidden; border-radius: 10px; border: 1px solid var(--line, #e5eaf3); background: var(--section-mist, #f7faff); user-select: none; }
+.workspace-compare-after { width: 100%; display: grid; place-items: center; }
+.workspace-compare-after[data-transparent="true"],
+.workspace-image-comparison .compare-figure-result[data-transparent="true"] {
+  background-color: #fff;
+  background-image: linear-gradient(45deg, #e5e7eb 25%, transparent 25%),
+    linear-gradient(-45deg, #e5e7eb 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e5e7eb 75%),
+    linear-gradient(-45deg, transparent 75%, #e5e7eb 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+.workspace-compare-overlay img { display: block; width: 100%; max-height: 560px; height: auto; object-fit: contain; pointer-events: none; }
+.workspace-compare-before { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; clip-path: inset(0 calc(100% - var(--compare-position, 50%)) 0 0); background: var(--section-mist, #f7faff); }
+.workspace-compare-badge { position: absolute; top: 12px; z-index: 2; padding: 4px 10px; border-radius: 6px; background: #172033de; color: #fff; font-size: 12px; font-weight: 650; pointer-events: none; }
+.workspace-compare-badge.is-before { left: 12px; }
+.workspace-compare-badge.is-after { right: 12px; }
+.workspace-compare-divider { position: absolute; top: 0; bottom: 0; left: var(--compare-position, 50%); z-index: 2; width: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(23, 32, 51, .28); transform: translateX(-50%); pointer-events: none; }
+.workspace-compare-divider > span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--brand-navy, #172033); box-shadow: 0 4px 14px rgba(23, 32, 51, .25); }
+.workspace-compare-range { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.workspace-compare .workspace-image-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.workspace-compare .workspace-image-comparison figure { position: relative; min-width: 0; margin: 0; overflow: hidden; border-radius: 10px; border: 1px solid var(--line, #e5eaf3); background: var(--section-mist, #f7faff); }
+.workspace-compare .workspace-image-comparison figcaption { position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 6px; background: #172033de; color: #fff; font-size: 12px; font-weight: 650; }
+.workspace-compare .workspace-image-comparison img { display: block; width: 100%; max-height: 520px; height: auto; object-fit: contain; }
+@media (max-width: 700px) {
+  .workspace-compare-modes button { min-height: 36px; padding: 6px 10px; font-size: 11px; }
+  .workspace-compare-hint { display: none; }
+  .workspace-compare .workspace-image-comparison { grid-template-columns: 1fr; }
+  .workspace-compare.is-mobile-result .compare-figure-original,
+  .workspace-compare.is-mobile-original .compare-figure-result { display: none; }
+}

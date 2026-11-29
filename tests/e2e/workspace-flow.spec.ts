@@ -572,7 +572,7 @@ test('replacing a file ignores its pending old quote and uses the newly checked 
   });
   await openWorkspace(page, '/app/image'); await page.getByLabel('Upload file to workspace').setInputFiles({ name: 'first.jpg', mimeType: 'image/jpeg', buffer: image });
   await expect.poll(() => quotedInputs).toEqual(['replace-input-1']);
-  await expect(page.getByRole('button', { name: 'Upload file', exact: true })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Replace file', exact: true })).toBeEnabled();
   await page.getByLabel('Upload file to workspace').setInputFiles({ name: 'replacement.jpg', mimeType: 'image/jpeg', buffer: image });
   const process = page.getByRole('button', { name: 'Remove watermarks · 1 free image use', exact: true }); await expect(process).toBeEnabled();
   await expect(page.getByText('replacement.jpg', { exact: true })).toBeVisible(); expect(quotedInputs).toEqual(['replace-input-1', 'replace-input-2']);

@@ -1,4 +1,44 @@
 /** Coordinate and threshold policy belong to the consuming editor. */
+export interface SelectionRect { x: number; y: number; width: number; height: number }
+export type SelectionCorner = 'nw' | 'ne' | 'sw' | 'se';
+
+export function brushCursorMetrics(
+  bounds: Pick<DOMRect, 'left' | 'top' | 'width' | 'height'>,
+  canvasWidth: number,
+  clientX: number,
+  clientY: number,
+  brushSize: number,
+) {
+  const scale = bounds.width > 0 && canvasWidth > 0 ? bounds.width / canvasWidth : 1;
+  return { x: clientX - bounds.left, y: clientY - bounds.top, size: Math.max(4, brushSize * scale) };
+}
+
+export function moveSelectionRect(rect: SelectionRect, nextX: number, nextY: number): SelectionRect {
+  return {
+    ...rect,
+    x: Math.max(0, Math.min(1 - rect.width, nextX)),
+    y: Math.max(0, Math.min(1 - rect.height, nextY)),
+  };
+}
+
+export function resizeSelectionRect(
+  rect: SelectionRect,
+  corner: SelectionCorner,
+  pointerX: number,
+  pointerY: number,
+  minSize = 0.02,
+): SelectionRect {
+  const px = Math.max(0, Math.min(1, pointerX));
+  const py = Math.max(0, Math.min(1, pointerY));
+  const right = rect.x + rect.width;
+  const bottom = rect.y + rect.height;
+  const x = corner === 'nw' || corner === 'sw' ? Math.min(px, right - minSize) : rect.x;
+  const y = corner === 'nw' || corner === 'ne' ? Math.min(py, bottom - minSize) : rect.y;
+  const nextRight = corner === 'ne' || corner === 'se' ? Math.max(px, rect.x + minSize) : right;
+  const nextBottom = corner === 'sw' || corner === 'se' ? Math.max(py, rect.y + minSize) : bottom;
+  return { x, y, width: nextRight - x, height: nextBottom - y };
+}
+
 export function canvasPoint(bounds: Pick<DOMRect, 'left' | 'top' | 'width' | 'height'>, width: number, height: number, clientX: number, clientY: number, clamp: boolean) {
   const x = (clientX - bounds.left) / bounds.width * width;
   const y = (clientY - bounds.top) / bounds.height * height;

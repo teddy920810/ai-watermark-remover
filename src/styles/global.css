@@ -176,7 +176,13 @@
 .article-body pre { max-width: 100%; margin: 27px 0; padding: 21px 23px; overflow-x: auto; border-radius: 14px; color: #eaf0ff; background: var(--brand-navy); }
 .article-body pre code { padding: 0; color: inherit; background: transparent; }
 
-@media (max-width: 1300px) {
+@media (max-width: 1380px) and (min-width: 1181px) {
+  .article-layout { width: min(1440px, calc(100% - 36px)); grid-template-columns: minmax(165px, 185px) minmax(0, 1fr) minmax(195px, 215px); gap: 20px; }
+  .article-body { padding: 40px 28px; }
+  .article-body th, .article-body td { min-width: 105px; padding: 12px; }
+}
+
+@media (max-width: 1180px) {
   .article-layout { max-width: 900px; grid-template-columns: minmax(0, 1fr); }
   .article-sidebar-card { position: static; }
   .article-toc .article-sidebar-card { padding: 20px 24px; }
