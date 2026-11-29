@@ -144,6 +144,10 @@ test('image workspace supports overlay slider + side-by-side compare, Replace fi
   await slider.fill('75');
   await expect(slider).toHaveValue('75');
 
+  await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
+  const sliderBox = (await slider.boundingBox())!;
+  await page.mouse.click(sliderBox.x + sliderBox.width * 0.3, sliderBox.y + Math.min(40, sliderBox.height / 2));
+  await expect(slider).not.toHaveValue('75');
   await page.getByRole('button', { name: 'Side-by-side', exact: true }).click();
   await expect(slider).toHaveCount(0);
   await expect(page.getByAltText('Original image', { exact: true })).toBeVisible();

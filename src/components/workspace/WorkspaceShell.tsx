@@ -22,9 +22,11 @@ export function WorkspaceShell({ logo, siteName, active, children, account, lock
   useEffect(() => {
     const content = contentRef.current;
     if (!content) return;
-    const isDrawer = typeof window.matchMedia === 'function' ? window.matchMedia('(max-width: 800px)').matches : true;
-    content.inert = open && isDrawer;
-    return () => { content.inert = false; };
+    const media = window.matchMedia('(max-width: 800px)');
+    const update = () => { content.inert = open && media.matches; };
+    update();
+    media.addEventListener('change', update);
+    return () => { media.removeEventListener('change', update); content.inert = false; };
   }, [open]);
   useEffect(() => {
     if (!open) return;

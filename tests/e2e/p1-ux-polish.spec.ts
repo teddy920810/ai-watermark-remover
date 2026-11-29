@@ -3,10 +3,16 @@ import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { openWorkspace } from '../helpers/workspace';
 
+test.setTimeout(90_000);
+
 const origin = 'http://127.0.0.1:4379';
 const until = () => new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
 const json = (route: Route, body: unknown, status = 200) =>
   route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
+
+test.beforeEach(async ({ page }) => {
+  await page.route('https://fonts.googleapis.com/**', route => route.fulfill({ contentType: 'text/css', body: '' }));
+});
 
 test('object editor shows proportional brush cursor preview and supports zoomed panning without painting', async ({ page }) => {
   const image = await sharp({ create: { width: 400, height: 300, channels: 3, background: '#95bbaa' } }).png().toBuffer();
@@ -76,6 +82,12 @@ test('object editor shows proportional brush cursor preview and supports zoomed 
     el.getContext('2d')!.getImageData(0, 0, el.width, el.height).data.filter((v, idx) => idx % 4 === 3 && v > 0).length
   );
   expect(paintedPixels).toBe(0);
+
+  // Space activates the focused control even when image panning is available.
+  const zoomIn = page.getByRole('button', { name: 'Zoom in', exact: true });
+  await zoomIn.focus();
+  await page.keyboard.press('Space');
+  await expect(page.locator('.workspace-zoom')).toContainText('175%');
 });
 
 test('multi-stroke object painting within debounce window batches into a single mask upload and quote', async ({ page }) => {
@@ -119,19 +131,23 @@ test('multi-stroke object painting within debounce window batches into a single 
   await expect(canvas).toBeVisible();
   const box = (await canvas.boundingBox())!;
 
-  // Draw stroke 1, pause 500ms (exceeds old 400ms debounce, within new 750ms window), then draw stroke 2
+  // Control the debounce clock so host scheduling cannot turn 500 ms into a longer pause.
+  await page.clock.install();
+  await page.clock.pauseAt(new Date());
   await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.3);
   await page.mouse.down();
   await page.mouse.move(box.x + box.width * 0.35, box.y + box.height * 0.3);
   await page.mouse.up();
 
-  await page.waitForTimeout(500);
+  await page.clock.runFor(500);
+  expect(maskUploads).toBe(0);
 
   await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.6);
   await page.mouse.down();
   await page.mouse.move(box.x + box.width * 0.65, box.y + box.height * 0.6);
   await page.mouse.up();
 
+  await page.clock.resume();
   await expect(page.getByRole('button', { name: 'Remove object · 10 Credits', exact: true })).toBeEnabled();
   expect(maskUploads).toBe(1);
   expect(quoteCalls).toBe(1);

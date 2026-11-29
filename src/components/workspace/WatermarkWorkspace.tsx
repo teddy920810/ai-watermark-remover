@@ -106,10 +106,10 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
   }, [zoom]);
   useEffect(() => {
     if (kind !== 'image' || zoom <= 100) return;
-    const isEditableTarget = (target: EventTarget | null) =>
-      target instanceof HTMLElement && Boolean(target.closest('input, textarea, select, [contenteditable="true"]'));
+    const isInteractiveTarget = (target: EventTarget | null) =>
+      target instanceof HTMLElement && Boolean(target.closest('input, textarea, select, button, a, summary, [role="button"], [contenteditable="true"]'));
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.code !== 'Space' || event.repeat || isEditableTarget(event.target)) return;
+      if (event.code !== 'Space' || event.repeat || isInteractiveTarget(event.target)) return;
       event.preventDefault();
       setSpacePanning(true);
     };
@@ -552,6 +552,7 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
             <section className="workspace-stage-panel" aria-label="Media editor">
               {kind === 'image' && <div className="workspace-stage-toolbar"><div className="workspace-view-tabs" aria-label="Image view">{(['original', 'result', 'compare'] as const).map(value => <button key={value} type="button" aria-pressed={view === value} disabled={!readyResult || refining} onClick={() => setView(value)}>{value[0].toUpperCase() + value.slice(1)}</button>)}</div><div className="workspace-zoom"><button type="button" aria-label="Zoom out" onClick={() => setZoom(value => Math.max(50, value - 25))}><ZoomOut size={17} /></button><span>{zoom}%</span><button type="button" aria-label="Zoom in" onClick={() => setZoom(value => Math.min(300, value + 25))}><ZoomIn size={17} /></button><button type="button" onClick={() => setZoom(100)}>Fit</button><button type="button" aria-label="Pan zoomed image" aria-pressed={panMode} disabled={zoom <= 100} onClick={() => setPanMode(value => !value)}><Hand size={16} /></button></div></div>}
               {kind === 'image' && metadata && <div ref={imageScrollRef} className={`workspace-image-scroll ${view === 'compare' && readyResult && !refining ? 'is-comparing' : ''}${panning || (zoom > 100 && !refining && !(objectOperation && !readyResult)) ? ' is-pannable' : ''}${isPanning ? ' is-panning' : ''}`} onPointerDown={event => {
+                if (event.target instanceof Element && event.target.closest('input, button, a, select, textarea')) return;
                 const canDragPan = panning || (zoom > 100 && !refining && !(objectOperation && !readyResult));
                 const container = imageScrollRef.current;
                 if (!canDragPan || !container || event.button !== 0) return;

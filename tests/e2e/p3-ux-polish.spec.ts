@@ -43,6 +43,11 @@ test('mobile workspace drawer sets inert on main content and sidebar subtitle co
   await page.getByRole('button', { name: 'Open tool navigation', exact: true }).click();
   await expect(page.locator('.unified-content')).toHaveAttribute('inert', '');
 
+  await page.setViewportSize({ width: 1024, height: 844 });
+  await expect(page.locator('.unified-content')).not.toHaveAttribute('inert', '');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator('.unified-content')).toHaveAttribute('inert', '');
+
   await page.keyboard.press('Escape');
   await expect(page.locator('.unified-content')).not.toHaveAttribute('inert', '');
 });

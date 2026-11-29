@@ -32,10 +32,10 @@ export function resizeSelectionRect(
   const py = Math.max(0, Math.min(1, pointerY));
   const right = rect.x + rect.width;
   const bottom = rect.y + rect.height;
-  const x = corner === 'nw' || corner === 'sw' ? Math.min(px, right - minSize) : rect.x;
-  const y = corner === 'nw' || corner === 'ne' ? Math.min(py, bottom - minSize) : rect.y;
-  const nextRight = corner === 'ne' || corner === 'se' ? Math.max(px, rect.x + minSize) : right;
-  const nextBottom = corner === 'sw' || corner === 'se' ? Math.max(py, rect.y + minSize) : bottom;
+  const x = corner === 'nw' || corner === 'sw' ? Math.max(0, Math.min(px, right - minSize)) : rect.x;
+  const y = corner === 'nw' || corner === 'ne' ? Math.max(0, Math.min(py, bottom - minSize)) : rect.y;
+  const nextRight = corner === 'ne' || corner === 'se' ? Math.min(1, Math.max(px, rect.x + minSize)) : right;
+  const nextBottom = corner === 'sw' || corner === 'se' ? Math.min(1, Math.max(py, rect.y + minSize)) : bottom;
   return { x, y, width: nextRight - x, height: nextBottom - y };
 }
 

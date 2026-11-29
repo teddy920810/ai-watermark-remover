@@ -32,6 +32,23 @@ describe('small canvas primitives with operation-owned policies', () => {
     expect(clampedNw.y).toBeCloseTo(0.45);
   });
 
+  it('keeps small edge selections inside the video when enforcing resize minimums', () => {
+    for (const start of [
+      { x: 0, y: 0, width: 0.01, height: 0.01 },
+      { x: 0.99, y: 0.99, width: 0.01, height: 0.01 },
+    ]) {
+      for (const corner of ['nw', 'ne', 'sw', 'se'] as const) {
+        const next = resizeSelectionRect(start, corner, 0.5, 0.5);
+        expect(next.x).toBeGreaterThanOrEqual(0);
+        expect(next.y).toBeGreaterThanOrEqual(0);
+        expect(next.x + next.width).toBeLessThanOrEqual(1);
+        expect(next.y + next.height).toBeLessThanOrEqual(1);
+        expect(next.width).toBeGreaterThan(0);
+        expect(next.height).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it('keeps 20 small strokes on a 4000 × 3000 canvas without twenty full-frame snapshots', () => {
     const restored: [number, number][] = [];
     let bytes = 0;
