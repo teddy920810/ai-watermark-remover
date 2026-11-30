@@ -10,7 +10,7 @@ readTime: 7 min read
 author: WatermarkGemini Editorial Team
 category: Guide
 featured: false
-draft: true
+draft: false
 contentMode: markdown
 bodyHtml: <p></p>
 ---
@@ -36,7 +36,7 @@ Ask what needs to stay the same. A quick product-photo edit can move to a browse
 
 ### WatermarkGemini Object Remover for brush and lasso selection
 
-[WatermarkGemini Object Remover](https://www.watermarkgemini.com/remove-object-from-image) is relevant for an authorized product still with a removable tag beside the product or a desk photo with an isolated cup. Check the edges and shadows outside the selection. The workspace accepts the supported still-image formats listed at upload, including JPG, PNG and WebP up to 10 MB.
+[WatermarkGemini Object Remover](https://www.watermarkgemini.com/remove-object) is relevant for an authorized product still with a removable tag beside the product or a desk photo with an isolated cup. Check the edges and shadows outside the selection. The workspace accepts the supported still-image formats listed at upload, including JPG, PNG and WebP up to 10 MB.
 
 - Brush selection lets you cover a compact object and the part of its shadow you need to remove.
 - Lasso gives you a more deliberate boundary for irregular areas.
@@ -129,14 +129,14 @@ A still-image brush is useful for editing one image. A moving object requires an
 
 ## Conclusion
 
-Move one workflow at a time. For an authorized still, try [WatermarkGemini Object Remover](https://www.watermarkgemini.com/remove-object-from-image) and check the saved edges. For a compatible MP4 with a stationary overlay, evaluate the [video workspace](https://www.watermarkgemini.com/video-watermark-remover) on a short excerpt. Keep a separate route for moving objects, crops and project-level changes.
+Move one workflow at a time. For an authorized still, try [WatermarkGemini Object Remover](https://www.watermarkgemini.com/remove-object) and check the saved edges. For a compatible MP4 with a stationary overlay, evaluate the [video workspace](https://www.watermarkgemini.com/video-watermark-remover) on a short excerpt. Keep a separate route for moving objects, crops and project-level changes.
 
 ## Sources
 
 - [Wondershare — AniEraser](https://anieraser.media.io/)
 - [Media.io — Video Watermark Remover](https://www.media.io/video-watermark-remover.html)
 - [Media.io — AI Video Object Eraser](https://www.media.io/ai/ai-tools/video-eraser)
-- [WatermarkGemini — Object Remover](https://www.watermarkgemini.com/remove-object-from-image)
+- [WatermarkGemini — Object Remover](https://www.watermarkgemini.com/remove-object)
 - [WatermarkGemini — Video Watermark Remover](https://www.watermarkgemini.com/video-watermark-remover)
 - [Cleanup.pictures — Object Removal and Pricing](https://cleanup.pictures/)
 - [Magic Studio — Magic Eraser](https://magicstudio.com/magiceraser/)
