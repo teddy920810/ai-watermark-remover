@@ -2,7 +2,6 @@
 import CreditCatalog from '../components/payments/CreditCatalog';
 import { safeReturnPath, videoWorkspaceReturnLabel } from '../components/payments/payment-client';
 import { getPaymentConfig, publicPaymentCatalog } from '../lib/payments/payment-config';
-import { legacyImageUsesCopy } from '../lib/credits/credit-policy';
 import { Monitor, ShieldCheck, WalletCards } from '@lucide/astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { buildBreadcrumbSchema, buildPricingSchema, serializeJsonLd } from '../lib/content/seo-schema';
@@ -23,7 +22,7 @@ const schemas = [buildPricingSchema(site.canonicalOrigin, catalog), buildBreadcr
 <html lang={site.locale}>
   <head>
     <meta charset="UTF-8" /><meta name="viewport" content="width=device-width" />
-    <title>Pricing | {site.name}</title><meta name="description" content="Compare image credit packages and operation costs. One-time purchases, no automatic renewal." />
+    <title>Pricing | {site.name}</title><meta name="description" content="Compare Credits packages and image and video processing costs. One-time purchases, no automatic renewal." />
     <link rel="canonical" href={new URL('/pricing', site.canonicalOrigin)} /><link rel="icon" href={appAsset(site.favicon)} />
     {schemas.map(schema => <script is:inline type="application/ld+json" set:html={serializeJsonLd({ '@context': 'https://schema.org', ...schema })} />)}
   </head>
@@ -35,11 +34,11 @@ const schemas = [buildPricingSchema(site.canonicalOrigin, catalog), buildBreadcr
     <main class="pricing-page" aria-labelledby="pricing-heading">
       <Breadcrumbs items={breadcrumbs} />
       <nav class="pricing-mobile-nav" aria-label="Pricing quick links"><a href={videoReturnLabel ? returnTo : '/app'}>{videoReturnLabel ?? 'Open app'}</a><a href="#payment-rates-heading">How credits work</a><a href="/app/credits#orders">Your orders</a></nav>
-      <div class="pricing-hero"><h1 id="pricing-heading">{catalog.universalCredits ? 'One Credits balance. All your tools.' : 'More images. One simple purchase.'}</h1><p class="pricing-intro">{catalog.universalCredits ? 'Shared Credits cover all six processing operations for upgraded accounts. Existing accounts keep their current balance until their upgrade is complete.' : 'One shared balance for watermark removal, background removal, and object removal.'}</p>
+      <div class="pricing-hero"><h1 id="pricing-heading">{catalog.universalCredits ? 'One Credits balance. All your tools.' : 'More images. One simple purchase.'}</h1><p class="pricing-intro">{catalog.universalCredits ? 'One Credits balance covers all six processing operations for images and video.' : 'One shared balance for watermark removal, background removal, and object removal.'}</p>
         <ul class="pricing-assurances" aria-label="Purchase benefits"><li><Monitor size={21} aria-hidden="true" />Work in your browser</li><li><WalletCards size={21} aria-hidden="true" />One-time purchase</li><li><ShieldCheck size={21} aria-hidden="true" />No automatic renewal</li></ul>
       </div>
       <CreditCatalog catalog={catalog} returnTo={returnTo} />
-      <div class="pricing-terms"><p><a href="/app?view=tools">Free tools</a> work without signing in. {legacyImageUsesCopy}</p><p>Purchased credits have no scheduled expiry, cannot be transferred, and cannot be exchanged for cash. Process only files you are authorized to edit.</p>{catalog.universalCredits ? <p>Each operation shows its Credits cost before confirmation.</p> : <p>These image credits do not cover PRO, brush refinement, or video processing.</p>}<p>Image files and results are temporary. Download your results promptly. For purchase refunds, contact support with your order number before using the credits; used or disputed orders require review.</p><p>Read our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a> before buying.</p></div>
+      <div class="pricing-terms"><p><a href="/app?view=tools">Free tools</a> work without signing in.</p><p>Purchased credits have no scheduled expiry, cannot be transferred, and cannot be exchanged for cash. Process only files you are authorized to edit.</p>{catalog.universalCredits ? <p>Each operation shows its Credits cost before confirmation.</p> : <p>These image credits do not cover PRO, brush refinement, or video processing.</p>}<p>Image files and results are temporary. Download your results promptly. For purchase refunds, contact support with your order number before using the credits; used or disputed orders require review.</p><p>Read our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a> before buying.</p></div>
     </main>
   </body>
 </html>
