@@ -12,6 +12,38 @@ const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const slash = (value) => value.replaceAll('\\', '/');
 const buildTargets = ['site', 'app', 'worker'];
 
+// First deployments have no VERCEL_GIT_PREVIOUS_SHA. Compare the complete
+// scheduled release to current main instead of trusting its last commit/name.
+// https://vercel.com/docs/environment-variables/system-environment-variables#vercel_git_previous_sha
+function scheduledBlogPreviewDecision(target, source = process.env, cwd = process.cwd()) {
+  if (target !== 'app' || source.VERCEL_ENV !== 'preview' || !/^codex\/blog-batch\d+-\d{8}$/.test(source.VERCEL_GIT_COMMIT_REF ?? '')) return null;
+  const head = source.VERCEL_GIT_COMMIT_SHA;
+  if (!/^[a-f0-9]{40}$/.test(head ?? '') || head === source.VERCEL_GIT_PREVIOUS_SHA) return false;
+  try {
+    const git = (...args) => {
+      const result = spawnSync('git', args, { cwd, shell: false, encoding: 'utf8', timeout: 15_000, maxBuffer: 4_000_000, stdio: ['ignore', 'pipe', 'pipe'] });
+      if (result.error || result.status !== 0) throw new Error('Blog preview Git evidence unavailable');
+      return result.stdout;
+    };
+    if (git('rev-parse', 'HEAD').trim() !== head) return false;
+    // Fetch only main's tree: Vercel's shallow checkout may not contain its ref.
+    git('fetch', '--no-tags', '--depth=1', 'origin', 'main');
+    const base = git('rev-parse', 'FETCH_HEAD').trim();
+    if (!/^[a-f0-9]{40}$/.test(base)) return false;
+    const rows = git('diff', '--no-renames', '--no-abbrev', '--raw', '-z', base, head, '--').split('\0').filter(Boolean);
+    if (!rows.length || rows.length % 2) return false;
+    const articles = []; const images = [];
+    for (let index = 0; index < rows.length; index += 2) {
+      if (!/^:(?:000000|100644) 100644 [a-f0-9]{40} [a-f0-9]{40} [AM]$/.test(rows[index])) return false;
+      const file = rows[index + 1];
+      if (/^src\/content\/blog\/[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(file)) articles.push(git('show', `${head}:${file}`));
+      else if (/^public\/uploads\/blog-\d{8}\/[a-z0-9-]+\/[a-zA-Z0-9_-]+\.(?:png|jpe?g|webp|gif|avif)$/i.test(file)) images.push(file);
+      else return false;
+    }
+    return articles.length > 0 && images.every(file => articles.some(body => body.includes(file.slice('public'.length))));
+  } catch { return false; } // Missing evidence always retains the App build.
+}
+
 function resetGeneratedDirectory(root, relative) {
   const allowed = ['dist-target/site', 'dist-target/app', 'dist-target/worker', '.vercel/output', 'apps/site/dist', 'apps/app/.vercel/output', 'output/build-inputs/site/env', 'output/build-inputs/app/env', 'output/build-inputs/app/public'];
   if (!allowed.includes(relative)) throw new Error('Generated directory is not an approved build output');
@@ -280,6 +312,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
       // CMS saves are staging only; the PR builds Site, then main deploys once.
       if (process.env.VERCEL_ENV === 'preview' && /^(?:codex\/cms-blog-editing|codex\/cms-batch-[a-f0-9]{40})$/.test(process.env.VERCEL_GIT_COMMIT_REF ?? '')) {
         process.exit(0);
+      }
+      const blogPreview = scheduledBlogPreviewDecision(args[0]);
+      if (blogPreview !== null) {
+        process.stdout.write(`Scheduled blog App preview: ${blogPreview ? 'skip (articles and their images only)' : 'build (complete blog-only scope not proven, or explicit redeployment)'}\n`);
+        process.exit(blogPreview ? 0 : 1);
       }
       const files = changedTargetFiles(process.env.VERCEL_GIT_PREVIOUS_SHA, process.env.VERCEL_GIT_COMMIT_SHA);
       // Same-commit redeployments can carry new environment settings despite an empty Git diff.

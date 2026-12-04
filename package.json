@@ -97,6 +97,10 @@
     "yaml": "^2.9.0"
   },
   "overrides": {
+    "cross-spawn": "7.1.2",
+    "@mapbox/node-pre-gyp": {
+      "tar": "8.1.2"
+    },
     "path-to-regexp": "6.3.0",
     "nanoid": "3.3.18",
     "@vercel/cli-config": {

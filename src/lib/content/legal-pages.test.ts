@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { legalPageSchema } from './marketing-settings';
+import { creditPolicy } from '../credits/credit-policy';
 
 function readLegal(slug: 'terms' | 'privacy') {
   const source = readFileSync(new URL(`../../content/legal/${slug}.md`, import.meta.url), 'utf8');
@@ -15,12 +16,10 @@ function section(body: string, heading: RegExp) {
 }
 
 describe('published legal pages match the current service', () => {
-  it('explains whole-video selection, paused checkout and authorized public publishing', () => {
+  it('explains whole-video selection, current checkout and authorized public publishing', () => {
     const terms = readLegal('terms').body;
     expect(section(terms, /services/i)).toMatch(/fixed[\s\S]*entire video/i);
-    const purchases = section(terms, /purchased image credits/i);
-    expect(purchases).toMatch(/new purchases[\s\S]*paused/i);
-    expect(purchases).toMatch(/existing[\s\S]*balances[\s\S]*orders[\s\S]*refund/i);
+    expect(terms).not.toMatch(/purchases are currently paused|purchased image credits|administrator-allocated|older accounts|upgraded accounts/i);
     const publishing = section(terms, /publishing/i);
     expect(publishing).toMatch(/authorized[\s\S]*permission/i);
     expect(publishing).toMatch(/public[\s\S]*Git/i);
@@ -29,22 +28,23 @@ describe('published legal pages match the current service', () => {
     expect(privacyPublishing).toMatch(/history[\s\S]*private[\s\S]*24.hour/i);
     expect(privacyPublishing).toMatch(/review[\s\S]*publish/i);
   });
-  it('limits purchased image credits to the three priced image operations and discloses payment handling', () => {
+  it('covers all six operations with the authoritative Credits prices and discloses payment handling', () => {
     const terms = readLegal('terms').body;
-    const purchases = section(terms, /purchased image credits/i);
+    const purchases = section(terms, /purchased credits/i);
     expect(purchases).toMatch(/standard image watermark removal[\s\S]*background removal[\s\S]*object removal/i);
-    expect(purchases).toMatch(/do not[\s\S]*PRO[\s\S]*refinement[\s\S]*video/i);
     expect(purchases).toMatch(/one-time[\s\S]*automatic renewal/i);
-    expect(purchases).toMatch(/free[\s\S]*first/i);
-    expect(purchases).toMatch(/watermark removal[^\n]*100 Credits/i);
-    expect(purchases).toMatch(/background removal[^\n]*10 Credits/i);
-    expect(purchases).toMatch(/object removal[^\n]*10 Credits/i);
+    expect(purchases).toMatch(/reward Credits are used first/i);
+    const labels = { 'image-watermark': 'Standard image watermark removal', 'image-watermark-pro': 'PRO watermark removal', 'image-refine': 'Brush refinement', 'background-removal': 'Background removal', 'object-removal': 'Object removal' };
+    for (const [operation, label] of Object.entries(labels)) expect(purchases).toContain(`${label}: ${creditPolicy.imageRates[operation as keyof typeof creditPolicy.imageRates]} Credits`);
+    expect(purchases).toContain(`Video watermark removal: ${creditPolicy.videoBlockCredits} Credits per started ${creditPolicy.videoBlockSeconds} seconds`);
     expect(purchases).toMatch(/viewing[^\n]*downloading[^\n]*no Credits/i);
     expect(purchases).toMatch(/refund[\s\S]*order/i);
     const paymentPrivacy = section(readLegal('privacy').body, /payments/i);
     expect(paymentPrivacy).toMatch(/PayPal/);
     expect(paymentPrivacy).toMatch(/order[\s\S]*refund/i);
     expect(paymentPrivacy).toMatch(/do not[\s\S]*card|do not[\s\S]*password/i);
+    expect(paymentPrivacy).toMatch(/Credits[\s\S]*source[\s\S]*reservations[\s\S]*refund/i);
+    expect(paymentPrivacy).not.toMatch(/purchases are currently paused|purchased image-credit/i);
   });
   for (const slug of ['terms', 'privacy'] as const) {
     it(`${slug} keeps its route, single page heading, update date and contact`, () => {
@@ -59,15 +59,17 @@ describe('published legal pages match the current service', () => {
     });
   }
 
-  it('terms explain available media and distinguish both allowance units', () => {
+  it('terms explain one Credits balance, rewards and all six operations', () => {
     const { body } = readLegal('terms');
     expect(section(body, /services/i)).toMatch(/images[\s\S]*MP4 videos/i);
     expect(body).not.toMatch(/MVP uses demo processing|production image provider is being evaluated/i);
-    const allowance = section(body, /free uses.*processing credits/i);
-    expect(allowance).toMatch(/separate/i);
+    const allowance = section(body, /^credits and rewards/i);
+    expect(allowance).toMatch(/one Credits balance/i);
     expect(allowance).toMatch(/check-in/i);
     expect(allowance).toMatch(/PRO[\s\S]*refinement[\s\S]*video/i);
-    expect(allowance).toMatch(/administrator/i);
+    expect(allowance).toContain(`${creditPolicy.rewards.first} Credits on first sign-in`);
+    expect(allowance).toContain(`up to ${creditPolicy.rewards.daily} Credits`);
+    expect(allowance).toContain(`${creditPolicy.rewards.cap} Credits`);
   });
 
   it('terms distinguish preparation from a deliberate processing action and uncertain outcomes', () => {

@@ -20,6 +20,7 @@ test('public Pricing has the runtime catalog, canonical and no checkout or order
   expect(response.headers()['cache-control']).toContain('no-store');
   expect(response.headers()['x-robots-tag'] ?? '').not.toContain('noindex');
   const html = await response.text();
+  expect(html).not.toMatch(/older accounts|upgraded accounts|upgrade is complete/i);
   expect(html).not.toMatch(/clientSecret|merchantId|webhookId|PAYPAL_CLIENT_SECRET|DATABASE_URL|CreditCheckout/);
   for (const item of catalog.packages) {
     expect(html).toContain(item.name);

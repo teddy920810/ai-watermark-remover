@@ -1,5 +1,9 @@
 # 兼容实现与退出条件
 
+## 构建工具依赖安全修补
+
+所有者：构建/发布维护者。`cross-spawn` 固定为已修复 Windows 参数注入的 7.1.2。`@vercel/nft` 引入的 `@mapbox/node-pre-gyp@2.0.3` 仍依赖有高危解包漏洞的 tar 7，因此仅在该父依赖内覆盖为 tar 8.1.2；项目支持的 Node.js 22/24 满足 tar 8 的运行要求。复核阶段：本次完整发布检查、Linux CI 与 Site/App 实际构建；退出证据：上游父依赖已原生选择修复版本且相同检查通过后移除此覆盖。不得为绕过审计回退到受影响版本。依据：[cross-spawn](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)、[tar](https://github.com/advisories/GHSA-mhqm-9wj8-w7r4)。
+
 ## SEO 截图来源更新（本地迭代）
 
 所有者：内容/SEO 维护者。旧 `public/uploads/blog-20261118/how-to-remove-powerdirector-watermark/figure-1.jpg` 由 `public/uploads/seo-20261129/powerdirector-quick-edit.webp` 替代；新图来自图注所引 CyberLink 英文 Quick Edit 教程。原图字节保留，不自动删除。复核阶段：本地修改与验收，未发布。退出证据：后续授权发布后的最终 HTML 不再引用旧图、缓存与外部引用复核完成、内容负责人明确批准退出。本记录不授权清理其他旧资源或已逾期的历史工作树。
