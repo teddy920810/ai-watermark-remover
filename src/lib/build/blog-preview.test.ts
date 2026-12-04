@@ -2,6 +2,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync, renameSync } from 'node:
 import { execFileSync, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 
 const script = path.resolve(import.meta.dirname, '../../../scripts/build-target.mjs');
@@ -13,6 +14,7 @@ function fixture() {
   const commit = () => { git('add', '.'); git('-c', 'user.name=CI fixture', '-c', 'user.email=ci@example.test', 'commit', '-qm', 'fixture'); return git('rev-parse', 'HEAD'); };
   git('init', '--initial-branch=main'); put('src/pages/app/image.astro', 'original app'); commit();
   git('remote', 'add', 'origin', root); git('switch', '-c', 'codex/blog-batch20-20261204');
+  git('config', `url.${pathToFileURL(root).href}.insteadOf`, 'https://github.com/fixture-owner/fixture-repo.git');
   put('src/content/blog/example.md', '---\ndraft: true\n---\n![Example](/uploads/blog-20261204/example/figure-1.jpg)');
   put('public/uploads/blog-20261204/example/figure-1.jpg', 'image fixture');
   return { root, git, put, commit };
@@ -20,11 +22,24 @@ function fixture() {
 function decision(root: string, head: string, target = 'app', env: Record<string, string> = {}) {
   return spawnSync(process.execPath, [script, 'ignore', target], { cwd: root, encoding: 'utf8', env: { ...process.env,
     VERCEL_ENV: 'preview', VERCEL_GIT_COMMIT_REF: 'codex/blog-batch20-20261204', VERCEL_GIT_COMMIT_SHA: head,
+    VERCEL_GIT_PROVIDER: 'github', VERCEL_GIT_REPO_OWNER: 'fixture-owner', VERCEL_GIT_REPO_SLUG: 'fixture-repo',
     VERCEL_GIT_PREVIOUS_SHA: '', ...env } });
 }
 afterEach(() => { for (const directory of directories.splice(0)) rmSync(directory, { recursive: true, force: true }); });
 
 describe('scheduled pure-blog App preview pilot', () => {
+  it('verifies current main without an origin remote from the nested Vercel App directory', () => {
+    const f = fixture(); const head = f.commit(); f.git('remote', 'remove', 'origin');
+    const cwd = path.join(f.root, 'apps/app'); mkdirSync(cwd, { recursive: true });
+    expect(decision(cwd, head).status).toBe(0);
+  });
+  it('retains the build when GitHub repository metadata is absent or invalid', () => {
+    const f = fixture(); const head = f.commit();
+    const invalid: Array<Record<string, string>> = [{ VERCEL_GIT_PROVIDER: 'gitlab' }, { VERCEL_GIT_REPO_OWNER: '' }, { VERCEL_GIT_REPO_OWNER: '../wrong' }, { VERCEL_GIT_REPO_SLUG: '../wrong' }];
+    for (const env of invalid) {
+      expect(decision(f.root, head, 'app', env).status).toBe(1);
+    }
+  });
   it('skips the first App build while retaining Site preview without a previous deployment', () => {
     const f = fixture(); const head = f.commit();
     expect(decision(f.root, head).status).toBe(0);
@@ -47,7 +62,9 @@ describe('scheduled pure-blog App preview pilot', () => {
     rmSync(path.join(f.root, 'public/uploads/blog-20261204/example/figure-1.jpg'));
     expect(decision(f.root, f.commit()).status).toBe(1);
     f.git('remote', 'remove', 'origin');
-    expect(decision(f.root, head).status).toBe(1);
+    f.git('config', '--unset', `url.${pathToFileURL(f.root).href}.insteadOf`);
+    f.git('config', `url.${pathToFileURL(path.join(f.root, 'unavailable')).href}.insteadOf`, 'https://github.com/fixture-owner/fixture-repo.git');
+    expect(decision(f.root, f.git('rev-parse', 'HEAD')).status).toBe(1);
   });
   it('builds when a non-blog file is renamed into a blog or an image-only branch has no article', () => {
     const f = fixture();

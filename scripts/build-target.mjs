@@ -19,15 +19,23 @@ function scheduledBlogPreviewDecision(target, source = process.env, cwd = proces
   if (target !== 'app' || source.VERCEL_ENV !== 'preview' || !/^codex\/blog-batch\d+-\d{8}$/.test(source.VERCEL_GIT_COMMIT_REF ?? '')) return null;
   const head = source.VERCEL_GIT_COMMIT_SHA;
   if (!/^[a-f0-9]{40}$/.test(head ?? '') || head === source.VERCEL_GIT_PREVIOUS_SHA) return false;
+  const owner = source.VERCEL_GIT_REPO_OWNER; const repository = source.VERCEL_GIT_REPO_SLUG;
+  if (source.VERCEL_GIT_PROVIDER !== 'github' || !/^[a-zA-Z0-9-]{1,39}$/.test(owner ?? '') || !/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$/.test(repository ?? '')) {
+    process.stdout.write('Scheduled blog App preview: GitHub repository metadata unavailable\n');
+    return false;
+  }
   try {
     const git = (...args) => {
       const result = spawnSync('git', args, { cwd, shell: false, encoding: 'utf8', timeout: 15_000, maxBuffer: 4_000_000, stdio: ['ignore', 'pipe', 'pipe'] });
-      if (result.error || result.status !== 0) throw new Error('Blog preview Git evidence unavailable');
+      if (result.error || result.status !== 0) throw new Error(`Git ${args[0]} failed (${result.status ?? result.error?.code ?? 'unknown'})`);
       return result.stdout;
     };
     if (git('rev-parse', 'HEAD').trim() !== head) return false;
-    // Fetch only main's tree: Vercel's shallow checkout may not contain its ref.
-    git('fetch', '--no-tags', '--depth=1', 'origin', 'main');
+    // Vercel retains Git objects but removes origin. Use its official repository
+    // metadata to fetch this public repository without a credential-bearing URL.
+    // https://vercel.com/docs/environment-variables/system-environment-variables#vercel_git_repo_owner
+    git('fetch', '--no-tags', '--depth=1', `https://github.com/${owner}/${repository}.git`, 'main');
+    process.stdout.write('Scheduled blog App preview: current main tree fetched from GitHub\n');
     const base = git('rev-parse', 'FETCH_HEAD').trim();
     if (!/^[a-f0-9]{40}$/.test(base)) return false;
     const rows = git('diff', '--no-renames', '--no-abbrev', '--raw', '-z', base, head, '--').split('\0').filter(Boolean);
@@ -41,7 +49,10 @@ function scheduledBlogPreviewDecision(target, source = process.env, cwd = proces
       else return false;
     }
     return articles.length > 0 && images.every(file => articles.some(body => body.includes(file.slice('public'.length))));
-  } catch { return false; } // Missing evidence always retains the App build.
+  } catch (error) {
+    process.stdout.write(`Scheduled blog App preview: ${error instanceof Error ? error.message : 'Git evidence unavailable'}; retaining build\n`);
+    return false;
+  }
 }
 
 function resetGeneratedDirectory(root, relative) {
