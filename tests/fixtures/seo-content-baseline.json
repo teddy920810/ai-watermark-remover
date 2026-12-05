@@ -855,7 +855,7 @@
     },
     {
       "file": "src/content/landing-pages/facebook-watermark-remover.json",
-      "semanticSha256": "6cfc088a578df712ff02aefd799a9eb622821ea0b84b97207781bde30887371b",
+      "semanticSha256": "ab410a71322c4872821784a14ee4d3adcc71187dc445de50a5528cabb6f0a62e",
       "images": [
         {
           "path": "/process/steps/0/imageAlt",
@@ -966,7 +966,7 @@
           "value": "/uploads/landing-20261114/facebook-watermark-remover/Feature_538x436/feature-04-after.webp"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/201"
     },
     {
       "file": "src/content/landing-pages/gemini-watermark-remover.json",

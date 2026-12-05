@@ -32,9 +32,9 @@ describe('SiteLayout Google Analytics integration', () => {
     expect(globalCss).toContain('--font-display: "Plus Jakarta Sans"');
     expect(globalCss).toContain('font-size: clamp(3rem, 4.8vw, 4.35rem);');
     expect(globalCss).toContain('font-size: clamp(2.125rem, 3.2vw, 3rem);');
-    const application = buildHomeSchemas(site, { name: site.name, description: site.defaultDescription }).find(schema => schema['@type'] === 'WebApplication');
-    expect(application).toMatchObject({ applicationCategory: site.structuredData.applicationCategory, operatingSystem: site.structuredData.operatingSystem });
-    expect(application).not.toHaveProperty('offers');
+    const schemas = buildHomeSchemas(site, { name: site.name, description: site.defaultDescription });
+    expect(schemas.find(schema => schema['@type'] === 'Organization')).toMatchObject({ name: site.name, logo: new URL(site.logo, site.canonicalOrigin).toString() });
+    expect(schemas.some(schema => schema['@type'] === 'WebApplication')).toBe(false);
   });
 
   it('queues commands with the official Google tag arguments object', () => {
