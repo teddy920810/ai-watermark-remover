@@ -6,6 +6,7 @@ import { Monitor, ShieldCheck, WalletCards } from '@lucide/astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { buildBreadcrumbSchema, buildPricingSchema, serializeJsonLd } from '../lib/content/seo-schema';
 import site from '../content/settings/site.json';
+import Analytics from '../components/Analytics.astro';
 import '../styles/design-system.css';
 import '../styles/payments.css';
 
@@ -25,6 +26,7 @@ const schemas = [buildPricingSchema(site.canonicalOrigin, catalog), buildBreadcr
     <title>Pricing | {site.name}</title><meta name="description" content="Compare Credits packages and image and video processing costs. One-time purchases, no automatic renewal." />
     <link rel="canonical" href={new URL('/pricing', site.canonicalOrigin)} /><link rel="icon" href={appAsset(site.favicon)} />
     {schemas.map(schema => <script is:inline type="application/ld+json" set:html={serializeJsonLd({ '@context': 'https://schema.org', ...schema })} />)}
+    <Analytics />
   </head>
   <body class="credits-page">
     <header class="site-header credits-header">

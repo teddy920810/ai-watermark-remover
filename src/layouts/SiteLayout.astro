@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
 import ImageFallbackScript from '../components/ImageFallbackScript.astro';
 import AuthControls from '../components/auth/AuthControls';
 import MediaLauncher from '../components/launcher/MediaLauncher';
@@ -46,7 +47,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const siteLogo = resolvePublicImageSource(site.logo);
 const favicon = resolvePublicImageSource(site.favicon);
 const socialImage = new URL(resolvePublicImageSource(image), Astro.site);
-const analyticsId = site.analytics.googleMeasurementId;
 const defaultSchema = buildWebPageSchema({ canonicalOrigin: site.canonicalOrigin, path: Astro.url.pathname, name: title, description });
 const schemas: Array<Record<string, unknown>> = schema ? (Array.isArray(schema) ? schema : [schema]) : [defaultSchema];
 if (breadcrumbs) schemas.push(buildBreadcrumbSchema(site.canonicalOrigin, breadcrumbs));
@@ -61,15 +61,7 @@ if (breadcrumbs) schemas.push(buildBreadcrumbSchema(site.canonicalOrigin, breadc
     <meta name="google-adsense-account" content="ca-pub-5361898162179630">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5361898162179630"
      crossorigin="anonymous"></script>
-    {analyticsId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`}></script>}
-    {analyticsId && <script is:inline define:vars={{ analyticsId }}>
-      window.dataLayer = window.dataLayer || [];
-      // Keep Google's official command-queue shape; gtag.js expects the arguments object.
-      // eslint-disable-next-line prefer-rest-params
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', analyticsId);
-    </script>}
+    <Analytics />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}

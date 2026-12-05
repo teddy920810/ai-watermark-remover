@@ -1,5 +1,9 @@
 # 兼容实现与退出条件
 
+## GA4 免费 Gemini 历史事件名迁移
+
+所有者：研发与增长维护者。替代：共享 gtag 发送边界与 [GA4 埋点方案](product/GA4_TRACKING_PLAN.md) 中的统一业务事件。旧 `gemini_free_*` 不再作为新事件名称双发；GA 中的历史记录保留，下载由“每结果一次”改为“每次有效动作一次”，切换前后次数不能直接比较。复核阶段：本地事件与浏览器回归、必需 CI、Site/App 部署及真实 collect／Realtime；退出证据记录在对应发布 PR 与生产验收记录中。不因文档日期自动删除 GA 历史数据、已有报表或用户资料。
+
 ## 构建工具依赖安全修补
 
 所有者：构建/发布维护者。`cross-spawn` 固定为已修复 Windows 参数注入的 7.1.2。`@vercel/nft` 引入的 `@mapbox/node-pre-gyp@2.0.3` 仍依赖有高危解包漏洞的 tar 7，因此仅在该父依赖内覆盖为 tar 8.1.2；项目支持的 Node.js 22/24 满足 tar 8 的运行要求。复核阶段：本次完整发布检查、Linux CI 与 Site/App 实际构建；退出证据：上游父依赖已原生选择修复版本且相同检查通过后移除此覆盖。不得为绕过审计回退到受影响版本。依据：[cross-spawn](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)、[tar](https://github.com/advisories/GHSA-mhqm-9wj8-w7r4)。

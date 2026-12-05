@@ -8,6 +8,7 @@ import { linkToolWorkspaceForSource, toolWorkspaceForSource } from '../../lib/co
 import { tikTokLaunchHash } from '../../lib/client/tiktok-handoff';
 import { resolverOperationCatalog } from '../../lib/contracts/operation-catalog';
 import './launcher.css';
+import { analyticsSource, flowError, rememberAnalyticsSource, trackEvent } from '../../lib/client/analytics';
 
 // Public guide metadata only. App admission, balances and prices remain authoritative and uncached here.
 let publicCapabilityRequest: Promise<Capability[]> | undefined;
@@ -71,10 +72,13 @@ export default function MediaLauncher({ source = 'landing', recommendation, comp
       if (!identified.ok) throw new Error(identified.message);
       if (onFileSelected) { await onFileSelected(identified.file, identified.kind); setPending(false); }
       else {
+        const previousSource = analyticsSource();
+        rememberAnalyticsSource(window.location.pathname, previousSource.source_page === window.location.pathname && typeof previousSource.entry_point === 'string' ? previousSource.entry_point : 'body');
+        trackEvent('media_selected', { media_kind: identified.kind });
         await saveMediaDraft(identified.file, identified.kind, dedicatedWorkspace ?? source, undefined, dedicatedWorkspace ? undefined : recommendation);
         if (mounted.current) window.location.assign(dedicatedWorkspace ?? workspacePath(identified.kind));
       }
-    } catch (cause) { setError(cause instanceof Error ? cause.message : 'This file could not be saved. Choose it directly in the workspace.'); setPending(false); }
+    } catch (cause) { flowError('file', 'intake_failed'); setError(cause instanceof Error ? cause.message : 'This file could not be saved. Choose it directly in the workspace.'); setPending(false); }
     finally { selecting.current = false; }
   }
   function drop(event: DragEvent<HTMLDivElement>) { event.preventDefault(); event.stopPropagation(); setDragging(false); void select(event.dataTransfer.files[0]); }
@@ -83,6 +87,7 @@ export default function MediaLauncher({ source = 'landing', recommendation, comp
     if (!linkWorkspace || !link.trim()) return;
     try {
       const hash = tikTokLaunchHash(link);
+      rememberAnalyticsSource(window.location.pathname, compact ? 'header' : 'body');
       setError('');
       window.location.assign(linkWorkspace + hash);
     } catch (cause) {

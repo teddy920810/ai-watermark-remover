@@ -22,7 +22,7 @@ export default function CreditCatalog({ catalog, returnTo }: { catalog: PaymentC
   return <>
     {!catalog.enabled ? <p className="payment-notice">Purchases are not available yet. No payment can be made. Package prices are previews until checkout opens.</p> : null}
     {catalog.enabled && catalog.environment === 'sandbox' ? <p className="payment-notice">Sandbox checkout — test accounts only. No real payment.</p> : null}
-    <section className="credit-packages" aria-label={shared ? 'Credits packages' : 'Image credit packages'}>
+    <section className="credit-packages" aria-label={shared ? 'Credits packages' : 'Image credit packages'} data-analytics-catalog={JSON.stringify({ environment: catalog.environment, enabled: catalog.enabled })}>
       <article className="credit-package credit-package-free">
         <h2 className="credit-package-name">Free</h2><p className="credit-package-description">A little room to try things out.</p>
         <span className="credit-package-price">$0.00 <small>USD</small></span><strong className="credit-package-quantity">{shared ? `Start with ${shared.rewards.first} Credits` : 'Start with free image uses'}</strong>
@@ -35,7 +35,7 @@ export default function CreditCatalog({ catalog, returnTo }: { catalog: PaymentC
         <p className="credit-package-description">{item.sku === 'starter' ? 'For occasional image edits.' : item.sku === 'plus' ? 'More room for everyday projects.' : 'Ready for your next image project.'}</p>
         <span className="credit-package-price">{formatPrice(item.amountCents, item.currency)} <small>{item.currency}</small></span>
         <strong className="credit-package-quantity">{item.credits.toLocaleString('en-US')} credits</strong>
-        <a className="credit-package-cta" href={checkoutPath(item.sku, returnTo)} aria-label={`Choose ${item.name}`}>Choose {item.name}<ArrowRight size={18} aria-hidden="true" /></a>
+        <a className="credit-package-cta" href={checkoutPath(item.sku, returnTo)} aria-label={`Choose ${item.name}`} data-analytics-package={JSON.stringify({ sku: item.sku, name: item.name, amountCents: item.amountCents, currency: item.currency })}>Choose {item.name}<ArrowRight size={18} aria-hidden="true" /></a>
         <ul className="credit-package-features">{[shared ? 'All six processing operations' : 'All three standard image tools', shared ? 'Reward Credits are used first' : 'Free uses are used first', 'No scheduled credit expiry', 'One-time purchase · No automatic renewal', 'Local edits & downloads are free'].map(text => <li key={text}><Check size={17} aria-hidden="true" />{text}</li>)}</ul>
       </article>)}
     </section>

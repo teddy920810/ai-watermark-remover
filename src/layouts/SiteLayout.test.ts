@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { buildHomeSchemas } from '../lib/content/seo-schema';
 import site from '../content/settings/site.json';
 
+const analyticsSource = readFileSync(new URL('../components/Analytics.astro', import.meta.url), 'utf8');
 const layoutSource = readFileSync(new URL('./SiteLayout.astro', import.meta.url), 'utf8');
 const globalCss = readFileSync(new URL('../styles/design-system.css', import.meta.url), 'utf8') + readFileSync(new URL('../styles/global.css', import.meta.url), 'utf8');
 const launcherSource = readFileSync(new URL('../components/launcher/MediaLauncher.tsx', import.meta.url), 'utf8');
@@ -13,10 +14,11 @@ const notFoundSource = readFileSync(new URL('../pages/404.astro', import.meta.ur
 
 describe('SiteLayout Google Analytics integration', () => {
   it('loads GA4 from site settings and supports disabling it', () => {
-    expect(layoutSource).toContain('site.analytics.googleMeasurementId');
-    expect(layoutSource).toContain('analyticsId &&');
-    expect(layoutSource).toContain('googletagmanager.com/gtag/js?id=${analyticsId}');
-    expect(layoutSource).toContain("gtag('config', analyticsId)");
+    expect(layoutSource).toContain('<Analytics />');
+    expect(analyticsSource).toContain('site.analytics.googleMeasurementId');
+    expect(analyticsSource).toContain('analyticsId &&');
+    expect(analyticsSource).toContain('googletagmanager.com/gtag/js?id=${analyticsId}');
+    expect(analyticsSource).toContain("gtag('config', analyticsId)");
     expect(layoutSource).not.toContain('G-52ZWCGEZ7R');
   });
 
@@ -36,8 +38,8 @@ describe('SiteLayout Google Analytics integration', () => {
   });
 
   it('queues commands with the official Google tag arguments object', () => {
-    expect(layoutSource).toContain('function gtag(){dataLayer.push(arguments);}');
-    expect(layoutSource).not.toContain('function gtag(...args)');
+    expect(analyticsSource).toContain('function gtag(){dataLayer.push(arguments);}');
+    expect(analyticsSource).not.toContain('function gtag(...args)');
   });
 
   it('renders CMS navigation children as a hover and keyboard dropdown', () => {

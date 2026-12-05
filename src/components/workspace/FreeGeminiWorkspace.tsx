@@ -8,6 +8,8 @@ import { paidHandoffPath, paidHandoffReason, type LocalMediaInfo, type PaidCapab
 import { localOperationCatalog } from '../../lib/contracts/operation-catalog';
 import { runGemini } from '../../lib/client/gemini-engine';
 import { createGeminiEvents } from '../../lib/client/gemini-events';
+import { flowError, operationAnalytics, rememberAnalyticsSource, startAnalyticsLogin } from '../../lib/client/analytics';
+import { observeAnalyticsExposure } from '../../lib/client/analytics-page';
 import { WorkspaceShell } from './WorkspaceShell';
 import { WorkspaceAccount } from './WorkspaceAccount';
 import { GeminiVideoCompare } from './GeminiVideoCompare';
@@ -31,7 +33,7 @@ export default function FreeGeminiWorkspace({ logo, siteName }: { logo: string; 
   const [emit] = useState(() => createGeminiEvents());
   const run = useRef<{ id: string; kind: 'image' | 'video'; started: number } | null>(null);
   const resultRun = useRef('');
-  useEffect(() => { emit('visit', 'unselected'); }, [emit]);
+  useEffect(() => { emit('tool_open', 'unselected'); }, [emit]);
   function localUrl(blob: Blob) { const url = URL.createObjectURL(blob); urls.current.push(url); return url; }
   function clear() { generation.current++; controller.current?.abort(); controller.current = null; locked.current = false; run.current = null; resultRun.current = ''; for (const url of urls.current) URL.revokeObjectURL(url); urls.current = []; setMedia(null); setResult(null); setFailed(false); setPhase('idle'); setError(''); setNotice(''); setZoom(100); paidWindow.current = null; }
   useEffect(() => { alive.current = true; return () => { alive.current = false; generation.current++; controller.current?.abort(); for (const url of urls.current) URL.revokeObjectURL(url); }; }, []);
@@ -46,7 +48,7 @@ export default function FreeGeminiWorkspace({ logo, siteName }: { logo: string; 
     return () => abort.abort();
   }, []);
   useEffect(() => {
-    return listenForAuthCompletion({ target: window, channel: typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('clearmark-auth'), once: false, confirm: async () => Boolean((await authClient.getSession()).data?.user), onConfirmed: async () => { await refetch(); emit('login', 'unselected'); setNotice('Signed in. Click Remove watermark — Free when you are ready.'); }, onRejected: () => setError('Sign-in could not be confirmed. Your file is still here.') });
+    return listenForAuthCompletion({ target: window, channel: typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('clearmark-auth'), once: false, confirm: async () => Boolean((await authClient.getSession()).data?.user), onConfirmed: async () => { await refetch(); setNotice('Signed in. Click Remove watermark — Free when you are ready.'); }, onRejected: () => setError('Sign-in could not be confirmed. Your file is still here.') });
   }, [refetch]);
   useEffect(() => {
     if (isPending || draftRestored.current) return;
@@ -55,13 +57,13 @@ export default function FreeGeminiWorkspace({ logo, siteName }: { logo: string; 
       for (const kind of ['image', 'video'] as const) {
         const draft = await readMediaDraft(kind, currentOwner.current).catch(() => null);
         if (!active) return;
-        if (draft?.source === '/app/free/gemini' && !draft.handoff && !locked.current) { draftRestored.current = true; await chooseFile(draft.file); await deleteMediaDraft(draft.id, kind).catch(() => {}); break; }
+        if (draft?.source === '/app/free/gemini' && !draft.handoff && !locked.current) { draftRestored.current = true; await chooseFile(draft.file, true); await deleteMediaDraft(draft.id, kind).catch(() => {}); break; }
       }
       if (active) draftRestored.current = true;
     })();
     return () => { active = false; };
   }, [isPending]);
-  async function chooseFile(file?: File) {
+  async function chooseFile(file?: File, restored = false) {
     if (!file || locked.current || handoffBusy) return;
     locked.current = true; const epoch = ++generation.current; const selectedOwner = currentOwner.current;
     controller.current = new AbortController(); setPhase('checking'); setStage('Checking your file'); setError(''); setNotice('');
@@ -71,16 +73,17 @@ export default function FreeGeminiWorkspace({ logo, siteName }: { logo: string; 
       const checked = await runGemini(identified.file, 'inspect', controller.current.signal);
       if (!alive.current || epoch !== generation.current || Boolean(selectedOwner && selectedOwner !== currentOwner.current)) return;
       for (const url of urls.current) URL.revokeObjectURL(url); urls.current = [];
-      if (result) emit('reuse', checked.info.kind);
+
       setMedia({ file: identified.file, info: checked.info, url: localUrl(identified.file) }); setResult(null); setFailed(false); paidWindow.current = null;
-      emit('selected', checked.info.kind); run.current = null; resultRun.current = '';
-    } catch (cause) { if (alive.current && epoch === generation.current) setError(cause instanceof Error ? cause.message : 'This file could not be opened.'); }
+      if (!restored) emit('media_selected', checked.info.kind); run.current = null; resultRun.current = '';
+    } catch (cause) { if (alive.current && epoch === generation.current) { flowError('file', 'invalid_media'); setError(cause instanceof Error ? cause.message : 'This file could not be opened.'); } }
     finally { if (alive.current && epoch === generation.current) { locked.current = false; setPhase('idle'); } }
   }
   async function signIn() {
     setError('');
+    startAnalyticsLogin();
     const popup = window.open('', 'gemini-google-sign-in', 'popup,width=520,height=680');
-    if (!popup) { setError('Allow the Google sign-in window to keep your local file on this page.'); return; }
+    if (!popup) { flowError('auth', 'popup_blocked'); setError('Allow the Google sign-in window to keep your local file on this page.'); return; }
     try {
       const response = await authClient.signIn.social({ provider: 'google', callbackURL: `${window.location.origin}/auth/popup`, disableRedirect: true });
       if (response.error || !response.data?.url) throw new Error('Google sign-in could not start. Try again.');
@@ -95,19 +98,20 @@ export default function FreeGeminiWorkspace({ logo, siteName }: { logo: string; 
     controller.current = new AbortController(); setError(''); setNotice(''); setPhase('processing'); setStage('Starting local processing'); setProgress(undefined);
     try {
       run.current = { id: crypto.randomUUID(), kind: media.info.kind, started: performance.now() };
-      emit('start', media.info.kind, run.current.id);
+      emit('process_start', media.info.kind, run.current.id);
       const next = await runGemini(media.file, 'process', controller.current.signal, (label, value) => { if (alive.current && epoch === generation.current) { setStage(label); setProgress(value); } });
       if (!next.blob) throw new Error('No downloadable result was produced. Your original is unchanged.');
       // Normal session expiry keeps an authenticated run; explicit sign-out/account change cancels its epoch.
-      if (alive.current && epoch === generation.current) { resultRun.current = run.current.id; emit('result', next.info.kind, run.current.id, performance.now() - run.current.started); setResult({ blob: next.blob, url: localUrl(next.blob), info: next.info, bestEffort: next.bestEffort }); setMobileView('result'); }
-    } catch (cause) { if (alive.current && epoch === generation.current) { const message = cause instanceof Error ? cause.message : 'Processing failed. Your original is unchanged.'; setError(message); if (run.current) { setFailed(true); resultRun.current = run.current.id; emit(/No supported|置信度/.test(message) ? 'not_detected' : 'failed', run.current.kind, run.current.id, performance.now() - run.current.started); } } }
+      if (alive.current && epoch === generation.current) { resultRun.current = run.current.id; emit('process_success', next.info.kind, run.current.id, performance.now() - run.current.started); setResult({ blob: next.blob, url: localUrl(next.blob), info: next.info, bestEffort: next.bestEffort }); setMobileView('result'); }
+    } catch (cause) { if (alive.current && epoch === generation.current) { const message = cause instanceof Error ? cause.message : 'Processing failed. Your original is unchanged.'; setError(message); if (run.current) { setFailed(true); resultRun.current = run.current.id; emit(/No supported|置信度/.test(message) ? 'process_not_detected' : 'process_failed', run.current.kind, run.current.id, performance.now() - run.current.started); } } }
     finally { if (alive.current && epoch === generation.current) { locked.current = false; setPhase('idle'); } }
   }
-  function cancel() { generation.current++; controller.current?.abort(); if (run.current && phase === 'processing') emit('cancelled', run.current.kind, run.current.id, performance.now() - run.current.started); run.current = null; locked.current = false; setPhase('idle'); setNotice('Cancelled. Your original file is still available.'); }
+  function cancel() { generation.current++; controller.current?.abort(); if (run.current && phase === 'processing') emit('process_cancelled', run.current.kind, run.current.id, performance.now() - run.current.started); run.current = null; locked.current = false; setPhase('idle'); setNotice('Cancelled. Your original file is still available.'); }
   async function handoff() {
     if (!media || (!result && !failed) || handoffBusy || reason) return;
+    emit('upgrade_click', media.info.kind, resultRun.current);
+    rememberAnalyticsSource('/app/free/gemini', 'free_result');
     if (!session?.user) { await signIn(); return; }
-    emit('paid_entry', media.info.kind, resultRun.current);
     if (paidWindow.current && !paidWindow.current.closed) { paidWindow.current.focus(); return; }
     const nextWindow = window.open('about:blank', `gemini-paid-${crypto.randomUUID()}`);
     if (!nextWindow) { setError('Allow a new tab to keep this page open while you use the cloud tool.'); return; }
@@ -118,14 +122,14 @@ export default function FreeGeminiWorkspace({ logo, siteName }: { logo: string; 
       const draft = await savePaidHandoff(media.file, media.info.kind, active);
       if (!alive.current || currentOwner.current !== active) throw new Error('The account changed. Return to the free tool to continue.');
       nextWindow.location.href = paidHandoffPath(draft); paidWindow.current = nextWindow;
-    } catch (cause) { nextWindow.close(); if (alive.current) setError(cause instanceof Error ? cause.message : 'The file handoff could not be saved. Your original file is still here.'); }
+    } catch (cause) { nextWindow.close(); if (alive.current) { flowError('handoff', 'handoff_failed'); setError(cause instanceof Error ? cause.message : 'The file handoff could not be saved. Your original file is still here.'); } }
     finally { if (alive.current) setHandoffBusy(false); }
   }
   async function signOut() { clear(); owner.current = undefined; await clearMediaDrafts().catch(() => {}); await authClient.signOut(); await refetch(); }
   const kind = media?.info.kind ?? 'image'; const busy = phase !== 'idle';
   const capability = capabilities.find(value => value.operation === (kind === 'video' ? 'video-watermark' : 'image-watermark'));
   const reason = media ? paidHandoffReason(media.file, media.info, capability) : null;
-  useEffect(() => { if ((result || failed) && media && !reason) emit('paid_shown', media.info.kind, resultRun.current); }, [result, failed, media, reason, emit]);
+  useEffect(() => { if ((result || failed) && media && !reason) return observeAnalyticsExposure(document.querySelector('.gemini-paid-button'), 'upgrade_view', operationAnalytics(`gemini-${media.info.kind}-free`), resultRun.current); }, [result, failed, media, reason]);
   const info = result?.info ?? media?.info;
   return <WorkspaceShell logo={logo} siteName={siteName} active="gemini" account={<WorkspaceAccount user={session?.user ?? null} pending={isPending} signIn={signIn} signOut={signOut} />}><div className="free-gemini" data-free-gemini>
 

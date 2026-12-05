@@ -4,6 +4,7 @@ import { activatePaidHandoff, readPaidHandoff } from '../../lib/client/media-dra
 import { handoffIsUsable } from '../../lib/client/free-gemini';
 import { workspaceApi, type PublicJob } from './workspace-api';
 import { jobIsActive } from './workspace-state';
+import { analyticsSource, flowError, trackOnce } from '../../lib/client/analytics';
 
 export function PaidHandoffEntry({ id, children }: { id: string; children: ReactNode }) {
   const { data: session, isPending } = authClient.useSession();
@@ -23,13 +24,14 @@ export function PaidHandoffEntry({ id, children }: { id: string; children: React
         const pending = jobs.find(job => jobIsActive(job.status) || job.status === 'UNKNOWN');
         if (pending) { setSavedJob(`/app/${pending.operation === 'video-watermark' ? 'video' : 'image'}?job=${encodeURIComponent(pending.id)}`); throw new Error('Your saved task needs attention before another file can be imported.'); }
         activatePaidHandoff(draft);
+        trackOnce('handoff_ready', { ...analyticsSource(), media_kind: draft.kind, execution_mode: 'cloud' }, id);
         // From this point the existing workspace owns draft/upload/quote recovery.
         // A reload must not import the file a second time after its draft is consumed.
         const url = new URL(window.location.href);
         url.searchParams.delete('handoff');
         window.history.replaceState(window.history.state, '', url);
         setReady(true);
-      } catch (cause) { if (current) setError(cause instanceof Error ? cause.message : 'This file could not be imported. Choose it again in the cloud workspace.'); }
+      } catch (cause) { if (current) { flowError('handoff', 'handoff_unavailable', id); setError(cause instanceof Error ? cause.message : 'This file could not be imported. Choose it again in the cloud workspace.'); } }
     })();
     return () => { current = false; };
   }, [id, isPending, session?.user.id]);

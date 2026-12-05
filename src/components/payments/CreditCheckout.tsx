@@ -4,6 +4,7 @@ import { startGooglePopupSignIn } from '../../lib/client/auth-completion';
 import { createPaymentCallbacks, formatPrice, loadPayPalSDK, orderCheckoutStatus, PaymentRequestError, paymentRequest, recoverPaymentOrder, safeReturnPath, videoWorkspaceReturnLabel, type CheckoutStatus, type PaymentCatalog, type PaymentOrder, type PayPalButtons } from './payment-client';
 import { canResolveAttempt, parsePaymentAttempt, paymentAccountId, type PaymentAttempt } from './payment-attempt';
 import { selectCheckoutSku } from './checkout-selection';
+import { analyticsSource, trackOnce, trackPurchase } from '../../lib/client/analytics';
 
 function readStored(key: string): string | null {
   try { return sessionStorage.getItem(key); } catch { return null; }
@@ -49,6 +50,7 @@ export default function CreditCheckout({ initialCatalog, initialSku, initialRetu
   const storagePrefix = userId ? `clearmark-payment:${userId}:` : '';
 
   const showOrder = useCallback((next: PaymentOrder | null) => {
+    if (next && activeAttemptRef.current?.orderId === next.id) trackPurchase(next, currentCatalog.current?.environment, currentCatalog.current?.packages.find(item => item.sku === next.sku)?.name);
     displayedOrderRef.current = next;
     setOrder(next);
   }, []);
@@ -150,12 +152,18 @@ export default function CreditCheckout({ initialCatalog, initialSku, initialRetu
     const requestKey = active?.requestKey ?? requestKeys.current[keyName] ?? readStored(keyName) ?? crypto.randomUUID();
     requestKeys.current[keyName] = requestKey;
     storeValue(keyName, requestKey);
+    let confirming = false;
     const callbacks = createPaymentCallbacks({
       sku, requestKey,
       onStatus(next) {
         if (disposed) return;
         const current = activeAttemptRef.current;
         if (current && (current.requestKey !== requestKey || current.sku !== sku)) return;
+        if (next === 'creating') trackOnce('payment_start', { ...analyticsSource(), payment_environment: catalog.environment, catalog_enabled: catalog.enabled }, requestKey);
+        if (next === 'confirming') {
+          if (confirming) trackOnce('checkout_outcome', { outcome: 'pending', payment_environment: catalog.environment }, `${requestKey}:pending`);
+          confirming = true;
+        } else if (['cancelled', 'error', 'unpaid', 'review'].includes(next)) trackOnce('checkout_outcome', { outcome: next, payment_environment: catalog.environment }, `${requestKey}:${next}`);
         if (next === 'creating') saveActiveAttempt({ sku, requestKey, ...(current?.orderId ? { orderId: current.orderId } : {}) });
         if (next === 'cancelled' && current?.requestKey === requestKey) saveActiveAttempt(null);
         setStatus(next);
@@ -251,6 +259,10 @@ export default function CreditCheckout({ initialCatalog, initialSku, initialRetu
   }
 
   const selected = catalog?.packages.find((item) => item.sku === sku);
+  useEffect(() => {
+    if (!catalogConfirmed || !catalog?.enabled || !selected || activeAttemptRef.current) return;
+    trackOnce('begin_checkout', { ...analyticsSource(), payment_environment: catalog.environment, catalog_enabled: true, currency: selected.currency, value: selected.amountCents / 100, items: [{ item_id: selected.sku, item_name: selected.name, price: selected.amountCents / 100, quantity: 1 }] }, `${performance.timeOrigin}:${selected.sku}`);
+  }, [catalogConfirmed, catalog?.enabled, catalog?.environment, selected]);
   const busy = status === 'creating' || status === 'approving' || status === 'confirming';
   // A definitive lack of buyer approval can resume only this retained order.
   // Unknown/pending results must keep the existing payment locked for recovery.

@@ -1,3 +1,5 @@
+import { completeAnalyticsLogin, flowError, startAnalyticsLogin } from './analytics';
+
 interface AuthCompletionOptions {
   target: Window;
   channel: BroadcastChannel | null;
@@ -18,8 +20,9 @@ export function listenForAuthCompletion({ target, channel, confirm, onConfirmed,
     try {
       const authenticated = await confirm();
       if (disposed) return;
-      if (!authenticated) { onRejected(); return; }
+      if (!authenticated) { flowError('auth', 'session_not_confirmed'); onRejected(); return; }
       completed = once;
+      completeAnalyticsLogin();
       await onConfirmed();
     } catch {
       if (!disposed) onRejected();
@@ -70,6 +73,7 @@ export async function startGooglePopupSignIn({
   onRejected = () => {},
   fallbackToRedirect = true,
 }: GooglePopupSignInOptions): Promise<{ outcome: 'popup' | 'redirect' | 'blocked'; cancel: () => void }> {
+  startAnalyticsLogin();
   const popup = target.open('about:blank', windowName, 'popup=yes,width=520,height=680');
   if (!popup) {
     if (!fallbackToRedirect) return { outcome: 'blocked', cancel: () => {} };
@@ -106,6 +110,7 @@ export async function startGooglePopupSignIn({
   } catch (cause) {
     stopListening();
     popup.close();
+    flowError('auth', 'sign_in_failed');
     throw cause;
   }
 }
