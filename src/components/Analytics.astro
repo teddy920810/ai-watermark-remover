@@ -1,14 +1,19 @@
 ---
 import site from '../content/settings/site.json';
-import { analyticsContext, campaignKeys } from '../lib/client/analytics';
+import { campaignKeys } from '../lib/client/analytics';
 const analyticsId = site.analytics.googleMeasurementId;
 const canonicalOrigin = new URL(site.canonicalOrigin).origin;
-const context = analyticsContext(Astro.url.href);
 const enabled = import.meta.env.PROD && process.env.VERCEL_ENV !== 'preview';
 ---
 {enabled && analyticsId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`}></script>}
-{enabled && analyticsId && <script is:inline define:vars={{ analyticsId, canonicalOrigin, context, campaignKeys }}>
+{enabled && analyticsId && <script is:inline define:vars={{ analyticsId, canonicalOrigin, campaignKeys }}>
   window.dataLayer = window.dataLayer || [];
+  // /app is prerendered: visitor query parameters exist only in the browser.
+  const pageUrl = new URL(window.location.href);
+  const path = pageUrl.pathname;
+  const app = path === '/app' || path.startsWith('/app/');
+  const workspace = path !== '/app' || ['operation', 'job', 'handoff'].some(key => pageUrl.searchParams.has(key));
+  const context = { surface: app ? 'app' : 'site', page_type: path === '/pricing' ? 'pricing' : path === '/app/credits' ? 'checkout' : app ? workspace ? 'workspace' : 'app_overview' : path === '/' ? 'home' : path === '/blog' || path.startsWith('/blog/page/') ? 'blog_list' : path.startsWith('/blog/') ? 'blog_article' : ['/privacy', '/terms'].includes(path) ? 'legal' : 'tool_landing' };
   // Official opt-out: https://developers.google.com/tag-platform/security/guides/privacy
   const permitted = window.location.origin === canonicalOrigin && navigator.globalPrivacyControl !== true && window[`ga-disable-${analyticsId}`] !== true;
   window[`ga-disable-${analyticsId}`] = !permitted;

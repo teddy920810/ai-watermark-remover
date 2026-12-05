@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { analyticsContext, safeAnalyticsUrl, trackEvent, trackOnce, trackAcceptedJob, observeAnalyticsJob, trackPurchase, startAnalyticsLogin, completeAnalyticsLogin } from './analytics';
+import { safeAnalyticsUrl, trackEvent, trackOnce, trackAcceptedJob, observeAnalyticsJob, trackPurchase, startAnalyticsLogin, completeAnalyticsLogin } from './analytics';
 
 function memoryStorage() {
   const values = new Map<string, string>();
@@ -47,8 +47,8 @@ describe('GA4 business analytics boundary', () => {
     observeAnalyticsJob({ id: 'historical', operation: 'image-watermark', status: 'READY', result: {} });
     trackAcceptedJob({ id: 'new-job', operation: 'image-watermark', status: 'UNKNOWN' });
     observeAnalyticsJob({ id: 'new-job', operation: 'image-watermark', status: 'UNKNOWN' });
-    observeAnalyticsJob({ id: 'new-job', operation: 'image-watermark', status: 'READY', result: {} });
-    observeAnalyticsJob({ id: 'new-job', operation: 'image-watermark', status: 'READY', result: {} });
+    expect(observeAnalyticsJob({ id: 'new-job', operation: 'image-watermark', status: 'READY', result: {} })).toBe(true);
+    expect(observeAnalyticsJob({ id: 'new-job', operation: 'image-watermark', status: 'READY', result: {} })).toBe(false);
     expect(events().map(event => event[1])).toEqual(['process_start', 'process_success']);
     trackAcceptedJob({ id: 'failed-job', operation: 'image-watermark', status: 'FAILED' });
     observeAnalyticsJob({ id: 'failed-job', operation: 'image-watermark', status: 'REFUNDED' });
@@ -74,9 +74,6 @@ describe('GA4 business analytics boundary', () => {
     expect(safeAnalyticsUrl('https://www.watermarkgemini.com/app?job=secret&handoff=secret&returnTo=secret#private')).toBe('https://www.watermarkgemini.com/app');
     expect(safeAnalyticsUrl('https://www.watermarkgemini.com/blog/example?utm_source=google&utm_medium=cpc&email=user@example.test')).toBe('https://www.watermarkgemini.com/blog/example?utm_source=google&utm_medium=cpc');
     expect(safeAnalyticsUrl('https://outside.invalid/path?token=secret', true)).toBe('https://outside.invalid/');
-    expect(analyticsContext('https://www.watermarkgemini.com/pricing')).toEqual({ surface: 'site', page_type: 'pricing' });
-    expect(analyticsContext('https://www.watermarkgemini.com/app/credits')).toEqual({ surface: 'app', page_type: 'checkout' });
-    expect(analyticsContext('https://www.watermarkgemini.com/app?operation=image-watermark')).toEqual({ surface: 'app', page_type: 'workspace' });
     expect(safeAnalyticsUrl('https://www.watermarkgemini.com/app?utm_source=google&job=private')).toBe('https://www.watermarkgemini.com/app?utm_source=google');
   });
   it('keeps analytics failures outside the business flow', () => {

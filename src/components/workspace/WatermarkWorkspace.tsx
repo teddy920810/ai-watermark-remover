@@ -19,7 +19,7 @@ import { balanceForQuote, canConfirmQuote, canRefineResult, canSubmitConfirmatio
 import { displayError, WorkspaceApiError, workspaceApi, type Capability, type MediaMetadata, type Operation, type PublicArtifact, type PublicBalances, type PublicJob, type PublicQuote, type PublicUpload } from './workspace-api';
 import { preparationReducer, quoteReducer } from './workspace-flow-state';
 import '../../styles/payments.css';
-import { analyticsSource, flowError, isAnalyticsJobTracked, observeAnalyticsJob, operationAnalytics, startAnalyticsLogin, trackAcceptedJob, trackEvent, trackOnce, wasAnalyticsTracked } from '../../lib/client/analytics';
+import { analyticsSource, flowError, observeAnalyticsJob, operationAnalytics, startAnalyticsLogin, trackAcceptedJob, trackEvent, trackOnce, wasAnalyticsTracked } from '../../lib/client/analytics';
 import { observeAnalyticsExposure } from '../../lib/client/analytics-page';
 
 interface Props { kind: MediaKind; logo: string; siteName: string; initialMode?: 'standard' | 'pro'; initialOperation?: 'background-removal' | 'object-removal'; onResolvedKind?(kind: MediaKind): void }
@@ -71,6 +71,7 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
   const uploadGeneration = useRef(0); const quoteGeneration = useRef(0); const viewGeneration = useRef(0); const readingFile = useRef(false); const restartUpload = useRef(false);
   const analyticsQuoteRef = useRef<HTMLDivElement>(null);
   const analyticsTool = useRef('');
+  const analyticsNewResult = useRef('');
   const automaticPreviewRefresh = useRef(new Set<string>());
   const preparedMask = useRef<{ scope: string; artifact: PublicArtifact } | null>(null);
   const ownerId = session?.user?.id; const activeOwner = useRef(ownerId); activeOwner.current = ownerId;
@@ -107,8 +108,8 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
     return observeAnalyticsExposure(analyticsQuoteRef.current, 'quote_view', { ...operationAnalytics(quote.operation), credit_unit: quote.unit, credit_amount: quote.amount, balance_state: quoteBalance === undefined ? 'unknown' : balanceInsufficient ? 'insufficient' : 'sufficient' }, quote.id);
   }, [quote, quoteBalance, balanceInsufficient, uncertainSubmission]);
   useEffect(() => {
-    if (job?.status === 'READY' && job.result && !isAnalyticsJobTracked(job.id)) trackOnce('result_reopen', operationAnalytics(job.operation), String(performance.timeOrigin) + ':' + viewGeneration.current + ':' + job.id);
-  }, [job]);
+    if (job?.status === 'READY' && job.result && analyticsNewResult.current !== job.id) trackOnce('result_reopen', operationAnalytics(job.operation), String(performance.timeOrigin) + ':' + viewGeneration.current + ':' + job.id);
+  }, [job, mediaRevision]);
 
   function invalidateQuote() {
     quoteGeneration.current += 1;
@@ -181,7 +182,7 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
     return () => { window.removeEventListener('focus', refresh); window.removeEventListener('benefits:changed', refresh); };
   }, [ownerId, refreshAccount]);
   const refreshJobs = useCallback(async () => { if (!ownerId) return; const response = await workspaceApi<{ jobs: PublicJob[] }>('/jobs'); if (activeOwner.current === ownerId) setJobs(response.jobs); return response.jobs; }, [ownerId]);
-  function acceptJob(next: PublicJob) { observeAnalyticsJob(next); onResolvedKind?.(next.operation === 'video-watermark' ? 'video' : 'image'); setJob(next); if (next.input) setInputArtifact(next.input); if (next.operation === 'image-watermark-pro') setMode('pro'); else if (next.operation === 'object-removal') setMode('object'); else if (next.operation === 'background-removal') setMode('background'); else if (next.operation === 'image-watermark' || next.operation === 'image-refine') setMode('standard'); setJobs(previous => [next, ...previous.filter(value => value.id !== next.id)]); }
+  function acceptJob(next: PublicJob) { if (observeAnalyticsJob(next)) analyticsNewResult.current = next.id; onResolvedKind?.(next.operation === 'video-watermark' ? 'video' : 'image'); setJob(next); if (next.input) setInputArtifact(next.input); if (next.operation === 'image-watermark-pro') setMode('pro'); else if (next.operation === 'object-removal') setMode('object'); else if (next.operation === 'background-removal') setMode('background'); else if (next.operation === 'image-watermark' || next.operation === 'image-refine') setMode('standard'); setJobs(previous => [next, ...previous.filter(value => value.id !== next.id)]); }
   useEffect(() => setSelectedBackground(TRANSPARENT_BACKGROUND), [job?.id]);
   const refreshCurrentJob = useCallback(async (id: string) => { const revision = viewGeneration.current; const owner = activeOwner.current; const next = await workspaceApi<PublicJob>(`/jobs/${encodeURIComponent(id)}`); if (revision === viewGeneration.current && owner === activeOwner.current) acceptJob(next); return next; }, []);
   useEffect(() => {
@@ -486,7 +487,7 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
     submitLock.current = true; dispatchQuote({ type: 'submit' }); setBusy('Confirming your task'); setError('');
     try {
       try { sessionStorage.setItem(confirmationPointer(kind), JSON.stringify({ quote, key: key.key, ownerId })); } catch { setNotice('Keep this tab open until the task is confirmed. This browser cannot save confirmation recovery.'); }
-      const next = await workspaceApi<PublicJob>('/jobs', { quoteId: quote.id, idempotencyKey: key.key }); trackAcceptedJob(next); acceptJob(next); dispatchQuote({ type: 'accepted' }); setRefining(false); setHasSelection(false); mask.current?.clear(); setView('result'); window.history.replaceState({}, '', `/app/${kind}?job=${encodeURIComponent(next.id)}`); await refreshAccount();
+      const next = await workspaceApi<PublicJob>('/jobs', { quoteId: quote.id, idempotencyKey: key.key }); analyticsNewResult.current = next.id; trackAcceptedJob(next); acceptJob(next); dispatchQuote({ type: 'accepted' }); setRefining(false); setHasSelection(false); mask.current?.clear(); setView('result'); window.history.replaceState({}, '', `/app/${kind}?job=${encodeURIComponent(next.id)}`); await refreshAccount();
       try { sessionStorage.removeItem(confirmationPointer(kind)); } catch { /* The accepted task is already persisted on the server. */ }
     } catch (cause) {
       flowError('submit', cause instanceof WorkspaceApiError && cause.code ? cause.code.toLowerCase() : 'confirmation_unknown', key.key);
@@ -506,7 +507,7 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
   }
   function startRefinement() { if (editingLocked || !job || !canRefineResult(job)) return; invalidateQuote(); setRefining(true); setHasSelection(false); setSelectionEditing(false); setView('result'); setError(''); }
   function cancelRefinement() { if (editingLocked) return; invalidateQuote(); setRefining(false); mask.current?.clear(); setHasSelection(false); setSelectionEditing(false); }
-  function selectRecent(next: PublicJob) { if (editingLocked) return; viewGeneration.current += 1; stopPreparation(); invalidateQuote(); acceptJob(next); setLocalMedia(previous => ({ ...previous, file: null, url: '', metadata: null })); setMediaRevision(value => value + 1); setRefining(false); setHasSelection(false); setSelectionEditing(false); setView('result'); setError(''); window.history.replaceState({}, '', `/app/${kind}?job=${encodeURIComponent(next.id)}`); void refreshCurrentJob(next.id).catch(cause => setError(displayError(cause))); }
+  function selectRecent(next: PublicJob) { if (editingLocked) return; viewGeneration.current += 1; analyticsNewResult.current = ''; stopPreparation(); invalidateQuote(); acceptJob(next); setLocalMedia(previous => ({ ...previous, file: null, url: '', metadata: null })); setMediaRevision(value => value + 1); setRefining(false); setHasSelection(false); setSelectionEditing(false); setView('result'); setError(''); window.history.replaceState({}, '', `/app/${kind}?job=${encodeURIComponent(next.id)}`); void refreshCurrentJob(next.id).catch(cause => setError(displayError(cause))); }
   function openVersions() {
     if (versionsState === 'loading') return;
     setVersionsState('loading');

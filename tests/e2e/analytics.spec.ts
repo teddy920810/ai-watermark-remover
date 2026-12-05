@@ -96,8 +96,12 @@ test('cloud funnel observes accepted state once and preserves it across reload w
   await expect.poll(() => names(events)).toContain('process_success');
   expect(names(events)).toEqual(expect.arrayContaining(['tool_open', 'media_selected', 'upload_start', 'upload_ready', 'quote_view', 'process_submit', 'process_start', 'process_success']));
   expect(names(events).indexOf('process_submit')).toBeLessThan(names(events).indexOf('process_start'));
+  expect(names(events)).not.toContain('result_reopen');
   await page.reload();
   await expect(page.locator('.workspace-shell,.unified-workspace')).toBeVisible();
+  await expect.poll(() => events.filter(event => event.name === 'result_reopen').length).toBe(1);
+  await page.goto('/app/image?job=private-task');
+  await expect.poll(() => events.filter(event => event.name === 'result_reopen').length).toBe(2);
   expect(events.filter(event => event.name === 'process_success')).toHaveLength(1);
   expect(events.filter(event => event.name === 'process_start')).toHaveLength(1);
   expect(JSON.stringify(events)).not.toMatch(/private-task|private-artifact|private-token|private-user-file|https?:|blob:/);

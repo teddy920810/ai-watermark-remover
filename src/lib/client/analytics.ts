@@ -11,15 +11,6 @@ const catalog = { ...operationCatalog, ...localOperationCatalog, ...resolverOper
 const fields = new Set(['surface', 'page_type', 'tool_id', 'operation_id', 'media_kind', 'execution_mode', 'entry_point', 'stage', 'error_code', 'download_action', 'outcome', 'method', 'credit_unit', 'balance_state', 'payment_environment', 'item_list_id']);
 const safeCode = /^[a-z][a-z0-9_-]{0,63}$/;
 
-export function analyticsContext(value: string) {
-  const url = new URL(value);
-  const path = url.pathname;
-  const app = path === '/app' || path.startsWith('/app/');
-  const workspace = path !== '/app' || ['operation', 'job', 'handoff'].some(key => url.searchParams.has(key));
-  const page_type = path === '/pricing' ? 'pricing' : path === '/app/credits' ? 'checkout' : app ? workspace ? 'workspace' : 'app_overview' : path === '/' ? 'home' : path === '/blog' || path.startsWith('/blog/page/') ? 'blog_list' : path.startsWith('/blog/') ? 'blog_article' : ['/privacy', '/terms'].includes(path) ? 'legal' : 'tool_landing';
-  return { surface: app ? 'app' : 'site', page_type };
-}
-
 export function safeAnalyticsUrl(value: string, referrer = false): string {
   try {
     const url = new URL(value);
@@ -138,12 +129,12 @@ export function trackAcceptedJob(job: ObservedJob) {
 }
 export function observeAnalyticsJob(job: ObservedJob) {
   try {
-    if (!allowed() || !seen(`process_start:${job.id}`) || seen(`terminal:${job.id}`)) return;
+    if (!allowed() || !seen(`process_start:${job.id}`) || seen(`terminal:${job.id}`)) return false;
     const name = job.status === 'READY' && job.result ? 'process_success' : ['FAILED', 'REFUNDED'].includes(job.status) ? 'process_failed' : null;
-    if (name && trackEvent(name, operationAnalytics(job.operation))) remember(`terminal:${job.id}`);
+    if (name && trackEvent(name, operationAnalytics(job.operation))) { remember(`terminal:${job.id}`); return name === 'process_success'; }
   } catch { /* Observation does not own the task lifecycle. */ }
+  return false;
 }
-export function isAnalyticsJobTracked(id: string) { try { return allowed() && seen(`process_start:${id}`); } catch { return false; } }
 export function trackPurchase(order: { id: string; sku: string; amountCents: number; currency: string; status: string }, environment?: string, itemName = order.sku) {
   if (environment !== 'live' || order.status !== 'fulfilled' || !Number.isSafeInteger(order.amountCents) || order.amountCents <= 0) return;
   trackOnce('purchase', { transaction_id: order.id, currency: order.currency, value: order.amountCents / 100, payment_environment: 'live', items: [{ item_id: order.sku, item_name: itemName, price: order.amountCents / 100, quantity: 1 }] }, order.id);
