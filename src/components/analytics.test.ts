@@ -19,12 +19,15 @@ describe('shared Google tag initialization', () => {
   it('preserves the vendor queue and initializes only after safe page context', () => {
     expect(source).toContain('function gtag(){dataLayer.push(arguments);}');
     expect(source).toContain("gtag('js', new Date());");
-    expect(source).toContain("gtag('config', analyticsId);");
+    expect(source).toContain("gtag('config', analyticsId, context);");
     const target = { location: { href: 'https://www.watermarkgemini.com/app/image?job=secret&handoff=secret#secret', origin: 'https://www.watermarkgemini.com' }, dataLayer: [] as IArguments[], navigator: {} };
     runInNewContext(inline, { window: target, dataLayer: target.dataLayer, navigator: target.navigator, document: { referrer: 'https://external.invalid/private?email=user@example.test' }, URL, URLSearchParams, analyticsId: 'G-TEST123', canonicalOrigin: 'https://www.watermarkgemini.com', context: { surface: 'app', page_type: 'workspace' }, campaignKeys: ['utm_source'] });
     const commands = target.dataLayer.map(command => Array.from(command));
     expect(commands[0]).toEqual(['set', expect.objectContaining({ page_location: 'https://www.watermarkgemini.com/app/image', page_referrer: 'https://external.invalid/' })]);
     expect(commands.map(command => command[0])).toEqual(['set', 'js', 'config']);
+    // Target-scoped defaults must accompany the SDK's automatic page_view.
+    // https://developers.google.com/tag-platform/gtagjs/reference#config
+    expect(commands[2]).toEqual(['config', 'G-TEST123', { surface: 'app', page_type: 'workspace' }]);
     expect(JSON.stringify(commands)).not.toMatch(/secret|user@example/);
   });
   it('includes one shared initializer in every supported page boundary', () => {

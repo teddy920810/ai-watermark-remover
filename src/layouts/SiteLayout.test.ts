@@ -18,7 +18,7 @@ describe('SiteLayout Google Analytics integration', () => {
     expect(analyticsSource).toContain('site.analytics.googleMeasurementId');
     expect(analyticsSource).toContain('analyticsId &&');
     expect(analyticsSource).toContain('googletagmanager.com/gtag/js?id=${analyticsId}');
-    expect(analyticsSource).toContain("gtag('config', analyticsId)");
+    expect(analyticsSource).toContain("gtag('config', analyticsId, context)");
     expect(layoutSource).not.toContain('G-52ZWCGEZ7R');
   });
 

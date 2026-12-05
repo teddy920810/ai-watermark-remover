@@ -40,7 +40,9 @@ const enabled = import.meta.env.PROD && process.env.VERCEL_ENV !== 'preview';
   // eslint-disable-next-line prefer-rest-params
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', analyticsId);
+  // Destination-scoped defaults are also included on the automatic page_view.
+  // https://developers.google.com/tag-platform/gtagjs/reference#config
+  gtag('config', analyticsId, context);
 </script>}
 <script>
   import { initializeAnalyticsPage } from '../lib/client/analytics-page';

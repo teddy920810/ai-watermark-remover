@@ -174,6 +174,7 @@ Site→App 的内部来源通过当前交接上下文或小量同源状态传递
 - 在共享 Web 流的增强型衡量中核对并关闭基于浏览器历史变化的额外 page_view，避免任务 `replaceState` 与参数清理虚增浏览量。`send_page_view:false` 单独设置并不能关闭增强型衡量的历史监听；以后台实际设置和网络验收为准。[Google 页面统计规则](https://developers.google.com/analytics/devguides/collection/ga4/views)
 - 首次发送前准备安全的 page_location／page_referrer，并为后续业务事件维持安全上下文。各区域移除 job、handoff、returnTo、订单恢复信息及所有片段，仅保留经过校验的外部营销归因参数，其他用户输入参数剔除；直接进入 App 的外部营销流量也保留安全归因。OAuth 回调和弹窗页不装统计。
 - `/app` 是静态预渲染页面，首次分类必须在浏览器读取当前 URL；operation／job／handoff 等查询参数只用于判定工作区，不能把预渲染时的总览上下文当作访客实际页面，也不直接上传这些参数。
+- 自动 `page_view` 的 surface／page_type 通过现有 `config` 命令的参数对象设置，安全 page_location／page_referrer 继续在首次配置前设置；业务事件显式携带自身上下文。配置采用 Google 支持的目标级参数形式，并在真实 collect 请求中核验自动事件的自定义参数。[Google tag config 参数](https://developers.google.com/tag-platform/gtagjs/reference#config)
 - 保留 Google 官方命令队列形状、脚本属性和初始化顺序；需要的配置项使用官方支持方式添加，不以“等价改写”替换初始化片段。实现与测试须覆盖 Astro define:vars 的作用域和现有 Arguments 队列兼容性。
 
 ### 6.2 自动事件与敏感数据
