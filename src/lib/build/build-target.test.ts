@@ -81,6 +81,9 @@ describe('independent build targets', () => {
     expect(classifyTargetChanges(['src/lib/services.ts'])).toEqual(['app']);
     expect(classifyTargetChanges(['src/lib/runtime/web-database-pool.ts', 'src/lib/benefits/free-benefits.ts'])).toEqual(['app', 'worker']);
   });
+  it('publishes a standalone shared Google tag bootstrap change to both web targets', () => {
+    expect(classifyTargetChanges(['src/components/Analytics.astro'])).toEqual(['site', 'app']);
+  });
   it('owns only the exact public Pricing SSR route in App without proxying it to Site', () => {
     const root = fixture();
     writeFileSync(path.join(root, 'src/pages/pricing.astro'), '<h1>Pricing</h1>');
