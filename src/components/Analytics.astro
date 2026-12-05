@@ -1,0 +1,43 @@
+---
+import site from '../content/settings/site.json';
+import { analyticsContext, campaignKeys } from '../lib/client/analytics';
+const analyticsId = site.analytics.googleMeasurementId;
+const canonicalOrigin = new URL(site.canonicalOrigin).origin;
+const context = analyticsContext(Astro.url.href);
+const enabled = import.meta.env.PROD && process.env.VERCEL_ENV !== 'preview';
+---
+{enabled && analyticsId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`}></script>}
+{enabled && analyticsId && <script is:inline define:vars={{ analyticsId, canonicalOrigin, context, campaignKeys }}>
+  window.dataLayer = window.dataLayer || [];
+  // Official opt-out: https://developers.google.com/tag-platform/security/guides/privacy
+  const permitted = window.location.origin === canonicalOrigin && navigator.globalPrivacyControl !== true && window[`ga-disable-${analyticsId}`] !== true;
+  window[`ga-disable-${analyticsId}`] = !permitted;
+  window.__watermarkAnalytics = { enabled: permitted, measurementId: analyticsId, ...context };
+  function safeLocation(value, referrer = false) {
+    try {
+      const url = new URL(value);
+      if (!['http:', 'https:'].includes(url.protocol)) return '';
+      if (referrer && url.origin !== window.location.origin) return `${url.origin}/`;
+      const query = new URLSearchParams();
+      if (!referrer) for (const key of campaignKeys) {
+        const value = url.searchParams.get(key);
+        if (value && /^[a-zA-Z0-9_.~-]{1,150}$/.test(value)) query.set(key, value);
+      }
+      return `${url.origin}${url.pathname}${query.size ? `?${query}` : ''}`;
+    } catch { return ''; }
+  }
+  // Configure safe context before Google's unchanged command-queue initializer.
+  // https://developers.google.com/analytics/devguides/collection/ga4/views
+  // eslint-disable-next-line prefer-rest-params
+  function configure(){window.dataLayer.push(arguments);}
+  configure('set', { ...context, page_location: safeLocation(window.location.href), page_referrer: safeLocation(document.referrer, true) });
+  // https://developers.google.com/analytics/devguides/collection/ga4/events
+  // eslint-disable-next-line prefer-rest-params
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', analyticsId);
+</script>}
+<script>
+  import { initializeAnalyticsPage } from '../lib/client/analytics-page';
+  initializeAnalyticsPage();
+</script>

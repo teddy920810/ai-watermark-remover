@@ -1,36 +1,28 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createGeminiEvents } from './gemini-events';
-import { readFileSync } from 'node:fs';
 
-describe('free Gemini analytics boundary', () => {
-  it('queues a real Google arguments command when Astro keeps gtag scoped to its inline script', () => {
-    const dataLayer: IArguments[] = [];
-    vi.stubGlobal('window', { dataLayer });
-    try {
-      createGeminiEvents()('result', 'video', 'run-a', 210.5);
-      expect(dataLayer).toHaveLength(1);
-      expect(Object.prototype.toString.call(dataLayer[0])).toBe('[object Arguments]');
-      expect(Array.from(dataLayer[0])).toEqual(['event', 'gemini_free_result', { media_kind: 'video', run_id: 'run-a', elapsed_ms: 211 }]);
-    } finally { vi.unstubAllGlobals(); }
+describe('Gemini unified analytics', () => {
+  it('emits the shared contract with no filename, run identifier or media URL', () => {
+    const send = vi.fn();
+    createGeminiEvents(send)('process_success', 'video', 'private-run', 210.5);
+    expect(send).toHaveBeenCalledExactlyOnceWith('process_success', { tool_id: 'gemini', operation_id: 'gemini-video-free', media_kind: 'video', execution_mode: 'local', elapsed_ms: 211 });
   });
-  it('uses the existing official Google queue shape only in production', () => {
-    const page = readFileSync(new URL('../../pages/app/free/gemini.astro', import.meta.url), 'utf8');
-    expect(page).toContain('import.meta.env.PROD');
-    expect(page).toContain('function gtag(){dataLayer.push(arguments);}');
-    expect(page).toContain("gtag('js', new Date());");
-    expect(page).toContain("gtag('config', analyticsId);");
-    expect(page).not.toContain('function gtag(...');
+  it('keeps one terminal outcome but counts each accepted download action', () => {
+    const send = vi.fn(); const emit = createGeminiEvents(send);
+    emit('process_cancelled', 'image', 'run-one'); emit('process_failed', 'image', 'run-one');
+    emit('download_started', 'image', 'result-one'); emit('download_started', 'image', 'result-one');
+    expect(send.mock.calls.map(call => call[0])).toEqual(['process_cancelled', 'download_started', 'download_started']);
+    expect(send.mock.calls[1][1]).toMatchObject({ download_action: 'save' });
   });
-  it('deduplicates per-result download/paid events and exports only a fixed safe payload', () => {
-    const events: unknown[] = [];
-    const emit = createGeminiEvents((name, payload) => events.push([name, payload]));
-    emit('result', 'image', 'run-a', 101.8);
-    emit('download_started', 'image', 'run-a'); emit('download_started', 'image', 'run-a');
-    emit('paid_entry', 'image', 'run-a'); emit('paid_entry', 'image', 'run-a');
-    expect(events).toEqual([
-      ['gemini_free_result', { media_kind: 'image', run_id: 'run-a', elapsed_ms: 102 }],
-      ['gemini_free_download_started', { media_kind: 'image', run_id: 'run-a' }],
-      ['gemini_free_paid_entry', { media_kind: 'image', run_id: 'run-a' }],
-    ]);
+  it('deduplicates readiness and run exposures while preserving intent clicks', () => {
+    const send = vi.fn(); const emit = createGeminiEvents(send);
+    emit('tool_open', 'unselected'); emit('tool_open', 'unselected');
+    emit('upgrade_view', 'image', 'run-one'); emit('upgrade_view', 'image', 'run-one');
+    emit('upgrade_click', 'image', 'run-one'); emit('upgrade_click', 'image', 'run-one');
+    expect(send.mock.calls.map(call => call[0])).toEqual(['tool_open', 'upgrade_view', 'upgrade_click', 'upgrade_click']);
+  });
+  it('never interrupts the tool if analytics throws', () => {
+    const emit = createGeminiEvents(() => { throw new Error('blocked'); });
+    expect(() => emit('process_start', 'image', 'run-one')).not.toThrow();
   });
 });

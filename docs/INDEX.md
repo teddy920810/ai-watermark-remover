@@ -30,6 +30,7 @@
 
 | 其他资料 | 状态 |
 | --- | --- |
+| [GA4 埋点方案](product/GA4_TRACKING_PLAN.md) | 已授权的实现与验收合同；Site/App 的事件、代码触发点、触发时机、去重、Gemini 迁移与购买统计边界 |
 | [处理架构](product/PROCESSING_ARCHITECTURE.md)、[产品设计](product/PROCESSING_PRODUCT_DESIGN.md) | 设计依据；按其中日期和已接受决定阅读，当前运行事实见当前架构 |
 | [支付审计与剩余门禁](PAYMENT_AUDIT.md) | 对应版本的原订单恢复、旧 Sandbox 和 Live 验收证据、人工交易与费用边界 |
 | [P3/P5 素材清单](product/CONTENT_MEDIA_MIGRATION.json) | 原始素材盘点、已经撤销的替图与当时的运营复核项 |

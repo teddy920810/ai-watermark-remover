@@ -7,6 +7,16 @@
 - Cloudflare R2 Bucket：`watermark`
 - Google Analytics：`G-52ZWCGEZ7R`
 
+## GA4 事件与后台核对
+
+Site 与浏览器 App 共用上述 Web 流，事件、触发点及去重以 [GA4 埋点方案](product/GA4_TRACKING_PLAN.md) 为准。Google tag 由共享 `Analytics.astro` 初始化，正式规范域名才允许发送；开发、Preview、GPC 或已有 Google opt-out 状态不发送正式统计。Google 官方 Arguments 队列与初始化命令顺序保留，首次配置前设置安全 page_location／page_referrer，任务、交接与下载地址不进事件。
+
+后台须关闭历史变化 page_view 及自动外链、文件下载、表单、视频、站内搜索采集，保留经过核验的页面加载与滚动，防止自动事件携带私有资源地址。自定义事件与后台设置分别验收；不能仅检查业务 payload。[Google 增强型衡量](https://support.google.com/analytics/answer/9216061?hl=en)、[Google opt-out](https://developers.google.com/tag-platform/security/guides/privacy)。
+
+GA4 Data API 和 Admin API 在既有 Cloud 项目启用，后台自动化使用专用 service account，优先短期 impersonation，不给业务前端或部署环境加入 service account 密钥。Cloud IAM 允许生成令牌与 GA 属性访问权限是两个独立门禁；属性级 Editor 用于配置事件维度与采集选项，Viewer 只适合报告读取。禁止为了方便授予账号级 Administrator。
+
+发布后核对真实 collect 的事件名／字段、GA Realtime 或 Data API 回读，以及刷新、重复完成信号、历史任务和订单恢复的去重。浏览器上报购买以服务端 fulfilled 订单为准，GA 仍可能漏报；实际收款与退款以订单账本为准。API 启用、权限就绪、本地模拟、生产浏览器发送和后台收到须分别记录。
+
 ## Vercel 必要配置
 
 Site 和 App 是独立的 Vercel 目标。两者都以 `SITE_URL=https://www.watermarkgemini.com` 为规范站点地址；App 通过 `APP_SITE_ORIGIN` 将公开页面代理到 Site。App 的服务端环境负责 `BETTER_AUTH_URL`、`BETTER_AUTH_SECRET`、Google OAuth、数据库和私有 R2，Site 无需这些密钥。预览与开发环境按各自的目标和连接配置。发布项目、代理边界与构建命令见[独立部署说明](../apps/DEPLOYMENT_TARGETS.md)。

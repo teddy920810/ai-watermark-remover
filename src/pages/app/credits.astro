@@ -5,6 +5,7 @@ import { getPaymentConfig, publicPaymentCatalog } from '../../lib/payments/payme
 import { selectCheckoutSku } from '../../components/payments/checkout-selection';
 import { safeReturnPath, videoWorkspaceReturnLabel } from '../../components/payments/payment-client';
 import site from '../../content/settings/site.json';
+import Analytics from '../../components/Analytics.astro';
 import '../../styles/design-system.css';
 import '../../styles/payments.css';
 
@@ -25,6 +26,7 @@ const appAsset = (path: string) => import.meta.env.BUILD_TARGET === 'app' ? `/_a
     <title>{initialCatalog.universalCredits ? 'Credits' : 'Image credits'} | {site.name}</title>
     <meta name="description" content="Purchase image credits and review your payment history." />
     <link rel="icon" href={appAsset(site.favicon)} />
+    <Analytics />
   </head>
   <body class="credits-page">
     <header class="site-header credits-header">

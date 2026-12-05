@@ -19,6 +19,8 @@ import { balanceForQuote, canConfirmQuote, canRefineResult, canSubmitConfirmatio
 import { displayError, WorkspaceApiError, workspaceApi, type Capability, type MediaMetadata, type Operation, type PublicArtifact, type PublicBalances, type PublicJob, type PublicQuote, type PublicUpload } from './workspace-api';
 import { preparationReducer, quoteReducer } from './workspace-flow-state';
 import '../../styles/payments.css';
+import { analyticsSource, flowError, isAnalyticsJobTracked, observeAnalyticsJob, operationAnalytics, startAnalyticsLogin, trackAcceptedJob, trackEvent, trackOnce, wasAnalyticsTracked } from '../../lib/client/analytics';
+import { observeAnalyticsExposure } from '../../lib/client/analytics-page';
 
 interface Props { kind: MediaKind; logo: string; siteName: string; initialMode?: 'standard' | 'pro'; initialOperation?: 'background-removal' | 'object-removal'; onResolvedKind?(kind: MediaKind): void }
 const uploadPointer = (kind: MediaKind) => `watermarkgemini:upload:${kind}`;
@@ -67,6 +69,8 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
   const [selectionRevision, setSelectionRevision] = useState(0); const [selectionEditing, setSelectionEditing] = useState(false);
   const input = useRef<HTMLInputElement>(null); const downloadLink = useRef<HTMLAnchorElement>(null); const mask = useRef<MaskEditorHandle>(null); const imageScrollRef = useRef<HTMLDivElement>(null); const panDragRef = useRef<{ pointerId: number; x: number; y: number; left: number; top: number } | null>(null); const submitLock = useRef(false); const requests = useRef(new Set<XMLHttpRequest>()); const maskRequests = useRef(new Set<XMLHttpRequest>()); const currentQuoteKey = useRef<{ quoteId: string; key: string; scope?: string } | null>(null);
   const uploadGeneration = useRef(0); const quoteGeneration = useRef(0); const viewGeneration = useRef(0); const readingFile = useRef(false); const restartUpload = useRef(false);
+  const analyticsQuoteRef = useRef<HTMLDivElement>(null);
+  const analyticsTool = useRef('');
   const automaticPreviewRefresh = useRef(new Set<string>());
   const preparedMask = useRef<{ scope: string; artifact: PublicArtifact } | null>(null);
   const ownerId = session?.user?.id; const activeOwner = useRef(ownerId); activeOwner.current = ownerId;
@@ -93,6 +97,18 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
   const quoteScope = JSON.stringify([ownerId, currentArtifact?.id, operation, parentJobId, needsMask, selectionRevision]);
   const activeQuoteScope = useRef(quoteScope); activeQuoteScope.current = quoteScope;
   const failedRefinement = !refining && job?.operation === 'image-refine' && ['FAILED', 'REFUNDED', 'EXPIRED'].includes(job.status);
+
+  useEffect(() => {
+    if (sessionPending || !accountReady || loadingDraft || analyticsTool.current === operation) return;
+    if (trackEvent('tool_open', { ...operationAnalytics(operation), ...analyticsSource() })) analyticsTool.current = operation;
+  }, [sessionPending, accountReady, loadingDraft, operation]);
+  useEffect(() => {
+    if (!quote || Date.parse(quote.expiresAt) <= Date.now() || uncertainSubmission) return;
+    return observeAnalyticsExposure(analyticsQuoteRef.current, 'quote_view', { ...operationAnalytics(quote.operation), credit_unit: quote.unit, credit_amount: quote.amount, balance_state: quoteBalance === undefined ? 'unknown' : balanceInsufficient ? 'insufficient' : 'sufficient' }, quote.id);
+  }, [quote, quoteBalance, balanceInsufficient, uncertainSubmission]);
+  useEffect(() => {
+    if (job?.status === 'READY' && job.result && !isAnalyticsJobTracked(job.id)) trackOnce('result_reopen', operationAnalytics(job.operation), String(performance.timeOrigin) + ':' + viewGeneration.current + ':' + job.id);
+  }, [job]);
 
   function invalidateQuote() {
     quoteGeneration.current += 1;
@@ -165,7 +181,7 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
     return () => { window.removeEventListener('focus', refresh); window.removeEventListener('benefits:changed', refresh); };
   }, [ownerId, refreshAccount]);
   const refreshJobs = useCallback(async () => { if (!ownerId) return; const response = await workspaceApi<{ jobs: PublicJob[] }>('/jobs'); if (activeOwner.current === ownerId) setJobs(response.jobs); return response.jobs; }, [ownerId]);
-  function acceptJob(next: PublicJob) { onResolvedKind?.(next.operation === 'video-watermark' ? 'video' : 'image'); setJob(next); if (next.input) setInputArtifact(next.input); if (next.operation === 'image-watermark-pro') setMode('pro'); else if (next.operation === 'object-removal') setMode('object'); else if (next.operation === 'background-removal') setMode('background'); else if (next.operation === 'image-watermark' || next.operation === 'image-refine') setMode('standard'); setJobs(previous => [next, ...previous.filter(value => value.id !== next.id)]); }
+  function acceptJob(next: PublicJob) { observeAnalyticsJob(next); onResolvedKind?.(next.operation === 'video-watermark' ? 'video' : 'image'); setJob(next); if (next.input) setInputArtifact(next.input); if (next.operation === 'image-watermark-pro') setMode('pro'); else if (next.operation === 'object-removal') setMode('object'); else if (next.operation === 'background-removal') setMode('background'); else if (next.operation === 'image-watermark' || next.operation === 'image-refine') setMode('standard'); setJobs(previous => [next, ...previous.filter(value => value.id !== next.id)]); }
   useEffect(() => setSelectedBackground(TRANSPARENT_BACKGROUND), [job?.id]);
   const refreshCurrentJob = useCallback(async (id: string) => { const revision = viewGeneration.current; const owner = activeOwner.current; const next = await workspaceApi<PublicJob>(`/jobs/${encodeURIComponent(id)}`); if (revision === viewGeneration.current && owner === activeOwner.current) acceptJob(next); return next; }, []);
   useEffect(() => {
@@ -189,7 +205,7 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
     if (!ownerId) { setBalance(null); setAccountReady(true); return; }
     setNeedsSignIn(false); void refreshAccount();
     const id = new URLSearchParams(window.location.search).get('job');
-    const restore = id ? refreshCurrentJob(id).catch(cause => { if (!cancelled) setError(displayError(cause)); }) : Promise.resolve();
+    const restore = id ? refreshCurrentJob(id).catch(cause => { if (!cancelled) { flowError('result_recovery', 'result_unavailable', id); setError(displayError(cause)); } }) : Promise.resolve();
     void restore.finally(() => { if (!cancelled) setAccountReady(true); });
     return () => { cancelled = true; };
   }, [ownerId, sessionPending, refreshAccount, refreshCurrentJob]);
@@ -285,7 +301,7 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
         if (draft) { await deleteMediaDraft(draft.id, kind).catch(() => {}); if (current()) setLocalMedia(previous => ({ ...previous, draft: null })); }
       } catch (cause) {
         if (!current()) return;
-        setError(displayError(cause)); dispatchPreparation({ type: 'fail' });
+        flowError('upload', 'upload_failed', `${performance.timeOrigin}:${generation}`); setError(displayError(cause)); dispatchPreparation({ type: 'fail' });
         if (cause instanceof WorkspaceApiError && cause.status === 401) setNeedsSignIn(true);
         if (cause instanceof WorkspaceApiError && [404, 410].includes(cause.status)) restartUpload.current = true;
       }
@@ -345,7 +361,7 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
       } catch (cause) {
         if (!current()) return;
         if (takePendingBalanceRefresh()) void refreshAccount();
-        setError(displayError(cause)); dispatchQuote({ type: 'fail' });
+        flowError('quote', 'quote_failed', `${performance.timeOrigin}:${generation}`); setError(displayError(cause)); dispatchQuote({ type: 'fail' });
         if (cause instanceof WorkspaceApiError && cause.status === 401) setNeedsSignIn(true);
       }
     })(); }, needsMask ? MASK_QUOTE_DEBOUNCE_MS : 150);
@@ -364,7 +380,7 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
       video: capabilities.find(value => value.operation === 'video-watermark')?.maxBytes,
     });
     if (!intakeIsCurrent()) { readingFile.current = false; setBusy(''); return; }
-    if (!identified.ok) { setError(identified.message); readingFile.current = false; setBusy(''); return; }
+    if (!identified.ok) { flowError('file', 'invalid_media'); setError(identified.message); readingFile.current = false; setBusy(''); return; }
     const next = identified.file;
     if (identified.kind !== kind) {
       readingFile.current = true; setBusy('Opening your file'); setError('');
@@ -372,6 +388,7 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
         const metadata = await readLocalMetadata(next, identified.kind);
         if (!intakeIsCurrent()) return;
         if (identified.kind === 'video' && (metadata.durationSeconds ?? 0) > 540) throw new Error('Choose an MP4 no longer than 9 minutes.');
+        trackEvent('media_selected', { media_kind: identified.kind });
         await saveMediaDraft(next, identified.kind, '/app', ownerId, { operation });
         if (!intakeIsCurrent()) return;
         window.location.assign(workspacePath(identified.kind));
@@ -388,9 +405,10 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
       let stored: MediaDraft | null = null;
       try { stored = await saveMediaDraft(next, kind, '/app', ownerId); } catch { setNotice('This browser cannot keep a recovery draft. Keep this tab open until your file is uploaded.'); }
       if (draft && draft.id !== stored?.id) await deleteMediaDraft(draft.id, kind).catch(() => {});
+      trackEvent('media_selected', { ...operationAnalytics(operation), media_kind: kind });
       setLocalMedia({ draft: stored, file: next, url: URL.createObjectURL(next), metadata: info }); setInputArtifact(null); setJob(null); setRefining(false); setHasSelection(false); setSelectionEditing(false); setView('original'); setMediaRevision(value => value + 1); restartUpload.current = false;
       sessionStorage.removeItem(uploadPointer(kind)); window.history.replaceState({}, '', kind === 'image' && mode !== 'standard' ? appOperationPath(mode === 'object' ? 'object-removal' : mode === 'background' ? 'background-removal' : 'image-watermark-pro') : `/app/${kind}`);
-    } catch (cause) { if (revision === viewGeneration.current) { setError(displayError(cause)); setPreparationAttempt(value => value + 1); setQuoteAttempt(value => value + 1); } }
+    } catch (cause) { if (revision === viewGeneration.current) { flowError('file', 'invalid_media'); setError(displayError(cause)); setPreparationAttempt(value => value + 1); setQuoteAttempt(value => value + 1); } }
     finally { readingFile.current = false; setBusy(''); }
   }
   useEffect(() => {
@@ -408,10 +426,11 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
     const popup = window.open('about:blank', 'clearmark-google-auth', 'popup=yes,width=520,height=680');
     if (!popup && file && !draft && !inputArtifact) { setError('Allow pop-ups to sign in while keeping this local file, or enable browser storage for draft recovery.'); return; }
     try {
+      startAnalyticsLogin();
       const response = await authClient.signIn.social({ provider: 'google', callbackURL: popup ? `${window.location.origin}/auth/popup` : window.location.href, disableRedirect: !!popup });
       if (response.error || (popup && !response.data?.url)) throw new Error('Unable to start Google sign-in. Please try again.');
       if (popup && response.data?.url) popup.location.href = response.data.url;
-    } catch (cause) { popup?.close(); setError(displayError(cause)); }
+    } catch (cause) { popup?.close(); flowError('auth', 'sign_in_failed'); setError(displayError(cause)); }
   }
   async function signOut() { await clearMediaDrafts().catch(() => {}); sessionStorage.removeItem(uploadPointer('image')); sessionStorage.removeItem(uploadPointer('video')); sessionStorage.removeItem(confirmationPointer('image')); sessionStorage.removeItem(confirmationPointer('video')); await authClient.signOut(); window.location.replace(`/app/${kind}`); }
   async function discardDraft() {
@@ -429,7 +448,7 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
         if (media) { restartUpload.current = true; }
         throw new Error(uploaded.error ?? 'This file is not compatible. Choose another file.');
       }
-      if (uploaded.status === 'ready' && uploaded.artifact) return uploaded.artifact;
+      if (uploaded.status === 'ready' && uploaded.artifact) { if (media && wasAnalyticsTracked('upload_start', id)) trackOnce('upload_ready', operationAnalytics(operation), id); return uploaded.artifact; }
       await delay(2000);
     }
     throw new Error('Your file is still being checked. Try again to continue checking the same upload.');
@@ -444,7 +463,7 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
       request.onloadend = () => { requests.current.delete(request); maskRequests.current.delete(request); };
       request.onload = () => request.status >= 200 && request.status < 300 ? resolve() : reject(new Error('The upload could not finish. Your local file is still available.'));
       request.timeout = 300000; request.ontimeout = () => reject(new Error('The upload timed out. Your file has not been processed. Please try again.'));
-      request.onerror = () => reject(new Error('Connection interrupted while uploading. Try the upload again.')); request.onabort = () => reject(new Error('Upload stopped. Your file has not been processed.')); request.send(blob);
+      request.onerror = () => reject(new Error('Connection interrupted while uploading. Try the upload again.')); request.onabort = () => reject(new Error('Upload stopped. Your file has not been processed.')); if (uploadKind !== 'mask') trackOnce('upload_start', operationAnalytics(operation), created.id); request.send(blob);
     });
     if (!context.current()) throw new Error('Preparation superseded');
     await workspaceApi(`/uploads/${encodeURIComponent(created.id)}/complete`, {});
@@ -463,12 +482,14 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
     if (!ownerId || !quote || submitLock.current || !canSubmitConfirmation(quote, !!busy, balanceInsufficient || quoteBalance === undefined, uncertainSubmission)) return;
     const key = currentQuoteKey.current; if (!key || key.quoteId !== quote.id) return;
     if (!uncertainSubmission && (key.scope !== activeQuoteScope.current || selectionEditing || preparationStatus || quoteStatus)) return;
+    if (!uncertainSubmission) trackOnce('process_submit', { ...operationAnalytics(quote.operation), credit_unit: quote.unit, credit_amount: quote.amount }, key.key);
     submitLock.current = true; dispatchQuote({ type: 'submit' }); setBusy('Confirming your task'); setError('');
     try {
       try { sessionStorage.setItem(confirmationPointer(kind), JSON.stringify({ quote, key: key.key, ownerId })); } catch { setNotice('Keep this tab open until the task is confirmed. This browser cannot save confirmation recovery.'); }
-      const next = await workspaceApi<PublicJob>('/jobs', { quoteId: quote.id, idempotencyKey: key.key }); acceptJob(next); dispatchQuote({ type: 'accepted' }); setRefining(false); setHasSelection(false); mask.current?.clear(); setView('result'); window.history.replaceState({}, '', `/app/${kind}?job=${encodeURIComponent(next.id)}`); await refreshAccount();
+      const next = await workspaceApi<PublicJob>('/jobs', { quoteId: quote.id, idempotencyKey: key.key }); trackAcceptedJob(next); acceptJob(next); dispatchQuote({ type: 'accepted' }); setRefining(false); setHasSelection(false); mask.current?.clear(); setView('result'); window.history.replaceState({}, '', `/app/${kind}?job=${encodeURIComponent(next.id)}`); await refreshAccount();
       try { sessionStorage.removeItem(confirmationPointer(kind)); } catch { /* The accepted task is already persisted on the server. */ }
     } catch (cause) {
+      flowError('submit', cause instanceof WorkspaceApiError && cause.code ? cause.code.toLowerCase() : 'confirmation_unknown', key.key);
       if (!(cause instanceof WorkspaceApiError) || cause.status === 408 || cause.status >= 500 || uncertainSubmission && !['quote_expired', 'quote_changed', 'insufficient_balance'].includes(cause.code ?? '')) { dispatchQuote({ type: 'uncertain' }); setError(cause instanceof WorkspaceApiError && cause.status === 401 ? 'Sign in again to check this same submission. It will not create a second charge.' : 'The connection ended before confirmation arrived. Check this submission using the same confirmation; it will not create a second charge.'); if (cause instanceof WorkspaceApiError && cause.status === 401) setNeedsSignIn(true); }
       else {
         try { sessionStorage.removeItem(confirmationPointer(kind)); } catch { /* No processing was admitted. */ }
@@ -480,8 +501,8 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
   }
   async function download() {
     if (!job || busy) return; setBusy('Preparing your download'); setError('');
-    try { const signed = await workspaceApi<{ url: string; expiresAt: string; filename?: string }>(`/jobs/${encodeURIComponent(job.id)}/download`); if (job.operation === 'background-removal' && selectedBackground.color) { await downloadWithBackground(signed.url, selectedBackground.color); return; } const anchor = downloadLink.current; if (!anchor) throw new Error('The download could not start. Please try again.'); anchor.href = signed.url; anchor.download = signed.filename ?? (kind === 'video' ? 'watermark-removed-video.mp4' : job.result?.metadata.contentType === 'image/png' ? job.operation === 'object-removal' ? 'object-removed-image.png' : 'background-removed-image.png' : 'watermark-removed-image.jpg'); anchor.click(); }
-    catch (cause) { setError(displayError(cause)); if (cause instanceof WorkspaceApiError && cause.status === 410) setJob(previous => previous ? { ...previous, status: 'EXPIRED' } : previous); } finally { setBusy(''); }
+    try { const signed = await workspaceApi<{ url: string; expiresAt: string; filename?: string }>(`/jobs/${encodeURIComponent(job.id)}/download`); if (job.operation === 'background-removal' && selectedBackground.color) { await downloadWithBackground(signed.url, selectedBackground.color); trackEvent('download_started', { ...operationAnalytics(job.operation), download_action: 'save' }); return; } const anchor = downloadLink.current; if (!anchor) throw new Error('The download could not start. Please try again.'); anchor.href = signed.url; anchor.download = signed.filename ?? (kind === 'video' ? 'watermark-removed-video.mp4' : job.result?.metadata.contentType === 'image/png' ? job.operation === 'object-removal' ? 'object-removed-image.png' : 'background-removed-image.png' : 'watermark-removed-image.jpg'); anchor.click(); trackEvent('download_started', { ...operationAnalytics(job.operation), download_action: 'save' }); }
+    catch (cause) { flowError('download', cause instanceof WorkspaceApiError && cause.status === 410 ? 'expired' : 'download_unavailable'); setError(displayError(cause)); if (cause instanceof WorkspaceApiError && cause.status === 410) setJob(previous => previous ? { ...previous, status: 'EXPIRED' } : previous); } finally { setBusy(''); }
   }
   function startRefinement() { if (editingLocked || !job || !canRefineResult(job)) return; invalidateQuote(); setRefining(true); setHasSelection(false); setSelectionEditing(false); setView('result'); setError(''); }
   function cancelRefinement() { if (editingLocked) return; invalidateQuote(); setRefining(false); mask.current?.clear(); setHasSelection(false); setSelectionEditing(false); }
@@ -500,7 +521,7 @@ export default function WatermarkWorkspace({ kind, logo, siteName, initialMode =
   const actionBlock = <div className="workspace-action-block">
     {(preparationStatus || quoteStatus) && <p className="workspace-preparation-status" role="status" aria-live="polite"><LoaderCircle className="workspace-spinner" size={17} />{preparationStatus || quoteStatus}</p>}
     {preparationStatus === 'Uploading your file' && <progress aria-label="File upload progress" max={100} value={uploadProgress} />}
-    {quote && <div className="workspace-inline-quote" aria-label="Processing cost"><strong>{creditLabel(quote.amount, quote.unit)}</strong><dl><div><dt>Your balance</dt><dd>{quoteBalance === undefined ? 'Checking…' : creditLabel(quoteBalance, quote.unit)}</dd></div><div><dt>Output</dt><dd>{quote.expectedOutput.format ?? (kind === 'video' ? 'MP4' : 'JPG')}{quote.expectedOutput.width ? ` · ${quote.expectedOutput.width} × ${quote.expectedOutput.height}` : ''}</dd></div></dl></div>}
+    {quote && <div className="workspace-inline-quote" ref={analyticsQuoteRef} aria-label="Processing cost"><strong>{creditLabel(quote.amount, quote.unit)}</strong><dl><div><dt>Your balance</dt><dd>{quoteBalance === undefined ? 'Checking…' : creditLabel(quoteBalance, quote.unit)}</dd></div><div><dt>Output</dt><dd>{quote.expectedOutput.format ?? (kind === 'video' ? 'MP4' : 'JPG')}{quote.expectedOutput.width ? ` · ${quote.expectedOutput.width} × ${quote.expectedOutput.height}` : ''}</dd></div></dl></div>}
     {balanceInsufficient && !uncertainSubmission && <p className="workspace-error" role="alert">You do not have enough {quote?.unit === 'credits' ? 'Credits' : quote?.unit === 'freeUses' ? 'free image uses' : quote?.unit === 'purchasedImageCredits' ? 'purchased image credits' : 'processing credits'}. No processing has started.{quote?.unit === 'processingCredits' ? ' Ask an administrator to allocate processing credits.' : ''}</p>}
     {quote?.unit === 'credits' && balanceInsufficient && !uncertainSubmission ? <p className="workspace-small"><a href={creditsOrdersHref}>Credits & orders</a></p> : kind === 'image' && mode !== 'pro' && !refining && balanceInsufficient && !uncertainSubmission && <p className="workspace-small"><a className="workspace-image-use-link" href={imageCreditPurchaseHref()} target="_blank" rel="noopener noreferrer">Buy image credits</a> in a new tab, then return to this image.</p>}
     {uncertainSubmission && <p className="workspace-small">Check the same submission to recover its confirmation. This does not create another charge.</p>}

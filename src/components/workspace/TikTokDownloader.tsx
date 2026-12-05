@@ -3,6 +3,7 @@ import { Download, ExternalLink, LoaderCircle, Video, X } from 'lucide-react';
 import type { TikTokResult } from '../../lib/tiktok/resolver';
 import { resolverOperationCatalog } from '../../lib/contracts/operation-catalog';
 import { consumeTikTokLaunch } from '../../lib/client/tiktok-handoff';
+import { operationAnalytics, trackEvent, trackOnce } from '../../lib/client/analytics';
 
 const policy = resolverOperationCatalog['tiktok-video-resolve'];
 
@@ -14,6 +15,7 @@ export default function TikTokDownloader() {
   const [previewFailed, setPreviewFailed] = useState(false);
   const current = useRef<AbortController | null>(null);
   const input = useRef<HTMLInputElement>(null);
+  useEffect(() => { trackOnce('tool_open', operationAnalytics('tiktok-video-resolve'), `tiktok:${performance.timeOrigin}`); }, []);
   useEffect(() => {
     let active = true;
     // Development effect replay must not consume and abort the only launch.
@@ -32,6 +34,8 @@ export default function TikTokDownloader() {
   async function resolve(link: string) {
     if (current.current || !link.trim()) return;
     const controller = new AbortController(); current.current = controller;
+    const started = performance.now();
+    trackEvent('resolve_start', operationAnalytics('tiktok-video-resolve'));
     setBusy(true); setError(''); setResult(null); setPreviewFailed(false);
     const timeout = setTimeout(() => controller.abort(), policy.timeoutMs + 3000);
     try {
@@ -42,9 +46,9 @@ export default function TikTokDownloader() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'We could not resolve this video. Please try again.');
       if (!Array.isArray(data.videos) || !data.videos.length) throw new Error('No video is available for this link.');
-      if (current.current === controller) setResult(data);
+      if (current.current === controller) { trackEvent('resolve_success', { ...operationAnalytics('tiktok-video-resolve'), elapsed_ms: performance.now() - started }); setResult(data); }
     } catch (failure) {
-      if (current.current === controller) setError(controller.signal.aborted ? 'This request took too long. Please try again.' : failure instanceof Error ? failure.message : 'Please try again.');
+      if (current.current === controller) { trackEvent('resolve_failed', { ...operationAnalytics('tiktok-video-resolve'), error_code: controller.signal.aborted ? 'timeout' : 'resolve_failed', elapsed_ms: performance.now() - started }); setError(controller.signal.aborted ? 'This request took too long. Please try again.' : failure instanceof Error ? failure.message : 'Please try again.'); }
     } finally {
       clearTimeout(timeout);
       if (current.current === controller) { current.current = null; setBusy(false); }
@@ -77,8 +81,8 @@ export default function TikTokDownloader() {
           </article>
           <article className="tiktok-card tiktok-downloads">
             <div className="tiktok-card-title"><h2>Download options</h2><span>{result.videos.length} available</span></div>
-            <div className="tiktok-download-list">{result.videos.map((video, index) => <a key={video.url} className="tiktok-download" href={video.url} target="_blank" rel="nofollow noopener noreferrer" referrerPolicy="no-referrer" aria-label={result.videos.length === 1 ? 'Download video MP4 file' : `Download video ${index + 1} MP4 file`}><Download size={18} aria-hidden="true" /><span><strong>{result.videos.length === 1 ? 'Download video' : `Download video ${index + 1}`}</strong><small>MP4 file</small></span></a>)}</div>
-            <a className="tiktok-external" href={result.videos[0].url} target="_blank" rel="nofollow noopener noreferrer" referrerPolicy="no-referrer"><ExternalLink size={18} aria-hidden="true" /><span><strong>Open in new tab</strong><small>Open the download link in your browser</small></span></a>
+            <div className="tiktok-download-list">{result.videos.map((video, index) => <a key={video.url} className="tiktok-download" onClick={() => trackEvent('download_started', { ...operationAnalytics('tiktok-video-resolve'), download_action: 'save' })} href={video.url} target="_blank" rel="nofollow noopener noreferrer" referrerPolicy="no-referrer" aria-label={result.videos.length === 1 ? 'Download video MP4 file' : `Download video ${index + 1} MP4 file`}><Download size={18} aria-hidden="true" /><span><strong>{result.videos.length === 1 ? 'Download video' : `Download video ${index + 1}`}</strong><small>MP4 file</small></span></a>)}</div>
+            <a className="tiktok-external" onClick={() => trackEvent('download_started', { ...operationAnalytics('tiktok-video-resolve'), download_action: 'open' })} href={result.videos[0].url} target="_blank" rel="nofollow noopener noreferrer" referrerPolicy="no-referrer"><ExternalLink size={18} aria-hidden="true" /><span><strong>Open in new tab</strong><small>Open the download link in your browser</small></span></a>
             <p className="tiktok-expiry">If your browser opens playback instead of saving, choose Download in the player or right-click and choose Save video as. Link stopped working? Select Save Video to resolve it again.</p>
           </article>
         </section>}

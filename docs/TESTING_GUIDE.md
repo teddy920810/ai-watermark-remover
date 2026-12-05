@@ -81,7 +81,7 @@ Pages CMS 保存到内容审核分支，经受保护 PR 与必需检查后合并
 
 验证别名共用 Node 执行器，逐步执行并在首次失败时停止，不依赖 PowerShell、Bash 或盘符。`node scripts/verify.mjs content --plan` 可只读查看步骤（其他模式为 fast/ui/full/release/deploy）。本地验证入口将单元测试和 E2E 并发限制为 2。CI 记录每条验证命令的耗时，可配合 GitHub 的排队与步骤耗时比较关键路径。CI 内容路径继续由独立必需产物门禁构建 Site。
 
-E2E 使用 `scripts/test-server.mjs` 启动独占的本地 Astro 服务，关闭开发工具栏及其后台抓取，文件监听排除忽略的工具归档和构建/测试产物。测试 Chromium 阻止实时 AdSense 脚本和地区 Google Ads 域名解析。AdSense 契约用例继续通过拦截验证原始脚本地址、属性和执行，GA 的 `page_view` 请求仍单独测试。axe 审计按排序后的 sitemap 路由分成八个独立用例，完整覆盖公开 URL 和 404，失败记录对应 URL，重试只重跑所在批次。
+E2E 使用 `scripts/test-server.mjs` 启动独占的本地 Astro 服务，关闭开发工具栏及其后台抓取，文件监听排除忽略的工具归档和构建/测试产物。测试 Chromium 阻止实时 AdSense 脚本和地区 Google Ads 域名解析。AdSense 契约用例继续通过拦截验证原始脚本地址、属性和执行。GA 在本地与 Preview 默认不向正式流发送；单元测试执行真实 Arguments 初始化队列，业务浏览器回归使用隔离队列与受控业务响应，发布后另行验证真实 collect 请求及 Realtime／DebugView，不能把模拟收入或脚本存在当作正式收数。axe 审计按排序后的 sitemap 路由分成八个独立用例，完整覆盖公开 URL 和 404，失败记录对应 URL，重试只重跑所在批次。
 
 工作区测试通过 `tests/helpers/workspace.ts` 统一打开、重载和文件入口跳转后的就绪等待。文档加载完成不代表延迟加载的 React 工作区已就绪；先等待工作区外壳，遇到明确的模块加载失败立即报错，再执行原有业务断言。该等待不提交任务、不刷新页面、不自动重试，不改变业务断言和全局超时；专门的加载失败测试仍直接访问页面并检查恢复入口。
 

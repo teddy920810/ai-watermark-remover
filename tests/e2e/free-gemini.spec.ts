@@ -45,8 +45,12 @@ async function imageResult(page: Page) {
 
 test('zero-balance image processing downloads real PNGs without media uploads or charges', async ({ page, context }) => {
   await page.addInitScript(() => {
-    const tracked = window as unknown as Window & { geminiEvents: unknown[][]; gtag: (...args: unknown[]) => void };
-    tracked.geminiEvents = []; tracked.gtag = (...args) => tracked.geminiEvents.push(args);
+    const tracked = window as unknown as Window & { geminiEvents: unknown[][]; dataLayer: IArguments[]; __watermarkAnalytics: Record<string, unknown> };
+    tracked.geminiEvents = [];
+    tracked.__watermarkAnalytics = { enabled: true, measurementId: 'G-LOCALTEST', surface: 'app', page_type: 'workspace' };
+    const layer: IArguments[] = [];
+    layer.push = (...commands) => { tracked.geminiEvents.push(...commands.map(command => Array.from(command))); return Array.prototype.push.apply(layer, commands); };
+    tracked.dataLayer = layer;
   });
   const state = await setup(context); await imageResult(page);
   for (let i = 0; i < 2; i++) {
@@ -58,7 +62,7 @@ test('zero-balance image processing downloads real PNGs without media uploads or
   }
   expect(state.uploads).toBe(0); expect(state.quotes).toBe(0); expect(state.submissions).toBe(0); expect(state.forbidden).toEqual([]);
   const events = await page.evaluate(() => (window as unknown as Window & { geminiEvents: unknown[][] }).geminiEvents);
-  expect(events.filter(event => event[1] === 'gemini_free_download_started')).toHaveLength(1);
+  expect(events.filter(event => event[1] === 'download_started')).toHaveLength(2);
   expect(JSON.stringify(events)).not.toMatch(/gemini-source|blob:|http:|data:/);
   await page.screenshot({ path: 'output/gemini-free/image-desktop.png', fullPage: true });
   await page.setViewportSize({ width: 970, height: 714 });
