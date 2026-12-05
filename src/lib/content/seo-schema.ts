@@ -85,13 +85,15 @@ export function buildBreadcrumbSchema(origin: string, items: readonly Breadcrumb
   };
 }
 
-export function buildHomeSchemas(site: { name: string; canonicalOrigin: string; logo: string; structuredData: { applicationCategory: string; operatingSystem: string } }, page: { name: string; description: string }): Array<Record<string, unknown>> {
+// Software app rich results require a real offer and a verified rating/review.
+// Keep the app URL as the subject until those public data sources are available.
+// https://developers.google.com/search/docs/appearance/structured-data/software-app
+export function buildHomeSchemas(site: { name: string; canonicalOrigin: string; logo: string }, page: { name: string; description: string }): Array<Record<string, unknown>> {
   const origin = site.canonicalOrigin;
   return [
     { '@type': 'Organization', '@id': absoluteUrl(origin, '/#organization'), name: site.name, url: absoluteUrl(origin, '/'), logo: absoluteUrl(origin, site.logo) },
     { '@type': 'WebSite', '@id': absoluteUrl(origin, '/#website'), name: site.name, url: absoluteUrl(origin, '/'), publisher: { '@id': absoluteUrl(origin, '/#organization') } },
-    { '@type': 'WebApplication', '@id': absoluteUrl(origin, '/#application'), name: site.name, url: absoluteUrl(origin, '/app'), applicationCategory: site.structuredData.applicationCategory, operatingSystem: site.structuredData.operatingSystem, publisher: { '@id': absoluteUrl(origin, '/#organization') } },
-    { ...buildWebPageSchema({ canonicalOrigin: origin, path: '/', ...page }), about: { '@id': absoluteUrl(origin, '/#application') } },
+    { ...buildWebPageSchema({ canonicalOrigin: origin, path: '/', ...page }), about: { '@id': absoluteUrl(origin, '/app') } },
   ];
 }
 
@@ -100,7 +102,7 @@ export function buildHomeSchemas(site: { name: string; canonicalOrigin: string; 
 export function buildToolPageSchema(page: { canonicalOrigin: string; slug: string; heading: string; description: string; statusLabel?: string }) {
   return {
     ...buildWebPageSchema({ canonicalOrigin: page.canonicalOrigin, path: '/' + page.slug, name: page.heading, description: page.description }),
-    ...(!page.statusLabel && !guideOnlyLandingSlugs.has(page.slug) ? { about: { '@id': absoluteUrl(page.canonicalOrigin, '/#application') } } : {}),
+    ...(!page.statusLabel && !guideOnlyLandingSlugs.has(page.slug) ? { about: { '@id': absoluteUrl(page.canonicalOrigin, '/app') } } : {}),
   };
 }
 
@@ -108,8 +110,8 @@ export function buildToolPageSchema(page: { canonicalOrigin: string; slug: strin
 export function buildPricingSchema(origin: string, catalog: { enabled: boolean; environment: string; packages: readonly { name: string; amountCents: number; currency: string }[] }) {
   return {
     ...buildWebPageSchema({ canonicalOrigin: origin, path: '/pricing', name: 'Pricing', description: 'Compare image credit packages and operation costs. One-time purchases, no automatic renewal.' }),
-    about: { '@id': absoluteUrl(origin, '/#application') },
-    ...(catalog.enabled && catalog.environment === 'live' ? { offers: catalog.packages.map(item => ({ '@type': 'Offer', name: item.name, price: (item.amountCents / 100).toFixed(2), priceCurrency: item.currency, url: absoluteUrl(origin, '/pricing'), itemOffered: { '@id': absoluteUrl(origin, '/#application') } })) } : {}),
+    about: { '@id': absoluteUrl(origin, '/app') },
+    ...(catalog.enabled && catalog.environment === 'live' ? { offers: catalog.packages.map(item => ({ '@type': 'Offer', name: item.name, price: (item.amountCents / 100).toFixed(2), priceCurrency: item.currency, url: absoluteUrl(origin, '/pricing'), itemOffered: { '@id': absoluteUrl(origin, '/app') } })) } : {}),
   };
 }
 

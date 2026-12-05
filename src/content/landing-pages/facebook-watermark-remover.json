@@ -1,41 +1,41 @@
 {
   "draft": false,
   "slug": "facebook-watermark-remover",
-  "toolKind": "watermark-remover",
-  "title": "Facebook Watermark Remover for Reels | Planned Tool",
-  "description": "Explore the planned Facebook watermark remover for videos and Reels you own. Learn what FB overlays are, how cleanup works, and what to check before editing.",
-  "eyebrow": "FACEBOOK WATERMARK REMOVER · COMING SOON",
+  "toolKind": "video-watermark-remover",
+  "title": "Facebook Watermark Remover for Reels | WatermarkGemini",
+  "description": "Remove visible watermarks from Facebook videos and Reels you own. Upload an eligible MP4, review the processing cost, and preview the result before downloading.",
+  "eyebrow": "FACEBOOK WATERMARK REMOVER",
   "heading": "Facebook Watermark Remover for Your Reels and Videos",
-  "intro": "WatermarkGemini is preparing a dedicated workflow for cleaning visible Facebook or Reels-style overlays from videos you own or have permission to modify. This tool is not available for processing yet. Explore the planned use cases below and learn how to preserve the original source when you can.\n\nConcept illustrations for a planned workflow; not tested output. The dedicated tool is Coming Soon.",
+  "intro": "Clean visible watermarks from Facebook videos and Reels you own or have permission to modify using WatermarkGemini's existing video watermark remover. Upload an eligible MP4, choose automatic detection or a fixed-area selection, review the processing cost, and preview the result before downloading.\n\nIllustrative comparisons; not tested product outputs. Actual results depend on your video.",
   "benefits": [
     "For Your Own Facebook Media",
-    "Video Workflow in Development",
-    "Clear Status Before Upload"
+    "Automatic or Fixed-Area Selection",
+    "Review Processing Cost First"
   ],
   "uploader": {
     "dropzone": {}
   },
   "process": {
     "eyebrow": "HOW IT WORKS",
-    "heading": "How to Prepare for Facebook Watermark Removal",
+    "heading": "How to Remove a Facebook Watermark",
     "intro": "A clear three-step workflow helps you choose the appropriate method and understand what to inspect before keeping an edited file.",
     "steps": [
       {
         "number": "01",
         "title": "Find the Original Facebook Video",
-        "description": "Start with a video you created or have explicit permission to edit. Use the original export when available, rather than downloading someone else’s post.",
+        "description": "Start with a video you created or have explicit permission to edit. Use the original export when available, or upload an eligible saved MP4 to the video workspace.",
         "imageAlt": "Find the Original Facebook Video — actual product interface or explicitly labeled planned workflow."
       },
       {
         "number": "02",
         "title": "Check Which Mark Needs Cleanup",
-        "description": "Determine whether the mark is a fixed logo, username label, or platform overlay. The dedicated removal step is planned and is not live yet.",
+        "description": "Choose automatic detection or select a fixed area around the visible mark. Sign in, check file compatibility and review the displayed processing cost before starting.",
         "imageAlt": "Check Which Mark Needs Cleanup — actual product interface or explicitly labeled planned workflow."
       },
       {
         "number": "03",
         "title": "Review an Authorized Clean Export",
-        "description": "When processing is released, verify several frames, attribution, and audio before download. For now, return to your source project for the clean version.",
+        "description": "After processing, preview the full clip and inspect motion, image detail and audio before downloading the MP4. Keep the original file so you can compare the result.",
         "imageAlt": "Review an Authorized Clean Export — actual product interface or explicitly labeled planned workflow."
       }
     ]
@@ -48,32 +48,32 @@
       {
         "enabled": true,
         "question": "Is Facebook Watermark Remover available now?",
-        "answer": "Not yet. This is a Coming Soon page for a dedicated Facebook video and Reels cleanup workflow. It should not be interpreted as a currently functioning Facebook watermark remover."
+        "answer": "Yes. This page uses WatermarkGemini's existing video watermark removal capability for eligible Facebook videos and Reels you own or are permitted to edit. Upload a saved MP4 to open the video workspace; a separate Facebook-specific processor is not required."
       },
       {
         "enabled": true,
         "question": "How can I remove a watermark from my Facebook Reel?",
-        "answer": "If you created the Reel, first look for the original edited file or a clean export from your project. A future tool may help with an already burned-in mark, but the dedicated WatermarkGemini workflow has not launched."
+        "answer": "Use a clean export from your original project when available. To edit a visible mark in a saved Reel, upload an eligible MP4, choose automatic detection or a fixed-area selection, review the processing cost, and inspect the returned video before downloading."
       },
       {
         "enabled": true,
         "question": "Can I remove Facebook video watermarks online for free?",
-        "answer": "No free online Facebook video-processing allowance is confirmed for this planned tool. Pricing, file limits and any credits will be published when the functionality is available."
+        "answer": "Selecting and previewing your local file does not use processing credits. Video processing uses the cost shown in your signed-in workspace; this page does not promise unlimited free video export. Review your balance and the quoted cost before starting."
       },
       {
         "enabled": true,
         "question": "Can this tool accept a Facebook video URL?",
-        "answer": "No Facebook URL-import workflow has been verified. This page is not a downloader. Do not claim that users can paste Facebook links or extract content without permission."
+        "answer": "No. Upload a saved video file you own or have permission to edit. The current workflow does not import Facebook post or Reel URLs."
       },
       {
         "enabled": true,
         "question": "Can I remove a Facebook Reels username overlay?",
-        "answer": "A username or attribution label may be protected by content ownership and platform rules. For licensed content, confirm whether a separate clean source exists. The future tool has not been verified for automatic username removal."
+        "answer": "For videos you own or are permitted to edit, use automatic detection or a fixed-area selection to target a visible overlay. A username may carry attribution or license requirements, so confirm your rights first. Results depend on the mark and underlying footage."
       },
       {
         "enabled": true,
-        "question": "Will the future editor preserve the vertical Reel frame?",
-        "answer": "Preserving 9:16 composition is a design goal, not a tested outcome today. The eventual before-and-after examples should use the same complete frame and be verified across moving footage."
+        "question": "Can I remove a watermark without cropping my Reel?",
+        "answer": "The video workflow processes a visible watermark instead of requiring you to crop away an edge. Inspect the complete output for framing, repaired details and motion before using it."
       },
       {
         "enabled": true,
@@ -87,18 +87,18 @@
       },
       {
         "enabled": true,
-        "question": "What formats will Facebook Watermark Remover support?",
-        "answer": "Input formats, duration, frame rate and download type have not been confirmed for the dedicated workflow. Do not rely on the generic upload component as proof of support."
+        "question": "What formats does Facebook Watermark Remover support?",
+        "answer": "The current video workflow accepts MP4 at 24 fps, up to 100 MB and nine minutes. The result is an MP4. Check file compatibility and the processing cost in the workspace before starting."
       },
       {
         "enabled": true,
         "question": "What is the difference between downloading without a watermark and removing one from a saved video?",
-        "answer": "A downloader retrieves a source file or exported version. A watermark remover edits visible pixels in an existing authorized file. This page is planning the latter, not URL-based extraction."
+        "answer": "A downloader retrieves a source file or exported version. This watermark remover processes visible marks in an existing authorized video file; it does not retrieve media from a Facebook URL."
       },
       {
         "enabled": true,
-        "question": "What should I use until the Facebook tool launches?",
-        "answer": "Return to your original editing project and export a clean copy. For a general authorized MP4 overlay, you may review the separate Video Watermark Remover page and check its real availability, supported formats, and terms."
+        "question": "How do I start removing a Facebook video watermark?",
+        "answer": "Choose your eligible saved MP4 using Upload video. The existing video workspace opens with a local preview. Sign in, choose the removal method, review the quoted cost, and start processing when you are ready."
       }
     ]
   },
@@ -214,17 +214,17 @@
       }
     ]
   },
-  "toolNote": "Dedicated processing: Coming Soon. Video upload, pricing, and download support are not yet confirmed for this tool.",
+  "toolNote": "Uses the existing video watermark removal workspace. MP4 · 24 fps · up to 100 MB · up to 9 minutes. Review the processing cost before starting; Facebook URL import and moving-watermark tracking are not supported.",
   "features": {
     "eyebrow": "Why choose WatermarkGemini",
-    "heading": "What the Planned Facebook Watermark Remover Will Focus On",
-    "intro": "The priorities below describe the planned experience, not capabilities currently available on this Coming Soon page.",
+    "heading": "Clean Facebook Video Watermarks with the Existing Video Workspace",
+    "intro": "Use the same video watermark removal capability for your authorized Facebook clips and Reels. Choose a method that matches the visible mark and review the output before using it.",
     "items": [
       {
         "enabled": true,
         "eyebrow": "FEATURE 1",
-        "heading": "A Dedicated Workflow for Visible Facebook Video Marks",
-        "description": "A Facebook or Reels overlay can include a logo, username, or export label. The planned Facebook watermark remover will focus on visible marks within an authorized video rather than treating the page as a URL downloader. This distinction matters: a clip you have already saved is different from a public post link. The dedicated processor is still under development and no upload success or automatic detection capability is guaranteed today.",
+        "heading": "Clean Visible Facebook Video Marks",
+        "description": "A Facebook or Reels overlay can include a logo, username, or export label. Upload an eligible saved MP4 to use the existing video watermark remover. Choose automatic detection or a fixed-area selection to target the visible mark. The workflow processes your video file rather than downloading a public post link.",
         "image": "/uploads/landing-20261114/facebook-watermark-remover/Feature_538x436/feature-01-before.webp",
         "imageAlt": "A Dedicated Workflow for Visible Facebook Video Marks — same camera frame and matched target region.",
         "imagePosition": "left",
@@ -234,7 +234,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 2",
         "heading": "Preserve the Framing of Reels and Short Videos",
-        "description": "Creators often need a vertical frame that keeps faces, captions, and key action visible. Cropping a corner overlay can alter the composition or cut into a subject. This planned workflow will prioritize targeted cleanup when a licensed source file is not available. A clean export from the original editing project is still the most reliable option, and actual no-crop video quality must be validated before launch.",
+        "description": "Creators often need a vertical frame that keeps faces, captions, and key action visible. Use the video watermark workflow to process a visible mark instead of cropping away the edge. A clean export from the original editing project remains a useful first choice. Preview the repaired area and the full frame before publishing.",
         "image": "/uploads/landing-20261114/facebook-watermark-remover/Feature_538x436/feature-02-before.webp",
         "imageAlt": "Preserve the Framing of Reels and Short Videos — same camera frame and matched target region.",
         "imagePosition": "right",
@@ -243,8 +243,8 @@
       {
         "enabled": true,
         "eyebrow": "FEATURE 3",
-        "heading": "Plan for Static Logos and Username Overlays",
-        "description": "Visible Facebook-related marks do not all behave the same way. Some remain fixed; others may shift between shots or appear with interface text. The product team should test each category separately, review overlay movement over time, and avoid promising one-click removal of every platform mark. The case gallery should show a fixed corner mark, an archived brand logo, and an attribution-sensitive example with appropriate permission.",
+        "heading": "Select Static Logos and Username Overlays",
+        "description": "For a mark that stays in one place, draw a fixed-area selection around it; the area applies to the entire video. Automatic detection is also available. Moving-watermark tracking is not supported. Review motion and repaired details across the clip rather than judging the result from a single frame.",
         "image": "/uploads/landing-20261114/facebook-watermark-remover/Feature_538x436/feature-03-before.webp",
         "imageAlt": "Plan for Static Logos and Username Overlays — same camera frame and matched target region.",
         "imagePosition": "left",
@@ -254,7 +254,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 4",
         "heading": "Clear Availability, Rights and Processing Terms",
-        "description": "The current landing page is available to read, but the Facebook-specific editor is marked Coming Soon. Do not imply that uploading, exporting or batch processing is currently supported. When the workflow launches, publish actual video formats, length limits, credits, retention rules, and real before-and-after tests. Until then, point users to their original media project or an authorized clean export.",
+        "description": "Select and preview an eligible MP4 locally, then sign in to check compatibility and review its processing cost. Start one video at a time and inspect the result before downloading. Edit only media you own or are permitted to modify. The comparison images on this page are illustrative examples, not recorded product test results.",
         "image": "/uploads/landing-20261114/facebook-watermark-remover/Feature_538x436/feature-04-before.webp",
         "imageAlt": "Clear Availability, Rights and Processing Terms — same camera frame and matched target region.",
         "imagePosition": "right",
@@ -264,9 +264,9 @@
   },
   "cta": {
     "eyebrow": "Ready when you are",
-    "heading": "Explore the Upcoming Facebook Watermark Remover Workflow",
-    "description": "The dedicated processing feature is Coming Soon. Keep your source file and check this page for verified release details.",
-    "buttonLabel": "Coming Soon",
+    "heading": "Remove a Watermark from Your Facebook Video",
+    "description": "Upload an eligible MP4 to the existing video workspace, review the processing cost, and preview your result before downloading.",
+    "buttonLabel": "Upload video",
     "buttonHref": "#tool"
   }
 }

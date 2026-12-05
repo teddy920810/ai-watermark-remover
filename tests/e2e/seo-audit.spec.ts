@@ -4,12 +4,14 @@ import { mkdirSync } from 'node:fs';
 for (const width of [1440, 390]) test(`SEO page identity and breadcrumbs match visible content at ${width}px`, async ({ page }) => {
   test.setTimeout(90_000);
   await page.setViewportSize({ width, height: 900 });
-  for (const path of ['/', '/gemini-watermark-remover', '/tiktok-watermark-remover', '/pdf-watermark-remover', '/blog/page/2', '/blog/how-to-remove-powerdirector-watermark', '/pricing', '/privacy']) {
+  for (const path of ['/', '/gemini-watermark-remover', '/tiktok-watermark-remover', '/facebook-watermark-remover', '/pdf-watermark-remover', '/blog/page/2', '/blog/how-to-remove-powerdirector-watermark', '/pricing', '/privacy']) {
     const response = await page.goto(path, { waitUntil: 'load' });
     expect(response?.status(), path).toBe(200);
     const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes => nodes.map(node => JSON.parse(node.textContent ?? '{}')));
     if (path === '/') {
-      expect(schemas.map(schema => schema['@type'])).toEqual(expect.arrayContaining(['WebSite', 'Organization', 'WebApplication', 'WebPage', 'FAQPage']));
+      expect(schemas.map(schema => schema['@type'])).toEqual(expect.arrayContaining(['WebSite', 'Organization', 'WebPage', 'FAQPage']));
+      expect(schemas.map(schema => schema['@type'])).not.toEqual(expect.arrayContaining(['WebApplication']));
+      expect(schemas.map(schema => schema['@type'])).not.toEqual(expect.arrayContaining(['SoftwareApplication']));
       await expect(page.getByRole('navigation', { name: 'Breadcrumb', exact: true })).toHaveCount(0);
     } else if (path !== '/privacy') {
       const breadcrumb = schemas.find(schema => schema['@type'] === 'BreadcrumbList');
@@ -19,12 +21,19 @@ for (const width of [1440, 390]) test(`SEO page identity and breadcrumbs match v
       await expect(page.locator('.breadcrumbs [aria-current="page"]')).toHaveCount(1);
     }
     if (path === '/pdf-watermark-remover') expect(schemas.find(schema => schema['@type'] === 'WebPage')).not.toHaveProperty('about');
-    if (path === '/tiktok-watermark-remover') expect(schemas.find(schema => schema['@type'] === 'WebPage')).toHaveProperty('about.@id', 'https://www.watermarkgemini.com/#application');
+    expect(JSON.stringify(schemas), path).not.toContain('https://www.watermarkgemini.com/#application');
+    if (path === '/tiktok-watermark-remover') expect(schemas.find(schema => schema['@type'] === 'WebPage')).toHaveProperty('about.@id', 'https://www.watermarkgemini.com/app');
+    if (path === '/facebook-watermark-remover') {
+      expect(schemas.find(schema => schema['@type'] === 'WebPage')).toHaveProperty('about.@id', 'https://www.watermarkgemini.com/app');
+      await expect(page.getByText(/coming\s+soon/i)).toHaveCount(0);
+      await expect(page.locator('.hero-tool .launcher-workspace-link')).toHaveAttribute('href', '/app/video');
+    }
     if (path === '/pricing') {
       const response = await page.request.get('/api/payments/catalog');
       expect(response.ok()).toBe(true);
       const catalog = await response.json();
       const pricing = schemas.find(schema => schema['@type'] === 'WebPage');
+      expect(pricing).toHaveProperty('about.@id', 'https://www.watermarkgemini.com/app');
       if (catalog.enabled && catalog.environment === 'live') expect(pricing.offers.map((offer: { name: string; price: string; priceCurrency: string }) => ({ name: offer.name, price: offer.price, currency: offer.priceCurrency }))).toEqual(catalog.packages.map((item: { name: string; amountCents: number; currency: string }) => ({ name: item.name, price: (item.amountCents / 100).toFixed(2), currency: item.currency })));
       else expect(pricing).not.toHaveProperty('offers');
     }
