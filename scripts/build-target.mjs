@@ -177,6 +177,7 @@ export function classifyTargetChanges(files) {
     if (file === 'scripts/retain-app-assets.mjs') { targets.add('site'); targets.add('app'); continue; }
     if (file === 'src/pages/pricing.astro') { targets.add('app'); continue; }
     if (file === 'src/lib/services.ts') { targets.add('app'); continue; }
+    if (file === 'src/components/Analytics.astro') { targets.add('site'); targets.add('app'); continue; }
     if (/^src\/components\/launcher\/(?:MediaLauncher\.tsx|launcher\.css)$/.test(file)) { targets.add('site'); targets.add('app'); continue; }
     if (/^src\/components\/uploader\/(?:BackgroundRemoverUploader|ObjectRemoverUploader)\./.test(file)) { targets.add('app'); continue; }
     if (file === 'src/lib/client/image-display.ts') { targets.add('site'); continue; }
