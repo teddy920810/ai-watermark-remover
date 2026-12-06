@@ -109,7 +109,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 4",
         "heading": "Browser-Based Photo Cleanup with Review and Privacy",
-        "description": "Use the existing image object-removal editor with JPG/JPEG, PNG, WebP or JFIF up to 10 MB; download the edited result as PNG. Eligible standard-image free uses share the same account balance. The website says uploaded photos and results use private temporary storage and are scheduled for deletion after roughly 24 hours. Check the result for repeated patterns or unnatural edges before sharing.",
+        "description": "Use the existing image object-removal editor with JPG/JPEG, PNG, WebP or JFIF up to 10 MB; download the edited result as PNG. Reward and purchased Credits share one balance across WatermarkGemini. The website says uploaded photos and results use private temporary storage and are scheduled for deletion after roughly 24 hours. Check the result for repeated patterns or unnatural edges before sharing.",
         "image": "/uploads/landing-20261121/remove-emoji-from-photo/Feature_04_Before_640x347.png",
         "imageAlt": "Illustrative before view of a laptop preview of a plant photo with a reaction emoji.",
         "imagePosition": "right",
@@ -211,7 +211,7 @@
       {
         "enabled": true,
         "question": "Can I remove emoji from photo online for free?",
-        "answer": "Eligible standard image jobs can use WatermarkGemini’s shared free-use allowance, subject to sign-in and the available balance. The site lists an initial use and daily check-in rewards with a capped balance. Check the workspace for the current allowance before starting."
+        "answer": "You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a reward balance capped at 300 Credits. Credits work site-wide. Review the full cost in the workspace before starting. Object removal costs 10 Credits per operation."
       },
       {
         "enabled": true,

@@ -116,7 +116,7 @@ See also [handling watermarks on your own TikTok videos](https://www.watermarkge
 
 1.  Open the linked general video tool, choose **Open workspace**, and sign in. In Video, confirm that the operation is **Video watermark removal**.
 2.  Use one MP4 at 24 fps, up to 9 minutes and 100 MB, that you own or may edit. Correct unsupported frame rates or rotation metadata in CapCut or another editor before uploading.
-3.  Choose **Upload file** and review the compatibility result. File checks use no processing credits; resolve any rejection before continuing.
+3.  Choose **Upload file** and review the compatibility result. File checks use no Credits; resolve any rejection before continuing.
 
 ![Video watermark removal selected with MP4 upload requirements](/uploads/blog-20261114/capcut-editing-made-easy-tiktok-label/figure-2.jpg)
 
@@ -126,12 +126,12 @@ See also [handling watermarks on your own TikTok videos](https://www.watermarkge
 
 [View the fixed-area selection screenshot](https://www.watermarkgemini.com/uploads/how-to-remove-capcut-watermark/image7.png)
 
-1.  Review the processing quote and allocated video credits. Free image uses and purchased image credits do not fund video processing; an administrator must allocate the separate allowance. Do not start with an insufficient balance.
+1.  Review your Credits balance and the processing quote. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Sign in and review the full cost before starting. Do not start with an insufficient balance.
 2.  Select **Remove watermarks** after the area and quote are acceptable. Return to the same task after a refresh rather than creating duplicate processing jobs.
 
 ![Video selection modes and one-credit processing quote with zero balance](/uploads/blog-20261114/capcut-editing-made-easy-tiktok-label/figure-3.jpg)
 
-*Review the quote before Remove watermarks. This diagnostic shows a one-credit cost and zero processing credits, so processing has not started. [Image source](https://www.watermarkgemini.com/video-watermark-remover)*
+*Review the quote before Remove watermarks. This diagnostic shows a one-credit cost and zero Credits, so processing has not started. [Image source](https://www.watermarkgemini.com/video-watermark-remover)*
 
 1.  Compare original and output through the whole clip. Inspect fast motion, small text, edges, audio continuity, and the ending. A clean thumbnail does not establish a clean video.
 2.  Download an acceptable MP4 to your browser’s configured download location and play that actual file. If artifacts remain, keep the original and recover the editing project or use a more controlled repair. A TikTok draft may still show its separate attribution label.

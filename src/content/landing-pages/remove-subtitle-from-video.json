@@ -1,16 +1,16 @@
 {
   "draft": false,
   "slug": "remove-subtitle-from-video",
-  "toolKind": "watermark-remover",
+  "toolKind": "video-watermark-remover",
   "title": "Remove Subtitle from Video Online | Hardcoded Captions",
-  "description": "Learn how to remove subtitles from video, including the difference between hardcoded captions and subtitle tracks. Dedicated AI cleanup is coming soon.",
-  "eyebrow": "REMOVE SUBTITLE FROM VIDEO · COMING SOON",
+  "description": "Remove visible burned-in subtitles from an authorized MP4 using video area cleanup. Check caption type, file requirements, Credits cost and the full result.",
+  "eyebrow": "REMOVE SUBTITLE FROM VIDEO",
   "heading": "Remove Subtitles from Video – Hardcoded Caption Cleanup",
-  "intro": "Need to remove a subtitle that stays visible in every video frame? WatermarkGemini is preparing a dedicated workflow for burned-in captions in videos you own or may edit. The subtitle-cleanup processor is not live yet. If your captions can be turned off in the player, you may not need AI removal at all.\n\nConcept illustrations for a planned workflow; not tested output. The dedicated tool is Coming Soon.",
+  "intro": "First check whether subtitles can be switched off in your player or removed from the original project. For burned-in text in a stable area, use WatermarkGemini's existing video watermark workspace on a video you own or may edit. Upload an MP4 at 24 fps, up to 9 minutes and 100 MB, review the fixed area and Credits cost, then inspect the complete result. Moving-caption tracking is not supported. Example comparisons are illustrative, not tested WatermarkGemini outputs.",
   "benefits": [
     "Hardcoded Subtitle Focus",
     "Keep Your Video Framing",
-    "Dedicated Workflow Coming Soon"
+    "Credits Work Site-Wide"
   ],
   "uploader": {
     "dropzone": {}
@@ -24,19 +24,19 @@
         "number": "01",
         "title": "Check Whether Subtitles Can Be Turned Off",
         "description": "Open the player caption menu. If the text disappears, disable the caption track or re-export without it; no AI repair is needed.",
-        "imageAlt": "Check Whether Subtitles Can Be Turned Off — actual product interface or explicitly labeled planned workflow."
+        "imageAlt": "Check Whether Subtitles Can Be Turned Off — illustrative workflow."
       },
       {
         "number": "02",
         "title": "Identify Burned-In Caption Areas",
-        "description": "If captions stay in the picture, record their position, line count, and whether they overlap faces or moving backgrounds. The dedicated cleanup step is planned, not live.",
-        "imageAlt": "Identify Burned-In Caption Areas — actual product interface or explicitly labeled planned workflow."
+        "description": "For burned-in captions, inspect their position and whether they overlap faces or moving backgrounds. In the video workspace, select a fixed area covering the caption band. The selection stays in place throughout the clip.",
+        "imageAlt": "Identify Burned-In Caption Areas — illustrative workflow."
       },
       {
         "number": "03",
-        "title": "Verify the Clean Export When Available",
-        "description": "Once released, test a short part, inspect text transitions and flicker, confirm sound, and download only an authorized result. Keep the original clip.",
-        "imageAlt": "Verify the Clean Export When Available — actual product interface or explicitly labeled planned workflow."
+        "title": "Review the Full Cost and Result",
+        "description": "Sign in and review the full Credits cost before processing. Inspect text changes, flicker and sound across the result before downloading. Keep the original clip.",
+        "imageAlt": "Review the Full Cost and Result — illustrative workflow."
       }
     ]
   },
@@ -53,7 +53,7 @@
       {
         "enabled": true,
         "question": "Can I remove subtitles from a video online for free?",
-        "answer": "The dedicated WatermarkGemini subtitle remover is Coming Soon, so a free online processing allowance is not confirmed. For soft subtitles, removing the track or switching captions off may be free in your existing player or editor."
+        "answer": "Switching off a soft subtitle track or re-exporting your own project without captions may be free. For burned-in text cleanup, You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a reward balance capped at 300 Credits. Credits work site-wide. Video processing costs 100 Credits per started 2 seconds. Sign in and review the full cost before starting."
       },
       {
         "enabled": true,
@@ -68,7 +68,7 @@
       {
         "enabled": true,
         "question": "Can I remove subtitles from an MP4 video?",
-        "answer": "An MP4 can contain either a separate subtitle track or burned-in captions. Inspect which type you have before choosing a method. The WatermarkGemini dedicated hardcoded-caption workflow is not available for processing yet."
+        "answer": "Yes, for supported MP4 files with burned-in text in a stable area. Use the existing video watermark workspace with MP4 at 24 fps, up to 9 minutes and 100 MB. Select a fixed area, review the Credits cost and inspect the result. Soft subtitle tracks can instead be disabled in the source player or editor."
       },
       {
         "enabled": true,
@@ -83,7 +83,7 @@
       {
         "enabled": true,
         "question": "Does subtitle removal work in different languages?",
-        "answer": "Once text is burned into the pixels, the challenge is visual restoration rather than just the language. Multilingual and two-line captions should be tested separately; no language support claim is verified for this Coming Soon editor."
+        "answer": "Burned-in text is handled as a visible image region, so results depend on its size, position and background. Review multilingual or two-line captions across the full clip. This workflow does not translate captions or provide language-specific tracking."
       },
       {
         "enabled": true,
@@ -97,8 +97,8 @@
       },
       {
         "enabled": true,
-        "question": "When will the subtitle remover be available?",
-        "answer": "The page currently says Coming Soon and does not give a confirmed launch date. The final feature list, accepted formats and any processing charges should be published when testing is complete."
+        "question": "How do I start subtitle cleanup?",
+        "answer": "Choose an authorized MP4 at 24 fps, up to 9 minutes and 100 MB. The existing video workspace offers automatic detection or a fixed-area selection. Sign in and review the full Credits quote before processing, then inspect the result before downloading."
       }
     ]
   },
@@ -109,7 +109,7 @@
       "image": "/uploads/landing-20261114/remove-subtitle-from-video/Hero_640x347/hero-01-before.webp",
       "imageAlt": "Remove Burned-In Dialogue Subtitles — authorized source image before cleanup or illustrative mark.",
       "afterImage": "/uploads/landing-20261114/remove-subtitle-from-video/Hero_640x347/hero-01-after.webp",
-      "afterImageAlt": "Remove Burned-In Dialogue Subtitles — actual verified output, or clearly labeled planned/illustrative comparison."
+      "afterImageAlt": "Remove Burned-In Dialogue Subtitles — illustrative comparison, not a tested WatermarkGemini result."
     },
     {
       "id": "preview-2",
@@ -117,7 +117,7 @@
       "image": "/uploads/landing-20261114/remove-subtitle-from-video/Hero_640x347/hero-02-before.webp",
       "imageAlt": "Clean Two-Line Subtitles from Your Own Clip — authorized source image before cleanup or illustrative mark.",
       "afterImage": "/uploads/landing-20261114/remove-subtitle-from-video/Hero_640x347/hero-02-after.webp",
-      "afterImageAlt": "Clean Two-Line Subtitles from Your Own Clip — actual verified output, or clearly labeled planned/illustrative comparison."
+      "afterImageAlt": "Clean Two-Line Subtitles from Your Own Clip — illustrative comparison, not a tested WatermarkGemini result."
     },
     {
       "id": "preview-3",
@@ -125,7 +125,7 @@
       "image": "/uploads/landing-20261114/remove-subtitle-from-video/Hero_640x347/hero-03-before.webp",
       "imageAlt": "Prepare an Old Captioned Video for Re-Editing — authorized source image before cleanup or illustrative mark.",
       "afterImage": "/uploads/landing-20261114/remove-subtitle-from-video/Hero_640x347/hero-03-after.webp",
-      "afterImageAlt": "Prepare an Old Captioned Video for Re-Editing — actual verified output, or clearly labeled planned/illustrative comparison."
+      "afterImageAlt": "Prepare an Old Captioned Video for Re-Editing — illustrative comparison, not a tested WatermarkGemini result."
     }
   ],
   "relatedTools": {
@@ -214,17 +214,17 @@
       }
     ]
   },
-  "toolNote": "Dedicated processing: Coming Soon. Video upload, pricing, and download support are not yet confirmed for this tool.",
+  "toolNote": "MP4 at 24 fps, up to 9 minutes and 100 MB. Credits work site-wide. Fixed-area cleanup does not track moving captions.",
   "features": {
     "eyebrow": "Why choose WatermarkGemini",
-    "heading": "What the Planned Subtitle Removal Workflow Will Address",
+    "heading": "Clean Burned-In Subtitles with the Video Workspace",
     "intro": "Start by identifying subtitle type; only burned-in captions call for picture repair.",
     "items": [
       {
         "enabled": true,
         "eyebrow": "FEATURE 1",
         "heading": "Understand Hardcoded vs. Soft Subtitles First",
-        "description": "Not every subtitle needs pixel removal. Soft subtitles are a selectable track or external caption file, so they can often be disabled in the player or removed when re-exporting. Hardcoded or burned-in captions are already part of the video image and may require AI-assisted repair. This planned page focuses on the second case and makes that distinction clear before asking users to upload anything.",
+        "description": "Soft subtitles are a separate track or file and can often be disabled in the player or omitted when exporting. Burned-in captions are part of the video image. Use a fixed-area video cleanup for stable caption bands when a clean source export is unavailable, and inspect the repaired area carefully.",
         "image": "/uploads/landing-20261114/remove-subtitle-from-video/Feature_538x436/feature-01-before.webp",
         "imageAlt": "Understand Hardcoded vs. Soft Subtitles First — same camera frame and matched target region.",
         "imagePosition": "left",
@@ -234,7 +234,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 2",
         "heading": "Target the Subtitle Band Without Cropping",
-        "description": "The intended workflow will focus on a subtitle region instead of cutting away the bottom of the entire frame. This matters for interviews, tutorials, and vertical content where a crop can hide hands, products or action. The eventual product must be tested on lines in different positions, sizes and languages before claiming broad support. Until launch, retain the original project whenever possible.",
+        "description": "Select the caption band in the existing video workspace instead of cropping the entire frame. A fixed selection applies to the whole clip and does not follow changing caption positions. Large text or captions over faces may leave visible artifacts.",
         "image": "/uploads/landing-20261114/remove-subtitle-from-video/Feature_538x436/feature-02-before.webp",
         "imageAlt": "Target the Subtitle Band Without Cropping — same camera frame and matched target region.",
         "imagePosition": "right",
@@ -243,8 +243,8 @@
       {
         "enabled": true,
         "eyebrow": "FEATURE 3",
-        "heading": "Plan for Consistent Frame-by-Frame Cleanup",
-        "description": "A single still can look clean even when an entire clip flickers. Burned-in subtitles change over time, while backgrounds and subjects move behind the text. A release-ready subtitle remover should be evaluated across scene cuts, moving faces, lower-thirds, dual-language captions and overlapping text. These are QA requirements, not proven abilities of the current Coming Soon page.",
+        "heading": "Check Frame-to-Frame Consistency",
+        "description": "Burned-in text changes over time, and backgrounds move behind it. Play the full result and inspect scene cuts, faces and overlapping text for blur or flicker. A clean still frame alone does not establish acceptable video quality.",
         "image": "/uploads/landing-20261114/remove-subtitle-from-video/Feature_538x436/feature-03-before.webp",
         "imageAlt": "Plan for Consistent Frame-by-Frame Cleanup — same camera frame and matched target region.",
         "imagePosition": "left",
@@ -253,8 +253,8 @@
       {
         "enabled": true,
         "eyebrow": "FEATURE 4",
-        "heading": "Keep Processing Rules and Availability Transparent",
-        "description": "The dedicated subtitle processor is under development. Do not advertise free MP4 processing, supported languages, fixed output quality, or unlimited duration before the real editor has been tested. Once ready, state the accepted file types, limits, processing cost, sign-in rules, and deletion policy beside the uploader. For now, readers can use the page to understand which subtitle type they have and their safest editing options.",
+        "heading": "Review File Requirements and Credits",
+        "description": "Use an authorized MP4 at 24 fps, up to 9 minutes and 100 MB. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Sign in and review the full cost before starting. Uploaded files and results use private temporary storage and are scheduled for deletion after about 24 hours. Download the result promptly.",
         "image": "/uploads/landing-20261114/remove-subtitle-from-video/Feature_538x436/feature-04-before.webp",
         "imageAlt": "Keep Processing Rules and Availability Transparent — same camera frame and matched target region.",
         "imagePosition": "right",
@@ -264,9 +264,9 @@
   },
   "cta": {
     "eyebrow": "Ready when you are",
-    "heading": "Explore the Upcoming Remove Subtitle from Video Workflow",
-    "description": "The dedicated processing feature is Coming Soon. Keep your source file and check this page for verified release details.",
-    "buttonLabel": "Coming Soon",
+    "heading": "Clean Burned-In Subtitles from Your Video",
+    "description": "Use the existing video workspace for a stable caption area. Review file requirements and the Credits cost, then inspect the full result.",
+    "buttonLabel": "Upload video",
     "buttonHref": "#tool"
   }
 }

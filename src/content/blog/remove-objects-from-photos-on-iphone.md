@@ -98,7 +98,7 @@ Published upload entry for image files. Choose the appropriate object-removal op
 4.  Compare the returned image with the original. Inspect the former object's outline, attached shadow, and nearby detail before downloading the PNG.
 5.  Save through the browser's download flow. Check Files and the configured Downloads location; saving to Files does not necessarily add the image to Photos. Use the share options to save the accepted image to Photos when available.
 
-If the request cannot start, check the file, sign-in state, and displayed balance. Free image uses, purchased image credits, and separately allocated processing credits have different conditions. If the output is unsuitable, keep the original and revise one selection or return to a different photo. Repeated reconstruction will not reliably recover a hidden unique detail.
+If the request cannot start, check the file, sign-in state, and displayed balance. Reward and purchased Credits share one balance across WatermarkGemini. If the output is unsuitable, keep the original and revise one selection or return to a different photo. Repeated reconstruction will not reliably recover a hidden unique detail.
 
 ## Part 4 Solve common problems without overediting
 

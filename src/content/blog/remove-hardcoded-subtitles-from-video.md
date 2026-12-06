@@ -81,7 +81,7 @@ An AI cleanup tool attempts to reconstruct the area behind a visible subtitle ba
 
 ### Try WatermarkGemini for a Compatible MP4
 
-The [WatermarkGemini video watermark remover](https://www.watermarkgemini.com/video-watermark-remover) provides a general visible-overlay cleanup workflow, including text-like marks. It is **not a dedicated subtitle-removal tool**; the site currently labels its separate subtitle remover as coming soon. For an authorized MP4 with captions in a mostly fixed location, you can test its fixed-area selection or automatic detection and evaluate the result before using it.
+The [WatermarkGemini video watermark remover](https://www.watermarkgemini.com/video-watermark-remover) provides a general visible-overlay cleanup workflow, including text-like marks. The subtitle page uses this existing video workspace for visible text in a stable area. For an authorized MP4 with captions in a mostly fixed location, you can test its fixed-area selection or automatic detection and evaluate the result before using it.
 
 ![WatermarkGemini video upload page](/uploads/remove-hardcoded-subtitles-from-video/image6.png)
 
@@ -95,7 +95,7 @@ The [WatermarkGemini video watermark remover](https://www.watermarkgemini.com/vi
 - Attempt to reconstruct the marked visual area rather than simply putting a blur box over the words.
 - Preview and compare the processed result, check its audio and motion, and download the resulting MP4 if it is suitable.
 
-Important limits: video tasks require administrator-allocated processing credits. Image free-use allowances do not apply to video. The fixed-area option does not automatically track moving subtitles, and the service does not automatically convert MKV, unsupported frame rates, or rotation metadata.
+Important limits: Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Sign in and review the full cost before starting. The fixed-area option does not automatically track moving subtitles, and the service does not automatically convert MKV, unsupported frame rates, or rotation metadata.
 
 ### How to Use WatermarkGemini Step by Step
 
@@ -105,7 +105,7 @@ Important limits: video tasks require administrator-allocated processing credits
 
 3\. If the subtitles remain in one position, choose a fixed area and draw a tight rectangle covering the subtitle band. Alternatively, test automatic detection if the workspace offers it.
 
-4\. Review the quoted credit cost on the processing button. You must have sufficient administrator-allocated video credits before you can start.
+4\. Review the quoted credit cost on the processing button. You must have sufficient Credits for the full quote before you can start.
 
 5\. Process the clip. Compare original and returned video, especially where faces, hands, objects, or subtitles change. Check dialogue, audio sync, frame size, and total duration.
 
@@ -198,7 +198,7 @@ VLC cannot switch off burned-in text. You may be able to crop it from the playba
 
 ### Can I remove hardcoded subtitles from video online for free?
 
-Some online tools offer limited trials or short free previews, but terms vary by service. WatermarkGemini does not promise free video processing: it requires administrator-allocated processing credits, and its standard free image uses are separate. Check current limits and the cost before you start.
+Some online tools offer limited trials or short free previews, but terms vary by service. WatermarkGemini does not promise free video processing: it uses site-wide Credits at 100 Credits per started 2 seconds. Reward and purchased Credits can both cover the full quote. Check current limits and the cost before you start.
 
 ### Can I remove only some captions while keeping the rest?
 
@@ -234,4 +234,4 @@ To test a fixed subtitle area without cropping, [open WatermarkGemini Video Wate
 - [FFmpeg: Stream selection and subtitle options](https://www.ffmpeg.org/ffmpeg.html)
 - [MKVToolNix: mkvmerge documentation](https://mkvtoolnix.download/doc/mkvmerge.html)
 - [WatermarkGemini: Current video capabilities and limits](https://www.watermarkgemini.com/video-watermark-remover)
-- [WatermarkGemini: Terms and processing credits](https://www.watermarkgemini.com/terms)
+- [WatermarkGemini: Terms and Credits](https://www.watermarkgemini.com/terms)

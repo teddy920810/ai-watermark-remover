@@ -52,7 +52,7 @@
       {
         "enabled": true,
         "question": "Can I remove a logo from an image online for free?",
-        "answer": "Eligible standard image tasks can use limited free uses. Additional processing may require credits, and Google sign-in is required. The workspace displays the available allowance or cost before you run the removal, so it is not an unlimited free service."
+        "answer": "You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a maximum reward balance of 300 Credits. Reward and purchased Credits share one balance across WatermarkGemini. Review the full cost before starting. See /pricing for rates and packages. Purchased Credits cannot be exchanged for cash."
       },
       {
         "enabled": true,
@@ -140,9 +140,9 @@
         "enabled": true,
         "eyebrow": "FEATURE 4",
         "heading": "Use an Online Logo Remover with Clear Limits",
-        "description": "Choose a supported image in your browser, sign in and review the current processing quote. WatermarkGemini offers limited eligible free image uses but is not a promise of unlimited processing. Files and results use temporary private storage, and the final image can be reviewed before download.",
+        "description": "Choose a supported image, sign in and review the full quote. Reward and purchased Credits share one balance across WatermarkGemini. Files and results use temporary private storage. Inspect the result before downloading.",
         "image": "/uploads/landing-20261114/remove-logo-from-image/Feature_1076x872/feature-04-before.webp",
-        "imageAlt": "Actual workspace screenshot with logo image preview and cost quote; do not invent feature buttons.",
+        "imageAlt": "Workspace showing a logo image preview and processing cost quote.",
         "imagePosition": "right",
         "afterImage": "/uploads/landing-20261114/remove-logo-from-image/Feature_1076x872/feature-04-after.webp"
       }

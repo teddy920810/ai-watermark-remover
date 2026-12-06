@@ -26,7 +26,7 @@ If you saved one of your own TikTok videos and only have the watermarked copy, s
 
 ### Choose a TikTok watermark removal method
 
-For an authorized TikTok video, first look for the clean source file or original export. If that is not available, use a video editor that can handle a selected area across the clip, then preview every position where the moving mark appears before exporting. Crop only when the mark sits at an edge and the new composition still works. A sticker or blur is a visual workaround, not a true removal. For a separate cover or Photo Mode image, use the WatermarkGemini still-image route below; its TikTok video feature is currently marked Coming Soon. \[3, 4\]
+For an authorized TikTok video, first look for the clean source file or original export. If that is not available, use a video editor that can handle a selected area across the clip, then preview every position where the moving mark appears before exporting. Crop only when the mark sits at an edge and the new composition still works. A sticker or blur is a visual workaround, not a true removal. For a separate cover or Photo Mode image, use the WatermarkGemini still-image route below; its free TikTok link downloader retrieves an available MP4 from a supported full video URL. \[3, 4\]
 
 See also [CapCut’s Editing Made Easy label on TikTok](https://www.watermarkgemini.com/blog/capcut-editing-made-easy-tiktok-label).
 
@@ -36,7 +36,7 @@ See also [CapCut’s Editing Made Easy label on TikTok](https://www.watermarkgem
 | Frame-aware editor cleanup | A moving mark overlaps background detail | Requires careful review for artifacts |
 | Crop or reframe | The mark stays on an unimportant edge | Loses part of the original composition |
 | Cover or blur | A graphic naturally belongs in that corner | Hides rather than removes the mark |
-| WatermarkGemini still-image cleanup | An authorized cover, Photo Mode photo or thumbnail | Image-only route; TikTok video feature Coming Soon |
+| WatermarkGemini still-image cleanup | An authorized cover, Photo Mode photo or thumbnail | Image cleanup; separate free TikTok link downloader and saved-file video cleanup are available |
 
 ### Check the Source Before Editing
 
@@ -122,7 +122,7 @@ If the removal damages important content, return to the original file and try a 
 
 ## Ultra Tips: How to Remove a TikTok Watermark From a Still Image
 
-WatermarkGemini’s TikTok video feature is marked Coming Soon. The currently available homepage route handles a single still image, not a moving logo across video frames. Its feature page describes planned video processing; do not treat that copy as confirmation that video uploads are live. \[3, 4\]
+WatermarkGemini offers a free TikTok link downloader for supported full video URLs. It previews and saves an available MP4 without using Credits. For a saved file with a visible overlay, use the separate video watermark workspace and review its site-wide Credits quote. Fixed-area cleanup does not track moving logos. \[3, 4\]
 
 For a separate image you own or may edit, WatermarkGemini offers browser-based cleanup of visible marks. It can fit a cover image, one Photo Mode photo, or an authorized still frame prepared for a thumbnail. It is not a substitute for the video methods above.
 
@@ -140,7 +140,7 @@ Not for: video files, a batch of images, TikTok URLs, or content you do not have
 
 The site states that uploads and results are scheduled for deletion after 24 hours. Avoid confidential material unless you have checked the applicable privacy terms. No tool can guarantee identical detail after reconstruction. \[3\]
 
-Checked September 19, 2026: the homepage advertises free image processing; TikTok video removal remains Coming Soon. Availability and requirements can change. \[3, 4\]
+WatermarkGemini provides a free TikTok link downloader and a separate video watermark workspace for saved MP4 files. Review the current file requirements and quote before AI processing; fixed-area cleanup does not track moving marks. \[3, 4\]
 
 ![Illustration of a creator comparing two versions of a coastal still image on a laptop.](/uploads/how-to-remove-tiktok-watermark-figure-4.png)
 
@@ -160,7 +160,7 @@ Use a verified editor with a frame-aware removal or masking workflow, then inspe
 
 ### Q3: Can I use WatermarkGemini for a TikTok video
 
-Not through its currently available image workflow. The TikTok video page is marked Coming Soon. For an authorized cover, Photo Mode photo or thumbnail, follow the separate WatermarkGemini still-image workflow above; check the TikTok feature page for a future launch. \[3, 4\]
+Yes. The TikTok page opens the free link downloader for a supported full video URL. For a saved MP4 with a visible overlay, use the video watermark workspace and review its Credits cost. Image cleanup remains available for an authorized cover, Photo Mode photo or thumbnail. Moving-watermark tracking is not supported. \[3, 4\]
 
 ### Q4: How do I remove a TikTok watermark on iPhone
 
@@ -184,4 +184,4 @@ Official feature and help pages checked September 19, 2026. Product descriptions
 
 \[3\] WatermarkGemini homepage — Supported image files, sign-in, pricing statement and retention policy. [https://www.watermarkgemini.com/](https://www.watermarkgemini.com/)
 
-\[4\] WatermarkGemini TikTok feature status — TikTok video feature availability and Coming Soon status. [https://www.watermarkgemini.com/tiktok-watermark-remover](https://www.watermarkgemini.com/tiktok-watermark-remover)
+\[4\] WatermarkGemini TikTok feature status — TikTok link downloader and saved-file cleanup options. [https://www.watermarkgemini.com/tiktok-watermark-remover](https://www.watermarkgemini.com/tiktok-watermark-remover)

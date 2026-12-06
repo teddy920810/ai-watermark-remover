@@ -25,8 +25,8 @@
     "hero": {
       "eyebrow": "Free Image Watermark Remover",
       "heading": "Remove Watermark from Photo Online for Free",
-      "demoBadge": "100% Free",
-      "demoBadgeTitle": "The MVP returns an unchanged copy"
+      "demoBadge": "Credits work site-wide",
+      "demoBadgeTitle": "Review the full cost before processing."
     },
     "dropzone": {
       "dropLabel": "Drop Your Image Here",
@@ -49,14 +49,14 @@
       "resultLabel": "Result",
       "originalAlt": "Original upload",
       "resultAlt": "Processed result",
-      "demoNote": "Demo mode returns a secure copy while the real AI provider is being integrated.",
+      "demoNote": "Inspect the returned result before downloading.",
       "downloadButton": "Download result",
       "processAnotherButton": "Process another"
     },
     "auth": {
       "closeLabel": "Close sign-in dialog",
       "title": "Sign in to start processing",
-      "description": "Your selected image will stay on this page. Processing starts automatically after Google sign-in.",
+      "description": "Sign in to prepare your file. Review the full cost before starting processing.",
       "connectingButton": "Connecting to Google…",
       "continueButton": "Continue with Google",
       "dismissButton": "Not now"

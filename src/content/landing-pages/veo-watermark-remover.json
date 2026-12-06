@@ -2,14 +2,14 @@
   "draft": false,
   "slug": "veo-watermark-remover",
   "title": "Veo Watermark Remover for Veo 3 & Google Flow Videos | WatermarkGemini",
-  "description": "Learn how Veo watermark removal works on visible marks in Google Flow and Veo 3 clips. Compare no-crop methods and SynthID limits; tool coming soon.",
-  "eyebrow": "VEO WATERMARK REMOVER · Coming Soon",
+  "description": "Clean visible marks from authorized Veo videos using WatermarkGemini. Upload a supported MP4, review the Credits cost, and inspect the result.",
+  "eyebrow": "VEO WATERMARK REMOVER",
   "heading": "Veo Watermark Remover for Veo 3 & Google Flow Videos",
-  "intro": "Veo 3, Veo 3.1 and Google Flow clips may contain visible branding as well as separate provenance signals. If you need a Veo watermark remover for an authorized video, start by checking how it was exported. WatermarkGemini is preparing a dedicated visible-video cleanup workflow; verified Veo processing is not live on this page yet.\n\nIllustrative scenarios only. The dedicated video workflow is Coming Soon; these are not tested WatermarkGemini outputs.",
+  "intro": "Remove a visible Veo logo or text overlay from a video you own or may edit using the video watermark workspace. Upload an MP4 at 24 fps, up to 9 minutes and 100 MB, choose automatic detection or a fixed area, and review the Credits cost before starting. Moving-watermark tracking and invisible provenance removal are not supported. Example comparisons are illustrative, not tested WatermarkGemini outputs.",
   "benefits": [
     "Veo 3 and Flow Focus",
     "Visible Marks Are Not SynthID",
-    "Dedicated Video Cleanup Coming Soon"
+    "Credits Work Site-Wide"
   ],
   "process": {
     "eyebrow": "How it works",
@@ -19,17 +19,20 @@
       {
         "number": "01",
         "title": "Find Your Authorized Veo or Flow Export",
-        "description": "Keep a copy of the original file, then check where the visible mark appears across the clip and whether your source project offers a clean export."
+        "description": "Keep a copy of the original file, then check where the visible mark appears across the clip and whether your source project offers a clean export.",
+        "imageAlt": "Find Your Authorized Veo or Flow Export — illustrative workflow."
       },
       {
         "number": "02",
-        "title": "Verify Veo-Specific Support",
-        "description": "The dedicated Veo processing mode is Coming Soon. Before attempting a cleanup, verify that the workspace lists the intended Veo operation, file type and processing cost."
+        "title": "Upload and Review the Credits Cost",
+        "description": "Upload an authorized MP4 at 24 fps, up to 9 minutes and 100 MB. Sign in, choose automatic detection or a fixed area that stays in place throughout the clip, and review the full cost before processing.",
+        "imageAlt": "Upload and Review the Credits Cost — illustrative workflow."
       },
       {
         "number": "03",
-        "title": "Inspect the Complete Result After Launch",
-        "description": "When the feature is live, compare several frames and full playback for flicker, blur and frame changes. Confirm export resolution and audio before use."
+        "title": "Inspect the Complete Result",
+        "description": "Review normal playback and paused frames for remaining marks, flicker, softened details and audio sync before downloading. Keep the original file.",
+        "imageAlt": "Inspect the Complete Result — illustrative workflow."
       }
     ]
   },
@@ -41,22 +44,22 @@
       {
         "enabled": true,
         "question": "How do I remove a watermark from a Veo video?",
-        "answer": "First inspect the source export and any available clean-export option. For a video you own or may edit, use a verified video editor that handles visible overlays across frames. WatermarkGemini’s dedicated Veo video watermark remover is currently in preparation, not confirmed live."
+        "answer": "Use the clean source export when available. For a visible mark in an authorized MP4, use the video watermark workspace, select automatic detection or a fixed area, review the full Credits cost, and inspect the complete result."
       },
       {
         "enabled": true,
         "question": "Does this support Veo 3 and Veo 3.1 watermarks?",
-        "answer": "Both Veo 3 and Veo 3.1 are intended keyword targets, but production support depends on real tests with exports from each version. Current WatermarkGemini controls do not establish successful Veo 3.1 moving-watermark processing."
+        "answer": "Yes, compatible Veo 3 and Veo 3.1 MP4 files can use the existing video watermark workspace for visible overlays. MP4 at 24 fps, up to 9 minutes and 100 MB is supported. A fixed area stays in place throughout the clip and does not track a moving mark."
       },
       {
         "enabled": true,
         "question": "Is the Veo watermark remover free?",
-        "answer": "The page is labeled Coming Soon. WatermarkGemini has limited free uses for eligible standard image tasks, not a general free-video guarantee. Confirm the Veo workflow’s actual credit charge once it becomes available."
+        "answer": "You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a reward balance capped at 300 Credits. Credits work site-wide. Video processing costs 100 Credits per started 2 seconds. Sign in and review the full cost before starting."
       },
       {
         "enabled": true,
         "question": "Can I remove a Google Flow watermark without cropping?",
-        "answer": "Some frame-aware tools attempt to restore the marked region rather than crop the frame. WatermarkGemini has not yet verified that result for Google Flow videos; it should be described as a test target, not a present capability."
+        "answer": "The video workspace targets a visible area without cropping the full frame. Use an authorized compatible MP4 and inspect the complete result for softened details or flicker. Moving-watermark tracking is not supported."
       },
       {
         "enabled": true,
@@ -76,7 +79,7 @@
       {
         "enabled": true,
         "question": "Can I upload a Veo video directly from a link?",
-        "answer": "The current page does not verify link importing. Keep your original authorized MP4 and check whether a future Veo-specific interface supports upload, share links or another method before proceeding."
+        "answer": "Upload an authorized MP4 from your device. Veo or Flow URL import is not supported. Review the file check and full Credits quote before processing."
       },
       {
         "enabled": true,
@@ -86,7 +89,7 @@
       {
         "enabled": true,
         "question": "Can I process a long Veo video?",
-        "answer": "The shared uploader’s MP4 constraints do not establish the supported duration of the upcoming Veo-specific workflow. Test the published length, file size, frame-rate and credits after activation."
+        "answer": "The video workspace accepts an MP4 at 24 fps, up to 9 minutes and 100 MB. Processing costs 100 Credits per started 2 seconds. Review the full quote before starting, or trim an authorized copy in your editor if it exceeds the limits."
       },
       {
         "enabled": true,
@@ -101,13 +104,13 @@
   "features": {
     "eyebrow": "Why choose WatermarkGemini",
     "heading": "What to Check Before Using This Watermark Remover",
-    "intro": "A convincing preview is not enough for a video workflow. These four points explain the intended use, the visible-mark problem, the quality checks and which capabilities still need verification.",
+    "intro": "Review the file requirements, the marked area, the Credits cost and the complete result before using an edited video.",
     "items": [
       {
         "enabled": true,
         "eyebrow": "FEATURE 1",
         "heading": "Focus on Visible Veo and Google Flow Marks",
-        "description": "Veo 3 and Flow outputs can involve a visible logo and separate origin information. The intended WatermarkGemini workflow is for the visible mark in an authorized clip, not the removal of invisible SynthID or Content Credentials. Confirm the actual export and logo format before processing once the dedicated tool is available.",
+        "description": "Use the video watermark workspace for visible Veo marks in videos you own or may edit. Automatic detection or a fixed-area selection can target the overlay. Inspect motion and scene changes; the fixed area does not follow a moving mark. This workflow does not remove invisible SynthID or Content Credentials.",
         "image": "/uploads/landing-20261114/veo-watermark-remover/Feature_538x436/feature-01-before.webp",
         "imageAlt": "Surfing cliff still with a small example mark, include disclaimer illustrative.",
         "imagePosition": "left",
@@ -117,7 +120,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 2",
         "heading": "Keep Veo Video Composition Intact",
-        "description": "Cropping out a corner mark can change the framing of a landscape or cut into a vertical scene. A future repair workflow should aim to work on the marked region without reframing the entire clip, when motion and texture make that feasible. This outcome requires real Veo test exports before promotional claims are made.",
+        "description": "Target a small visible mark without cropping the full video frame. Review the repaired area throughout the clip for softness or flicker. Keep the clean original export when available; a fixed-area selection does not follow a moving mark.",
         "image": "/uploads/landing-20261114/veo-watermark-remover/Feature_538x436/feature-02-before.webp",
         "imageAlt": "Night city portrait full-frame versus cropped boundaries; line overlays only, not fake outputs.",
         "imagePosition": "right",
@@ -127,7 +130,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 3",
         "heading": "Review Motion Across Veo 3 and Veo 3.1 Clips",
-        "description": "Video repair must look stable in playback, not just clean when paused. Inspect moving water, hair, street reflections and fast objects at several points in the timeline. After the dedicated workflow launches, compare frame rate, audio and compression with the source before calling a result ready.",
+        "description": "Video repair must look stable in playback, not just when paused. Inspect water, hair, reflections and fast objects at several points. Compare frame rate, audio and compression with the original before using the result.",
         "image": "/uploads/landing-20261114/veo-watermark-remover/Feature_538x436/feature-03-before.webp",
         "imageAlt": "Three timestamped coastal frames showing moving foam at watermark area.",
         "imagePosition": "left",
@@ -136,10 +139,10 @@
       {
         "enabled": true,
         "eyebrow": "FEATURE 4",
-        "heading": "Clear Status and Transparent Credit Requirements",
-        "description": "The WatermarkGemini Veo remover remains Coming Soon. Shared MP4 upload information is not confirmation that Google Flow or Veo processing is enabled. Check the live tool mode, supported file limits and credit quote before uploading; keep your original export and required AI-content disclosures.",
+        "heading": "Review Formats and Credits Before Processing",
+        "description": "The video workspace accepts MP4 at 24 fps, up to 9 minutes and 100 MB. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Sign in and review the full cost before starting. Keep the original file and any required attribution or AI-content disclosures, then review the full result before use.",
         "image": "/uploads/landing-20261114/veo-watermark-remover/Feature_538x436/feature-04-before.webp",
-        "imageAlt": "Actual or documentary screenshot of Coming Soon state; no hypothetical processing window.",
+        "imageAlt": "Illustrative editing scene for reviewing Veo video cleanup requirements.",
         "imagePosition": "right",
         "afterImage": "/uploads/landing-20261114/veo-watermark-remover/Feature_538x436/feature-04-after.webp"
       }
@@ -150,22 +153,25 @@
       "id": "preview-1",
       "label": "Coastal Scene",
       "image": "/uploads/landing-20261114/veo-watermark-remover/Hero_640x347/hero-01-before.webp",
-      "imageAlt": "Original coastal scene with a visible sample mark → matching authorized cleanup view; Check foam, water motion and frame-to-frame texture.",
-      "afterImage": "/uploads/landing-20261114/veo-watermark-remover/Hero_640x347/hero-01-after.webp"
+      "imageAlt": "Illustrative coastal scene video frame with a visible sample mark.",
+      "afterImage": "/uploads/landing-20261114/veo-watermark-remover/Hero_640x347/hero-01-after.webp",
+      "afterImageAlt": "Illustrative coastal scene cleanup comparison, not a tested WatermarkGemini result."
     },
     {
       "id": "preview-2",
       "label": "City Night",
       "image": "/uploads/landing-20261114/veo-watermark-remover/Hero_640x347/hero-02-before.webp",
-      "imageAlt": "Original city night with a visible sample mark → matching authorized cleanup view; Demonstrate difficult gradients and motion near mark.",
-      "afterImage": "/uploads/landing-20261114/veo-watermark-remover/Hero_640x347/hero-02-after.webp"
+      "imageAlt": "Illustrative city night video frame with a visible sample mark.",
+      "afterImage": "/uploads/landing-20261114/veo-watermark-remover/Hero_640x347/hero-02-after.webp",
+      "afterImageAlt": "Illustrative city night cleanup comparison, not a tested WatermarkGemini result."
     },
     {
       "id": "preview-3",
       "label": "Nature Documentary",
       "image": "/uploads/landing-20261114/veo-watermark-remover/Hero_640x347/hero-03-before.webp",
-      "imageAlt": "Original nature documentary with a visible sample mark → matching authorized cleanup view; Illustrate temporal consistency and object edges across frames.",
-      "afterImage": "/uploads/landing-20261114/veo-watermark-remover/Hero_640x347/hero-03-after.webp"
+      "imageAlt": "Illustrative nature documentary video frame with a visible sample mark.",
+      "afterImage": "/uploads/landing-20261114/veo-watermark-remover/Hero_640x347/hero-03-after.webp",
+      "afterImageAlt": "Illustrative nature documentary cleanup comparison, not a tested WatermarkGemini result."
     }
   ],
   "relatedTools": {
@@ -250,10 +256,11 @@
   },
   "cta": {
     "eyebrow": "Ready when you are",
-    "heading": "Check Veo Watermark Remover Availability",
-    "description": "Keep the original media you own, review the visible mark and check this page for a verified dedicated video workflow. Supported formats, processing costs and download details will be confirmed when the feature is released.",
-    "buttonLabel": "Check Availability",
+    "heading": "Clean a Visible Veo Video Watermark",
+    "description": "Choose a video you own or may edit. Check the MP4 requirements, review the Credits cost, and inspect the full result before downloading.",
+    "buttonLabel": "Upload video",
     "buttonHref": "#tool"
   },
-  "toolNote": "Dedicated feature coming soon; general upload format text must not imply support."
+  "toolNote": "MP4 at 24 fps, up to 9 minutes and 100 MB. Credits work site-wide. Review the full cost before starting. Illustrative examples; results vary.",
+  "toolKind": "video-watermark-remover"
 }

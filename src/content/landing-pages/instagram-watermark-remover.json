@@ -1,7 +1,7 @@
 {
   "draft": false,
   "slug": "instagram-watermark-remover",
-  "toolKind": "watermark-remover",
+  "toolKind": "video-watermark-remover",
   "title": "Instagram Watermark Remover for Saved Reels | WatermarkGemini",
   "description": "Review Instagram watermark removal for saved MP4 Reels. Check fixed-mark support, file limits, processing costs, and results before downloading.",
   "eyebrow": "INSTAGRAM WATERMARK REMOVER",
@@ -55,7 +55,7 @@
       {
         "enabled": true,
         "question": "Is the Instagram watermark remover free?",
-        "answer": "Check the current processing quote in your signed-in account. Selecting a file is not the same as receiving a free processed video. Image and video costs can differ, and account allowances can vary. See the [Pricing page](https://www.watermarkgemini.com/pricing) for current terms before starting a video task."
+        "answer": "You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a reward balance capped at 300 Credits. Reward and purchased Credits work across WatermarkGemini. Review the full cost before starting. Video processing costs 100 Credits per started 2 seconds. See the [Pricing page](https://www.watermarkgemini.com/pricing) for current rates before starting."
       },
       {
         "enabled": true,
@@ -247,7 +247,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 4",
         "heading": "See File Requirements and Costs Before Processing",
-        "description": "The current video workflow lists MP4 at 24 fps, up to nine minutes and 100 MB. Google sign-in and a sufficient processing allowance are required. Review your account’s current quote before running a task. Free image allowances do not by themselves establish free video processing. Check the [Pricing](https://www.watermarkgemini.com/pricing) and [Privacy](https://www.watermarkgemini.com/privacy) pages before uploading sensitive material.",
+        "description": "The video workspace accepts MP4 at 24 fps, up to 9 minutes and 100 MB. Google sign-in and sufficient Credits are required. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Review the full cost before starting. Check [Pricing](https://www.watermarkgemini.com/pricing) and [Privacy](https://www.watermarkgemini.com/privacy) before uploading sensitive material.",
         "imagePosition": "left",
         "image": "/uploads/landing-20261121/instagram-watermark-remover/Feature_04_Before_640x347.png",
         "afterImage": "/uploads/landing-20261121/instagram-watermark-remover/Feature_04_After_640x347.png",

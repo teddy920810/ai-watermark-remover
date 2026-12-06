@@ -2,18 +2,18 @@
   "draft": false,
   "slug": "sora-watermark-remover",
   "title": "Sora Watermark Remover for Sora 2 Videos | WatermarkGemini",
-  "description": "Explore Sora watermark remover options for Sora 2 video. Learn about moving logos, source exports and video-quality checks; dedicated cleanup is coming soon.",
-  "eyebrow": "SORA WATERMARK REMOVER · Coming Soon",
+  "description": "Clean visible marks from authorized Sora videos using WatermarkGemini. Upload a supported MP4, review the Credits cost, and inspect the result.",
+  "eyebrow": "SORA WATERMARK REMOVER",
   "heading": "Sora Watermark Remover for Sora 2 Videos",
-  "intro": "Looking to remove a visible Sora or Sora 2 watermark from your own video? The mark can change position across a clip, so a single clean frame is not enough. WatermarkGemini is preparing a dedicated Sora video watermark remover. This page explains the intended workflow, common pitfalls and what to verify before processing becomes available.\n\nIllustrative scenarios only. The dedicated video workflow is Coming Soon; these are not tested WatermarkGemini outputs.",
+  "intro": "Remove a visible Sora logo or text overlay from a video you own or may edit using the video watermark workspace. Upload an MP4 at 24 fps, up to 9 minutes and 100 MB, choose automatic detection or a fixed area, and review the Credits cost before starting. Moving-watermark tracking and invisible provenance removal are not supported. Example comparisons are illustrative, not tested WatermarkGemini outputs.",
   "benefits": [
     "Sora and Sora 2 Video Focus",
-    "Moving Watermarks Need Timeline Review",
-    "Dedicated Tool Coming Soon"
+    "Automatic or Fixed-Area Selection",
+    "Credits Work Site-Wide"
   ],
   "process": {
     "eyebrow": "How it works",
-    "heading": "How to Prepare for Sora Video Watermark Removal",
+    "heading": "How to Remove a Visible Sora Video Watermark",
     "intro": "Use the actual source file, check your rights and review the processing cost or availability before starting.",
     "steps": [
       {
@@ -21,21 +21,21 @@
         "title": "Keep Your Original Sora Video",
         "description": "Save the source Sora or Sora 2 export you are authorized to modify. Watch the full clip and note all visible watermark positions and scene changes.",
         "image": "/uploads/landing-20261114/sora-watermark-remover/Steps_Concept/step-01-concept.webp",
-        "imageAlt": "Keep Your Original Sora Video"
+        "imageAlt": "Keep Your Original Sora Video — illustrative workflow."
       },
       {
         "number": "02",
-        "title": "Check Availability Before Processing",
-        "description": "The dedicated Sora 2 cleanup feature is not yet verified live. Check the workspace for a clearly supported video operation, output format and credit quote before attempting a task.",
+        "title": "Upload and Review the Credits Cost",
+        "description": "Upload an authorized MP4 at 24 fps, up to 9 minutes and 100 MB. Sign in, choose automatic detection or a fixed area that stays in place throughout the clip, and review the full cost before processing.",
         "image": "/uploads/landing-20261114/sora-watermark-remover/Steps_Concept/step-02-concept.webp",
-        "imageAlt": "Check Availability Before Processing"
+        "imageAlt": "Upload and Review the Credits Cost — illustrative workflow."
       },
       {
         "number": "03",
-        "title": "Review the Entire Export Once Available",
-        "description": "When the supported workflow launches, inspect normal playback and paused frames for logo remnants, flicker, repeated texture, crop changes and audio sync before downloading.",
+        "title": "Inspect the Complete Result",
+        "description": "Review normal playback and paused frames for remaining marks, flicker, softened details and audio sync before downloading. Keep the original file.",
         "image": "/uploads/landing-20261114/sora-watermark-remover/Steps_Concept/step-03-concept.webp",
-        "imageAlt": "Review the Entire Export Once Available"
+        "imageAlt": "Inspect the Complete Result — illustrative workflow."
       }
     ]
   },
@@ -47,27 +47,27 @@
       {
         "enabled": true,
         "question": "How can I remove a Sora watermark from a video?",
-        "answer": "Start with a clean source export or editable project whenever you have it. If a watermark is baked into a video you own, use a tool that explicitly handles moving marks across frames, then inspect the complete exported clip. WatermarkGemini’s dedicated Sora video workflow is currently Coming Soon."
+        "answer": "Use a clean source export when available. For a visible mark baked into a video you own or may edit, upload a supported MP4 to the video watermark workspace. Choose automatic detection or a fixed area, review the Credits cost, and inspect the full exported clip."
       },
       {
         "enabled": true,
         "question": "Does the Sora watermark remover support Sora 2?",
-        "answer": "Sora 2 is a target use case for this planned page, including visible marks that change position. The WatermarkGemini Sora-specific video processing and export formats have not been verified live, so the page must not claim active Sora 2 removal until tested."
+        "answer": "Yes, eligible Sora 2 MP4 files can use the video watermark workspace. It accepts MP4 at 24 fps, up to 9 minutes and 100 MB. Review visible-mark cleanup across the full clip; a fixed selection does not track a moving logo."
       },
       {
         "enabled": true,
         "question": "Is there a free Sora watermark remover online?",
-        "answer": "Some third-party services offer free previews or signup credits, but export limits vary. WatermarkGemini’s dedicated Sora processing is not confirmed available yet. Do not assume video tasks use the limited free-image allowance; review the actual video credit price after launch."
+        "answer": "You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a reward balance capped at 300 Credits. Credits work site-wide. Video processing costs 100 Credits per started 2 seconds. Sign in and review the full cost before starting."
       },
       {
         "enabled": true,
         "question": "How do I remove a moving Sora 2 watermark?",
-        "answer": "A moving mark requires checking its path across the whole clip, not masking a single frame. Inspect motion, cuts and the detail behind the logo, then test a short section using a verified tracker or source-level edit. The planned WatermarkGemini workflow must pass this test before launch claims are used."
+        "answer": "Automatic detection and a fixed-area selection are available, but the workspace does not provide moving-watermark tracking. A fixed selection stays in one position throughout the clip. For a mark that changes position, use the clean source export or a suitable tracking editor."
       },
       {
         "enabled": true,
         "question": "Can a Sora video watermark be removed without cropping?",
-        "answer": "A frame-aware editor may attempt to reconstruct only the marked area, avoiding a crop, but results depend on the scene and method. WatermarkGemini has not verified a Sora-specific no-crop export yet. A clean original is preferable when available."
+        "answer": "The video workspace targets the marked area without cropping the whole frame. Repair can introduce softness or flicker, so inspect the full clip and keep the original export."
       },
       {
         "enabled": true,
@@ -77,12 +77,12 @@
       {
         "enabled": true,
         "question": "Can I upload a Sora video link instead of a file?",
-        "answer": "The current WatermarkGemini page does not verify a Sora-link import feature. Keep your authorized source file and only use a link workflow if the published interface explicitly supports it. Do not infer URL support from other tools."
+        "answer": "Upload a video file from your device. Sora URL import is not supported. Use an authorized MP4 at 24 fps, up to 9 minutes and 100 MB."
       },
       {
         "enabled": true,
         "question": "Can I remove a Sora watermark on iPhone or Android?",
-        "answer": "Online video editors can sometimes run on mobile, but WatermarkGemini has not published verified Sora processing compatibility for either platform. For now, review the supported browser, clip limits and actual availability rather than assuming the shared upload control can complete the job."
+        "answer": "Open the browser-based video workspace on your phone and choose an authorized MP4. Review the file compatibility check and full Credits cost before processing. Download handling varies by browser; inspect playback and sound after saving."
       },
       {
         "enabled": true,
@@ -92,7 +92,7 @@
       {
         "enabled": true,
         "question": "How long can a Sora video be for watermark removal?",
-        "answer": "The shared uploader currently lists a general MP4 limit, but that does not certify the dedicated Sora remover’s maximum length or tracking behavior. Confirm the actual supported duration, file size and output limits when the feature launches."
+        "answer": "The video workspace accepts MP4 at 24 fps, up to 9 minutes and 100 MB. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Sign in and review the full cost before starting."
       },
       {
         "enabled": true,
@@ -108,13 +108,13 @@
   "features": {
     "eyebrow": "Why choose WatermarkGemini",
     "heading": "What to Check Before Using This Watermark Remover",
-    "intro": "A convincing preview is not enough for a video workflow. These four points explain the intended use, the visible-mark problem, the quality checks and which capabilities still need verification.",
+    "intro": "Review the file requirements, the marked area, the Credits cost and the complete result before using an edited video.",
     "items": [
       {
         "enabled": true,
         "eyebrow": "FEATURE 1",
         "heading": "Plan for Sora 2 Watermarks That Change Position",
-        "description": "Unlike a fixed corner logo on a photo, a Sora video mark can shift across time. A reliable workflow must inspect the watermark path through the entire authorized clip, including cuts and camera motion. The dedicated WatermarkGemini Sora video processor is not confirmed available yet; this is the quality standard to test at launch.",
+        "description": "Use the video watermark workspace for visible Sora marks in videos you own or may edit. Automatic detection or a fixed-area selection can target the overlay. Inspect motion and scene changes; the fixed area does not follow a moving mark. This workflow does not remove invisible SynthID or Content Credentials.",
         "image": "/uploads/landing-20261114/sora-watermark-remover/Feature_1076x872/feature-01-before.webp",
         "imageAlt": "Cinematic market scene storyboard at three timestamps with logo markers in different positions; label illustrative.",
         "imagePosition": "left",
@@ -124,7 +124,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 2",
         "heading": "Keep the Original Video Framing Where Possible",
-        "description": "Cropping a watermark may cut a face, caption or carefully composed scene. A future frame-aware repair workflow should preserve the intended 16:9 or vertical frame when the background allows it. Today, choose a clean original export or a source-level edit before attempting a lossy crop.",
+        "description": "Target a small visible mark without cropping the full video frame. Review the repaired area throughout the clip for softness or flicker. Keep the clean original export when available; a fixed-area selection does not follow a moving mark.",
         "image": "/uploads/landing-20261114/sora-watermark-remover/Feature_1076x872/feature-02-before.webp",
         "imageAlt": "Raincoat portrait with safe-area crop versus full-frame visual; demonstration only.",
         "imagePosition": "right",
@@ -134,7 +134,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 3",
         "heading": "Inspect Motion, Texture and Audio After Cleanup",
-        "description": "A clean still can hide blur, flicker and repeated patterns during playback. Before approving any Sora video watermark remover, test a short, difficult segment at the source frame rate and check audio, movement, compression and complex textures. WatermarkGemini will publish supported export details once the feature is verified.",
+        "description": "A clean still can hide blur, flicker and repeated patterns during playback. Review the entire processed clip at its source frame rate, checking sound, movement, compression and complex textures. Compare the MP4 with your original before downloading or sharing.",
         "image": "/uploads/landing-20261114/sora-watermark-remover/Feature_1076x872/feature-03-before.webp",
         "imageAlt": "Night-city motion-contact sheet with 0s, 3s, 6s frames; visible test overlay; no fake UI.",
         "imagePosition": "left",
@@ -143,10 +143,10 @@
       {
         "enabled": true,
         "eyebrow": "FEATURE 4",
-        "heading": "Understand Availability, Rights and Processing Costs",
-        "description": "The dedicated Sora video workflow on this page is marked Coming Soon. A shared uploader listing MP4 does not prove a Sora-specific tracking feature has launched. Check the current tool availability, permitted inputs and quoted credits before you submit a clip, and process only video you own or have permission to edit.",
+        "heading": "Review Formats and Credits Before Processing",
+        "description": "The video workspace accepts MP4 at 24 fps, up to 9 minutes and 100 MB. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Sign in and review the full cost before starting. Keep the original file and any required attribution or AI-content disclosures, then review the full result before use.",
         "image": "/uploads/landing-20261114/sora-watermark-remover/Feature_1076x872/feature-04-before.webp",
-        "imageAlt": "Illustrative laptop feature-status scene, clean screen with Coming Soon label, not a real workspace screenshot.",
+        "imageAlt": "Illustrative editing scene for reviewing Sora video cleanup requirements.",
         "imagePosition": "right",
         "afterImage": "/uploads/landing-20261114/sora-watermark-remover/Feature_1076x872/feature-04-after.webp"
       }
@@ -157,22 +157,25 @@
       "id": "preview-1",
       "label": "Cinematic Portrait",
       "image": "/uploads/landing-20261114/sora-watermark-remover/Hero_1280x694/hero-01-before.webp",
-      "imageAlt": "Original cinematic portrait with a visible sample mark → matching authorized cleanup view; Explain how movement and reflections make a mark difficult; demonstration only.",
-      "afterImage": "/uploads/landing-20261114/sora-watermark-remover/Hero_1280x694/hero-01-after.webp"
+      "imageAlt": "Illustrative cinematic portrait video frame with a visible sample mark.",
+      "afterImage": "/uploads/landing-20261114/sora-watermark-remover/Hero_1280x694/hero-01-after.webp",
+      "afterImageAlt": "Illustrative cinematic portrait cleanup comparison, not a tested WatermarkGemini result."
     },
     {
       "id": "preview-2",
       "label": "Action Sequence",
       "image": "/uploads/landing-20261114/sora-watermark-remover/Hero_1280x694/hero-02-before.webp",
-      "imageAlt": "Original action sequence with a visible sample mark → matching authorized cleanup view; Explain why tracking through motion matters rather than comparing only one frame.",
-      "afterImage": "/uploads/landing-20261114/sora-watermark-remover/Hero_1280x694/hero-02-after.webp"
+      "imageAlt": "Illustrative action sequence video frame with a visible sample mark.",
+      "afterImage": "/uploads/landing-20261114/sora-watermark-remover/Hero_1280x694/hero-02-after.webp",
+      "afterImageAlt": "Illustrative action sequence cleanup comparison, not a tested WatermarkGemini result."
     },
     {
       "id": "preview-3",
       "label": "Animated Storyboard",
       "image": "/uploads/landing-20261114/sora-watermark-remover/Hero_1280x694/hero-03-before.webp",
-      "imageAlt": "Original animated storyboard with a visible sample mark → matching authorized cleanup view; Show the need to inspect linework, character outlines and cut transitions.",
-      "afterImage": "/uploads/landing-20261114/sora-watermark-remover/Hero_1280x694/hero-03-after.webp"
+      "imageAlt": "Illustrative animated storyboard video frame with a visible sample mark.",
+      "afterImage": "/uploads/landing-20261114/sora-watermark-remover/Hero_1280x694/hero-03-after.webp",
+      "afterImageAlt": "Illustrative animated storyboard cleanup comparison, not a tested WatermarkGemini result."
     }
   ],
   "relatedTools": {
@@ -257,10 +260,11 @@
   },
   "cta": {
     "eyebrow": "Ready when you are",
-    "heading": "Review the Upcoming Sora Watermark Remover",
-    "description": "Keep the original media you own, review the visible mark and check this page for a verified dedicated video workflow. Supported formats, processing costs and download details will be confirmed when the feature is released.",
-    "buttonLabel": "Check Availability",
+    "heading": "Clean a Visible Sora Video Watermark",
+    "description": "Choose a video you own or may edit. Check the MP4 requirements, review the Credits cost, and inspect the full result before downloading.",
+    "buttonLabel": "Upload video",
     "buttonHref": "#tool"
   },
-  "toolNote": "Dedicated feature coming soon; general upload format text must not imply support."
+  "toolNote": "MP4 at 24 fps, up to 9 minutes and 100 MB. Credits work site-wide. Review the full cost before starting. Illustrative examples; results vary.",
+  "toolKind": "video-watermark-remover"
 }

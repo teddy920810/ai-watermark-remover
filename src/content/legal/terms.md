@@ -14,7 +14,7 @@ By using WatermarkGemini, you agree to these terms. Our [Privacy Policy](/privac
 
 WatermarkGemini provides tools for editing supported images and MP4 videos. Available operations include image watermark removal, PRO processing, eligible image refinement, video watermark removal, background removal and object removal. Availability depends on the selected tool and current service configuration.
 
-Follow the file requirements and output information shown in the tool. A guide, tool name or "Coming Soon" page does not mean that processing is available. Dedicated PDF processing, batch processing and moving-watermark tracking are not currently supported.
+Follow the file requirements and output information shown in the tool. A guide or tool name does not expand the file formats or processing capabilities listed in the workspace. Dedicated PDF processing, batch processing and moving-watermark tracking are not currently supported.
 
 For video fixed-area processing, the selected area applies to the entire video. It is intended for a watermark that stays in one place; it does not follow a moving watermark.
 
@@ -36,7 +36,7 @@ In the watermark workspaces, uploading, compatibility checks and quoting may con
 
 ## Credits and rewards
 
-Your account has one Credits balance for all six processing operations: standard image watermark removal, PRO processing, brush refinement, background removal, object removal and video watermark removal. Reward Credits are used first, followed by eligible administrator-granted and purchased Credits. Each source is recorded separately for payment, refund and task recovery.
+Your account has one Credits balance for use across WatermarkGemini, including standard image watermark removal, PRO processing, brush refinement, background removal, object removal and video watermark removal. Reward Credits are used first, followed by eligible administrator-granted and purchased Credits. Each source is recorded separately for payment, refund and task recovery.
 
 Accounts receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, subject to a reward balance cap of 300 Credits, including reward Credits reserved for unfinished tasks. The amount available at check-in is shown in your account. Free local tools work without signing in and do not spend Credits.
 
@@ -44,7 +44,7 @@ Each new processing task, including a refinement or a separately requested attem
 
 ## Purchased Credits and refunds
 
-The [Pricing page](/pricing) shows the current packages and purchase availability. Purchased Credits share the same account balance and cover all six processing operations. Reward Credits are used first. Review the quoted amount before starting; accepted tasks keep their original reservation rather than being repriced on a retry.
+The [Pricing page](/pricing) shows the current packages and purchase availability. Purchased Credits share the same account balance and cover image and video processing site-wide. Reward Credits are used first. Review the quoted amount before starting; accepted tasks keep their original reservation rather than being repriced on a retry.
 
 - Standard image watermark removal: 100 Credits per image.
 - PRO watermark removal: 300 Credits per image.

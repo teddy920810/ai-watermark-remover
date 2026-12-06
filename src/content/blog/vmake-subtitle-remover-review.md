@@ -121,7 +121,7 @@ WatermarkGemini video upload entry and published compatibility limits.
 Published fixed-area preview. This screen is signed out and does not show a completed job.  
 [https://www.watermarkgemini.com/uploads/best-ai-watermark-remover/image5.png](https://www.watermarkgemini.com/uploads/best-ai-watermark-remover/image5.png)
 
-1.  Sign in as required and review the operation's cost. Video uses separately allocated processing credits; standard image free uses are not interchangeable with them.
+1.  Sign in as required and review the operation's cost. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Review the full cost before starting.
 2.  Start through the processing button displaying the current cost. Choosing a file and obtaining a quote do not complete the job. If no eligible allowance is available, stop and use another route.
 3.  When a result returns, review caption transitions, movement, and sound. Download the acceptable MP4 to the location selected by your browser and reopen it locally.
 

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { homepageSchema } from './homepage';
 import { parse } from 'yaml';
 import sharp from 'sharp';
+import { creditPolicy } from '../credits/credit-policy';
 
 const homepage = JSON.parse(
   readFileSync(new URL('../../content/homepage/home.json', import.meta.url), 'utf8'),
@@ -69,11 +70,10 @@ describe('homepage CMS content', () => {
       expect(sample.afterImage).not.toBe(sample.image);
     }
   });
-  it('explains the unified upload formats and separates free image uses from video credits', () => {
+  it('explains the unified upload formats and video workspace', () => {
     const parsed = homepageSchema.parse(homepage);
     const formatAnswer = parsed.faq.items.find(item => item.question.includes('file types'))?.answer ?? '';
     const videoAnswer = parsed.faq.items.find(item => item.question.includes('video watermark'))?.answer ?? '';
-    const priceAnswer = parsed.faq.items.find(item => item.question.includes('free watermark'))?.answer ?? '';
     expect(formatAnswer).toMatch(/JPG.*PNG.*WebP/i);
     expect(formatAnswer).toContain('10 MB');
     expect(formatAnswer).toContain('MP4');
@@ -82,10 +82,25 @@ describe('homepage CMS content', () => {
     expect(videoAnswer).toContain('24 fps');
     expect(videoAnswer).toContain('9 minutes');
     expect(videoAnswer).not.toMatch(/Video tab/);
-    expect(priceAnswer).toMatch(/free.*image/i);
-    expect(priceAnswer).toContain('processing credits');
     expect(parsed.hero.trustItems.join(' ')).toMatch(/image.*video/i);
     expect(parsed.hero.eyebrow).not.toMatch(/100% Free/i);
+  });
+  it('keeps FAQ rewards, shared operations and video rounding aligned with the Credits policy', () => {
+    const faq = homepageSchema.parse(homepage).faq.items;
+    const priceAnswer = faq.find(item => item.question.includes('free watermark'))!.answer;
+    const videoAnswer = faq.find(item => item.question.includes('video watermark'))!.answer;
+    expect(priceAnswer).toContain(`${creditPolicy.rewards.first} Credits on first sign-in`);
+    expect(priceAnswer).toContain(`up to ${creditPolicy.rewards.daily} Credits`);
+    expect(priceAnswer).toContain(`reward balance of ${creditPolicy.rewards.cap} Credits`);
+    expect(priceAnswer).toContain('across WatermarkGemini');
+    expect(priceAnswer).not.toMatch(/six (?:processing )?operations/i);
+    expect(videoAnswer).toContain(`${creditPolicy.videoBlockCredits} Credits per started ${creditPolicy.videoBlockSeconds} seconds`);
+    expect(videoAnswer).toContain('3-second video costs 200 Credits');
+    expect(videoAnswer).toContain('Purchased and reward Credits');
+    expect(priceAnswer).toContain('/pricing');
+    expect(priceAnswer).toContain('cannot be exchanged for cash');
+    expect(priceAnswer + videoAnswer).not.toMatch(/older|legacy|upgraded|administrator|free image uses|purchased image credits|unlimited/i);
+    expect(JSON.stringify(homepage).replace('Free image uses · Online · Private', '').replace('Free image uses available', '')).not.toMatch(/older accounts|free image uses|processing credits/i);
   });
   it('preserves editable comparison treatments for the new blueprint illustrations', () => {
     const customized=structuredClone(homepage);

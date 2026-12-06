@@ -6,7 +6,7 @@
   "description": "Remove text from video online using AI-assisted cleanup. Test fixed captions, old prices and timestamps in authorized MP4s; review cost and quality before export.",
   "eyebrow": "AI VIDEO TEXT REMOVER",
   "heading": "Remove Text from Video Online with AI",
-  "intro": "A saved video can become hard to reuse when an old price, a burned-in caption, a timestamp, or a campaign message is baked into the frames. WatermarkGemini lets you test AI-assisted cleanup for visible text that stays in one fixed screen area. Keep your original framing, review the credit cost, and check the repaired video before downloading. If the text is still an editable layer or a separate subtitle track, remove that layer first instead of reconstructing pixels.\n\nIllustrative use cases only, not actual tested product results; replace with rights-cleared real outputs when tested. For full-motion examples, show matching video frames, not a claim of perfect clip-wide recovery.",
+  "intro": "A saved video can become hard to reuse when an old price, a burned-in caption, a timestamp, or a campaign message is baked into the frames. WatermarkGemini lets you test AI-assisted cleanup for visible text that stays in one fixed screen area. Keep your original framing, review the credit cost, and check the repaired video before downloading. If the text is still an editable layer or a separate subtitle track, remove that layer first instead of reconstructing pixels.\n\nComparisons are illustrative, not recorded product results. Cleanup is intended for text that stays in a fixed area.",
   "benefits": [
     "Clean fixed text overlays without an obvious crop",
     "Refresh old promo text, lower thirds and timestamps",
@@ -28,7 +28,7 @@
       {
         "number": "02",
         "title": "Mark the Fixed Text Area and Confirm Credits",
-        "description": "Sign in with Google. Try automatic visible-mark detection or place a small fixed box over a text region that does not move around the frame. Check the processing cost and administrator-allocated video balance before starting.",
+        "description": "Sign in with Google. Try automatic detection or select a small fixed area around text that stays in place. Review your Credits balance and the full processing cost before starting.",
         "image": "/uploads/landing-new-20261114/remove-text-from-video/feature-04.webp",
         "imageAlt": "Illustrative remove text from video use case 4: online text cleanup with clear limits, showing one matched scene without cropping or missing subjects."
       },
@@ -109,7 +109,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 4",
         "heading": "Online Text Cleanup with Clear Limits",
-        "description": "Choose a local MP4, use the video workspace, sign in and review its quoted cost. Current input requires MP4 at 24 fps, up to 9 minutes and 100 MB; no video trial is promised from free image uses. You can try fixed-area or automatic watermark detection, not a guaranteed dedicated OCR/subtitle-tracking mode. Uploaded media and returned files use temporary private storage scheduled to expire after about 24 hours.",
+        "description": "Choose a local MP4 at 24 fps, up to 9 minutes and 100 MB. Sign in and review the full quote. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Review the full cost before starting. Automatic detection or fixed-area cleanup is available; OCR and moving-caption tracking are not provided. Files and results use temporary private storage and are scheduled to expire after about 24 hours.",
         "image": "/uploads/landing-20261121/remove-text-from-video/Feature_04_Before_640x347.png",
         "imageAlt": "Illustrative before view of a laptop preview of a coast video with a Travel Diary caption.",
         "imagePosition": "right",
@@ -211,7 +211,7 @@
       {
         "enabled": true,
         "question": "Can I remove text from video online for free?",
-        "answer": "The online tool offers a browser workflow, but video processing is not covered by WatermarkGemini’s free image uses. Video jobs require processing credits allocated by an administrator. Review the exact quote and balance before running the task."
+        "answer": "Try with gifted Credits, or use purchased Credits. Both work with video text cleanup. Processing costs 100 Credits per started 2 seconds. Review the full quote and available balance before starting."
       },
       {
         "enabled": true,
@@ -226,7 +226,7 @@
       {
         "enabled": true,
         "question": "Can I remove subtitles from an MP4 video?",
-        "answer": "If subtitle text is permanently embedded and stays in a stable screen band, you may test the fixed-area video cleanup. The site’s separate subtitle-removal page has been marked as planned, so do not assume full automatic caption tracking is supported."
+        "answer": "If subtitle text is permanently embedded and stays in a stable screen band, you may test the fixed-area video cleanup. Use the existing video workspace and review the full clip; automatic caption tracking is not supported."
       },
       {
         "enabled": true,

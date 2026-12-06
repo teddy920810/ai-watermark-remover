@@ -136,7 +136,7 @@ To judge a crop, preview the resulting frame at the final destination's aspect r
 | --- | --- | --- | --- |
 | Use the clean Bandicam 2027 original | Free edit export is marked, original exists | Free original within the recording limit | Keeps original picture; loses later edits |
 | Activate license and re-export | You have a source recording and need edited output | Bandicam license required | Best path to a native clean edited export |
-| WatermarkGemini video cleanup | Only an authorized watermarked MP4 remains | Allocated processing credits | Full frame retained, but reconstruction may create artifacts |
+| WatermarkGemini video cleanup | Only an authorized watermarked MP4 remains | Site-wide Credits: 100 per started 2 seconds | Full frame retained, but reconstruction may create artifacts |
 | Crop, cover or blur | The mark is near an expendable edge, or output is for a draft | Editor-dependent; often free tools exist | Removes picture area or leaves an obvious patch |
 
 Start with the least destructive choice. If a video is going into a tutorial, client demo or other publication where small UI details matter, don't choose an AI output purely because it looks clean in the thumbnail.
@@ -195,7 +195,7 @@ Its published video workflow supports MP4, not direct AVI or MOV input. Convert 
 
 ## Final Thoughts: Choose the Right Way to Remove Bandicam Watermarks
 
-Recover a clean Bandicam 2027 original or re-export with an activated license whenever possible. If the only surviving authorized MP4 contains a baked-in mark, [WatermarkGemini's video watermark remover](https://www.watermarkgemini.com/video-watermark-remover) offers online cleanup without cropping. Check the processing credits and inspect the result frame by frame before publishing.
+Recover a clean Bandicam 2027 original or re-export with an activated license whenever possible. If the only surviving authorized MP4 contains a baked-in mark, [WatermarkGemini's video watermark remover](https://www.watermarkgemini.com/video-watermark-remover) offers online cleanup without cropping. Check the Credits and inspect the result frame by frame before publishing.
 
 For a tutorial or demonstration, preserving accurate on-screen information matters more than simply hiding the watermark. Keep the original file alongside any repaired version.
 

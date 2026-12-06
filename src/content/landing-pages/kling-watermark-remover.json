@@ -1,15 +1,15 @@
 {
   "draft": false,
   "slug": "kling-watermark-remover",
-  "title": "Kling Watermark Remover for Images & Video Frames",
-  "description": "Explore Kling watermark remover options for authorized still images and video frames. Compare visible-logo cleanup, crop and video limits; dedicated video removal coming soon.",
-  "eyebrow": "KLING WATERMARK REMOVER · Coming Soon",
-  "heading": "Kling Watermark Remover for Kling AI Images and Video Frames",
-  "intro": "Kling AI exports can raise different watermark questions for still images and videos. WatermarkGemini can currently review a permitted JPG, PNG or WebP image or individual exported frame; full Kling video watermark removal is not confirmed and is marked Coming Soon. Check the mark and the original export before editing, and keep any required attribution.\n\nIllustrative scenarios only. The dedicated video workflow is Coming Soon; these are not tested WatermarkGemini outputs.",
+  "title": "Kling Watermark Remover for Images & Videos",
+  "description": "Clean visible Kling marks from authorized images or MP4 videos. Review file requirements, site-wide Credits, and the result before downloading.",
+  "eyebrow": "KLING WATERMARK REMOVER",
+  "heading": "Kling Watermark Remover for Images and Videos",
+  "intro": "Clean a visible mark from a Kling image or video you own or may edit. Choose a JPG, PNG or WebP image up to 10 MB, or an MP4 at 24 fps, up to 9 minutes and 100 MB. Review the Credits cost in the matching workspace and inspect the result before use. A fixed video selection does not track moving marks. Example comparisons are illustrative, not tested WatermarkGemini outputs.",
   "benefits": [
-    "Image and Exported-Frame Focus",
-    "Keep Original Composition",
-    "Full Video Cleanup Not Yet Available"
+    "Image and Video Cleanup",
+    "Keep the Original Composition",
+    "Credits Work Site-Wide"
   ],
   "process": {
     "eyebrow": "How it works",
@@ -18,24 +18,24 @@
     "steps": [
       {
         "number": "01",
-        "title": "Export a Still Frame You May Edit",
-        "description": "Prepare an authorized JPG, PNG or WebP Kling image or single exported video frame up to 10 MB. Do not treat the image route as full-video cleanup.",
+        "title": "Choose an Image or Video You May Edit",
+        "description": "Choose a JPG, PNG or WebP image up to 10 MB, or an MP4 at 24 fps, up to 9 minutes and 100 MB. Keep the original export and check which mark needs cleanup.",
         "image": "/uploads/landing-20261114/kling-watermark-remover/Steps_Concept/step-01-concept.webp",
-        "imageAlt": "Export a Still Frame You May Edit"
+        "imageAlt": "Choose an Image or Video You May Edit — illustrative workflow."
       },
       {
         "number": "02",
-        "title": "Review the Image Operation",
-        "description": "Upload the frame, sign in with Google, inspect the processing charge and run the current supported still-image cleanup.",
+        "title": "Review the Operation and Credits Cost",
+        "description": "The selected file opens the matching image or video workspace. Sign in, review the operation and full Credits cost, then start processing.",
         "image": "/uploads/landing-20261114/kling-watermark-remover/Steps_Concept/step-02-concept.webp",
-        "imageAlt": "Review the Image Operation"
+        "imageAlt": "Review the Operation and Credits Cost — illustrative workflow."
       },
       {
         "number": "03",
         "title": "Check the Result Before Download",
-        "description": "Inspect fine edges, gradients and subject detail in the returned JPG. For an entire Kling video, wait for a verified video-specific workflow.",
+        "description": "Inspect image detail or play the complete video to check repaired edges, motion and sound. Download the result only when it meets your needs.",
         "image": "/uploads/landing-20261114/kling-watermark-remover/Steps_Concept/step-03-concept.webp",
-        "imageAlt": "Check the Result Before Download"
+        "imageAlt": "Check the Result Before Download — illustrative workflow."
       }
     ]
   },
@@ -52,12 +52,12 @@
       {
         "enabled": true,
         "question": "Can I remove a Kling AI watermark from a full video?",
-        "answer": "Not with the current dedicated Kling workflow. It is marked Coming Soon, and still-image cleanup does not remove a mark across every frame of an MP4. Use a verified video editor or obtain an authorized clean export."
+        "answer": "Yes. Use the video workspace for a compatible Kling MP4 with a visible overlay. It accepts MP4 at 24 fps, up to 9 minutes and 100 MB. Automatic detection and a fixed selection are available; moving-watermark tracking is not supported. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Sign in and review the full cost before starting."
       },
       {
         "enabled": true,
         "question": "Is there a free Kling watermark remover?",
-        "answer": "The current standard image route may use limited free image allowances after sign-in, depending on balance. A dedicated Kling video removal feature and any video pricing are not verified. Review the workspace before processing."
+        "answer": "You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a maximum reward balance of 300 Credits. Reward and purchased Credits share one balance across WatermarkGemini. Video watermark removal costs 100 Credits per started 2 seconds. Sign in and review the full cost before starting. See /pricing for rates and packages. Purchased Credits cannot be exchanged for cash."
       },
       {
         "enabled": true,
@@ -77,7 +77,7 @@
       {
         "enabled": true,
         "question": "What Kling file formats are supported today?",
-        "answer": "For this page’s current image operation, upload JPG, PNG or WebP no larger than 10 MB. It returns a JPG image. Full Kling MP4 watermark processing is not verified, even though a general site uploader may mention MP4."
+        "answer": "Images: JPG, PNG or WebP up to 10 MB, with JPG output for watermark removal. Videos: MP4 at 24 fps, up to 9 minutes and 100 MB, with MP4 output. Review the file check and Credits quote before processing."
       },
       {
         "enabled": true,
@@ -109,22 +109,25 @@
       "id": "preview-1",
       "label": "Kling Portrait Frame",
       "image": "/uploads/landing-20261114/kling-watermark-remover/Hero_1280x694/hero-01-before.webp",
-      "imageAlt": "Original kling portrait frame with a visible sample mark → matching authorized cleanup view; Inspect skin, steam and motion blur as still-image detail.",
-      "afterImage": "/uploads/landing-20261114/kling-watermark-remover/Hero_1280x694/hero-01-after.webp"
+      "imageAlt": "Illustrative kling portrait frame comparison with a visible sample mark.",
+      "afterImage": "/uploads/landing-20261114/kling-watermark-remover/Hero_1280x694/hero-01-after.webp",
+      "afterImageAlt": "Illustrative kling portrait frame cleanup comparison, not a tested WatermarkGemini result."
     },
     {
       "id": "preview-2",
       "label": "Science Fiction Still",
       "image": "/uploads/landing-20261114/kling-watermark-remover/Hero_1280x694/hero-02-before.webp",
-      "imageAlt": "Original science fiction still with a visible sample mark → matching authorized cleanup view; Show difficult gradients and reflections.",
-      "afterImage": "/uploads/landing-20261114/kling-watermark-remover/Hero_1280x694/hero-02-after.webp"
+      "imageAlt": "Illustrative science fiction still comparison with a visible sample mark.",
+      "afterImage": "/uploads/landing-20261114/kling-watermark-remover/Hero_1280x694/hero-02-after.webp",
+      "afterImageAlt": "Illustrative science fiction still cleanup comparison, not a tested WatermarkGemini result."
     },
     {
       "id": "preview-3",
       "label": "Fantasy Artwork",
       "image": "/uploads/landing-20261114/kling-watermark-remover/Hero_1280x694/hero-03-before.webp",
-      "imageAlt": "Original fantasy artwork with a visible sample mark → matching authorized cleanup view; Inspect textures while maintaining full frame.",
-      "afterImage": "/uploads/landing-20261114/kling-watermark-remover/Hero_1280x694/hero-03-after.webp"
+      "imageAlt": "Illustrative fantasy artwork comparison with a visible sample mark.",
+      "afterImage": "/uploads/landing-20261114/kling-watermark-remover/Hero_1280x694/hero-03-after.webp",
+      "afterImageAlt": "Illustrative fantasy artwork cleanup comparison, not a tested WatermarkGemini result."
     }
   ],
   "relatedTools": {
@@ -207,19 +210,19 @@
       }
     ]
   },
-  "toolNote": "Dedicated feature coming soon; general upload format text must not imply support.",
+  "toolNote": "Images up to 10 MB. Video: MP4 at 24 fps, up to 9 minutes and 100 MB. Credits work site-wide; review the full cost first.",
   "features": {
     "eyebrow": "Why choose WatermarkGemini",
     "heading": "What to Check Before Using This Watermark Remover",
-    "intro": "A convincing preview is not enough for a video workflow. These four points explain the intended use, the visible-mark problem, the quality checks and which capabilities still need verification.",
+    "intro": "Review the file requirements, the marked area, the Credits cost and the complete result before using an edited video.",
     "items": [
       {
         "enabled": true,
         "eyebrow": "FEATURE 1",
         "heading": "Check the Visible Kling Mark on Your Actual Export",
-        "description": "Kling produces images and videos through different workflows, and the mark or availability of a clean export can vary. Inspect the file you are allowed to edit before uploading. WatermarkGemini’s current page can help with an authorized still image, not a complete moving-video export.",
+        "description": "Inspect the visible mark on the Kling image or video you may edit before uploading. WatermarkGemini opens the matching workspace for the file. For video, review the full clip because the mark may change position between shots.",
         "image": "/uploads/landing-20261114/kling-watermark-remover/Feature_1076x872/feature-01-before.webp",
-        "imageAlt": "Kitchen portrait frame and enlarged sample mark; annotate example not official Kling output.",
+        "imageAlt": "Illustrative kitchen portrait frame with an enlarged sample mark.",
         "imagePosition": "left",
         "afterImage": "/uploads/landing-20261114/kling-watermark-remover/Feature_1076x872/feature-01-after.webp"
       },
@@ -246,10 +249,10 @@
       {
         "enabled": true,
         "eyebrow": "FEATURE 4",
-        "heading": "Prepare for Kling Video Processing Separately",
-        "description": "Kling video watermark queries imply moving clips and temporal review, but WatermarkGemini’s dedicated Kling video feature is not verified live. When it launches, test full clip playback, audio, output resolution and the watermark path. Today, use only the supported still-image operation and check the cost before running it.",
+        "heading": "Review the Full Kling Video",
+        "description": "Upload a compatible MP4 at 24 fps, up to 9 minutes and 100 MB and choose automatic detection or a fixed area. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Sign in and review the full cost before starting. Inspect the complete result for remaining marks, flicker and audio changes; moving-watermark tracking is not supported.",
         "image": "/uploads/landing-20261114/kling-watermark-remover/Feature_1076x872/feature-04-before.webp",
-        "imageAlt": "Actual image-upload interface showing a permitted still; separate Coming Soon status, not a fake video timeline.",
+        "imageAlt": "Illustrative editing scene for reviewing an authorized Kling image or video.",
         "imagePosition": "right",
         "afterImage": "/uploads/landing-20261114/kling-watermark-remover/Feature_1076x872/feature-04-after.webp"
       }
@@ -257,9 +260,10 @@
   },
   "cta": {
     "eyebrow": "Ready when you are",
-    "heading": "Clean a Kling Still Image or Review Video Availability",
-    "description": "Keep the original media you own, review the visible mark and check this page for a verified dedicated video workflow. Supported formats, processing costs and download details will be confirmed when the feature is released.",
-    "buttonLabel": "Check Availability",
+    "heading": "Clean a Kling Image or Video",
+    "description": "Choose a file you own or may edit, review the Credits cost in the matching workspace, and inspect the result before downloading.",
+    "buttonLabel": "Upload file",
     "buttonHref": "#tool"
-  }
+  },
+  "toolKind": "video-watermark-remover"
 }

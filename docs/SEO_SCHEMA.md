@@ -14,7 +14,7 @@
 | --- | --- |
 | 首页 | Organization、WebSite、WebPage，加可见 FAQ 对应的 FAQPage；无面包屑 |
 | 可用工具 | WebPage 的 about 引用实际 `/app`，Home → 当前工具；FAQPage 从可见问答生成 |
-| 指南或替代流程工具 | WebPage 与面包屑，不关联应用；名单见 `route-policy.mjs` 的 `guideOnlyLandingSlugs`。上线专用操作时与页面能力说明一起复核 |
+| 指南或替代流程工具 | 直接 PDF 与批量处理指南使用 WebPage 和面包屑，不关联应用；名单见 `route-policy.mjs` 的 `guideOnlyLandingSlugs`。复用既有操作的页面按实际入口归类 |
 | 文章 | Article、Home → Guides → 原文章 H1。优先使用现有封面，否则使用现有正文首张 `/uploads/` 图片；缺失资源不作为代表图 |
 | Blog 首页/分页 | CollectionPage、当前页 ItemList、Home → Guides → Page n。ItemList 只列当前可见切片，排除草稿 |
 | 定价 | WebPage 的 about 与 Offer 的 itemOffered 引用实际 `/app`，Home → Pricing。Offer 仅在请求中的支付目录为 live 且启用时输出，名称、金额、币种与可见购买组件来自同一个 public catalog |
@@ -26,7 +26,7 @@
 
 软件应用声明修复仅调整 JSON-LD 及其引用，不迁移 CMS 字段或独立内容基线，不改标题、正文、FAQ、图片、alt、上传入口或工具可用性。
 
-Facebook 落地页使用既有通用 `video-watermark` 操作，内容的 `toolKind` 为 `video-watermark-remover`，不属于尚未开放专用能力的指南页。页面状态、说明和 CTA 与现有视频工作区一致；不新增 Facebook 专用处理链，不承诺 Facebook URL 导入或移动水印跟踪。其他指南页分类仍由 `guideOnlyLandingSlugs` 明确维护。
+Facebook、Instagram、CapCut、Kling、Sora、Veo 和字幕清理落地页使用既有通用 `video-watermark` 操作，内容的 `toolKind` 为 `video-watermark-remover`。页面状态、说明、CTA 和结构化数据与现有视频工作区一致；不新增平台专用处理链，不承诺平台 URL 导入或移动水印跟踪。TikTok 页面使用既有免费链接下载入口，保存后的文件清理另进视频工作区。直接 PDF 与批量处理指南继续由 `guideOnlyLandingSlugs` 明确维护。
 
 本次使用既有 `seoTitle`、`coverImage`、`coverAlt`、FAQ、博客设置字段，无新增 CMS 字段或数据版本迁移。文章 H1、slug 和既有图片文件保持。授权变更包含引用、截图、内链和两篇无图文章的封面；移动水印文章的 9 个原有空 alt 直接采用各图现有图注，满足完整内容安全校验，其余 alt 保持。
 

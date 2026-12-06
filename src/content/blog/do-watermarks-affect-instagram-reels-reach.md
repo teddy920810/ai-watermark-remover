@@ -107,7 +107,7 @@ One suitable case is an archived tutorial with an obsolete fixed production labe
 
 1.  Open the linked video-removal page and choose **Open workspace**. Sign in and select the Video workspace with **Video watermark removal** as the operation.
 2.  Prepare one authorized MP4 at 24 fps, no longer than 9 minutes and no larger than 100 MB. Correct unsupported frame rates or rotation metadata in your editor first; the tool does not automatically convert every incompatible file.
-3.  Choose **Upload file** and inspect the compatibility result. File checks use no processing credits. Resolve a rejection before attempting cleanup.
+3.  Choose **Upload file** and inspect the compatibility result. File checks use no Credits. Resolve a rejection before attempting cleanup.
 
 ![Video watermark removal selected with MP4 upload requirements](/uploads/blog-20261114/do-watermarks-affect-instagram-reels-reach/figure-3.jpg)
 
@@ -117,12 +117,12 @@ One suitable case is an archived tutorial with an obsolete fixed production labe
 
 [View the fixed-area selection screenshot](https://www.watermarkgemini.com/uploads/how-to-remove-capcut-watermark/image7.png)
 
-1.  Review the quote and your video-processing allowance. These credits require administrator allocation; free image uses and purchased image credits do not apply. If the balance is insufficient, stop before processing.
+1.  Review the quote and your Credits balance. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Sign in and review the full cost before starting. If the balance is insufficient, stop before processing.
 2.  Select **Remove watermarks** to start only after the quote and selection are acceptable. If the page reloads, return to the same task rather than starting a duplicate.
 
 ![Video selection modes and one-credit processing quote with zero balance](/uploads/blog-20261114/do-watermarks-affect-instagram-reels-reach/figure-4.jpg)
 
-*Review the quote before Remove watermarks. This diagnostic shows a one-credit cost and zero processing credits, so processing has not started. [Image source](https://www.watermarkgemini.com/video-watermark-remover)*
+*Review the quote before Remove watermarks. This diagnostic shows a one-credit cost and zero Credits, so processing has not started. [Image source](https://www.watermarkgemini.com/video-watermark-remover)*
 
 1.  Compare the original and processed video through its full duration. Check flicker, edges, audio, and first/last frames; reject a result that damages the content.
 2.  Download the accepted MP4 to your browser’s chosen download location. Play that saved file locally, then upload it to Instagram. If cleanup fails, preserve the original and recover a source export or use a more controlled editor.

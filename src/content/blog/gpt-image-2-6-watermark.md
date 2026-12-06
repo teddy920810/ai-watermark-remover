@@ -102,7 +102,7 @@ Review the local preview at the mark's location. Note nearby details that must r
 
 *WatermarkGemini image workspace with Standard and PRO choices before processing. This source image shows the entry or preparation state.*
 
-Sign in with Google when required and let the workspace prepare the supported file. Select the available processing mode. Read the displayed cost and allowance unit on the processing control before starting. Standard image uses, purchased image credits, and allocated processing credits have different scopes.
+Sign in with Google when required and let the workspace prepare the supported file. Select the available processing mode. Read the displayed cost and allowance unit on the processing control before starting. Reward and purchased Credits share one balance across WatermarkGemini.
 
 Do not infer a current price or free quota from an old tutorial. If the account cannot cover the displayed operation, use the original source or another authorized editing route. A failed allowance check is not a reason to submit repeated copies of the same image.
 

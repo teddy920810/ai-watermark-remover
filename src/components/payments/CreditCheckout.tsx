@@ -275,7 +275,7 @@ export default function CreditCheckout({ initialCatalog, initialSku, initialRetu
       {catalogError ? <div role="alert"><p>Payment options could not load.</p><button className="button button-ghost" type="button" onClick={loadCatalog}>Retry payment options</button></div> : null}
       {!catalog && !catalogError ? <p role="status">Loading payment options…</p> : null}
       {catalog ? <>
-        {!catalog.enabled ? <p className="payment-notice" role="status">Purchases are not available yet. No payment can be made. Package prices are previews until checkout opens.</p> : null}
+        {!catalog.enabled ? <p className="payment-notice" role="status">Purchases are currently unavailable. No payment can be made. Please try again later.</p> : null}
         {catalog.enabled && catalog.environment === 'sandbox' ? <p className="payment-notice">Sandbox checkout — test accounts only. No real payment.</p> : null}
         <section className="payment-review" aria-labelledby="payment-review-heading">
           <div>
@@ -283,7 +283,7 @@ export default function CreditCheckout({ initialCatalog, initialSku, initialRetu
             {activeAttempt ? <p>Recovering your original purchase. Its accepted order and price remain in effect.</p> : selected ? <p className="selected-plan-name">{selected.name}</p> : null}
             {!busy && !activeAttempt && status !== 'fulfilled' ? <a href={`/pricing?returnTo=${encodeURIComponent(returnTo)}`}>Change plan</a> : null}
             {selected && !activeAttempt ? <p>{selected.credits.toLocaleString('en-US')} {catalog.universalCredits ? 'Credits' : 'image credits'} · <strong>{formatPrice(selected.amountCents, selected.currency)} {selected.currency}</strong> total</p> : null}
-            <p>{catalog.universalCredits ? 'One Credits balance covers standard watermark removal, PRO, brush refinement, video, background removal, and object removal. Your account must finish its upgrade before using the shared balance.' : 'For standard watermark removal, background removal, and object removal. PRO, brush refinement, and video processing use separate administrator credits; package names do not unlock these modes.'}</p>
+            <p>{catalog.universalCredits ? 'Reward and purchased Credits share one balance across WatermarkGemini. Review the cost before each operation.' : 'Review the quoted unit and cost in the workspace before processing.'}</p>
             <p>{catalog.universalCredits ? 'Reward Credits are used first. Failed operations return Credits to their original source.' : 'Free uses are used first. Failed operations return credits or free uses to their original source.'} Credits are added to your signed-in account after payment is confirmed. No automatic renewal.</p>
             <p><a href="/terms">Purchase and refund terms</a></p>
           </div>

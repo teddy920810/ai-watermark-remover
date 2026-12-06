@@ -23,18 +23,20 @@ describe('page identity and visible navigation contracts', () => {
     ]);
   });
   it('does not describe guide-only or unavailable landings as available applications', () => {
-    for (const slug of ['sora-watermark-remover', 'veo-watermark-remover', 'remove-subtitle-from-video', 'pdf-watermark-remover', 'batch-watermark-remover']) {
+    for (const slug of ['pdf-watermark-remover', 'batch-watermark-remover']) {
       expect(buildToolPageSchema({ canonicalOrigin: site.canonicalOrigin, slug, heading: 'Guide', description: 'Description' })).not.toHaveProperty('about');
     }
     expect(buildToolPageSchema({ canonicalOrigin: site.canonicalOrigin, slug: 'future-tool', heading: 'Guide', description: 'Description', statusLabel: 'Unavailable' })).not.toHaveProperty('about');
     expect(buildToolPageSchema({ canonicalOrigin: site.canonicalOrigin, slug: 'facebook-watermark-remover', heading: 'Facebook', description: 'Description' })).toHaveProperty('about.@id', `${site.canonicalOrigin}/app`);
     expect(buildToolPageSchema({ canonicalOrigin: site.canonicalOrigin, slug: 'gemini-watermark-remover', heading: 'Gemini', description: 'Description' })).toHaveProperty('about.@id', `${site.canonicalOrigin}/app`);
     expect(buildToolPageSchema({ canonicalOrigin: site.canonicalOrigin, slug: 'tiktok-watermark-remover', heading: 'TikTok link tool', description: 'Download an eligible link' })).toHaveProperty('about.@id', `${site.canonicalOrigin}/app`);
+    for (const slug of ['sora-watermark-remover', 'veo-watermark-remover', 'remove-subtitle-from-video']) expect(buildToolPageSchema({ canonicalOrigin: site.canonicalOrigin, slug, heading: 'Video cleanup', description: 'Supported MP4 cleanup' })).toHaveProperty('about.@id', `${site.canonicalOrigin}/app`);
   });
   it('only exposes offers from the same live enabled catalog used on the pricing page', () => {
     const packages = [{ name: 'Reviewed package', amountCents: 1250, currency: 'USD' }];
     const schema = buildPricingSchema(site.canonicalOrigin, { enabled: true, environment: 'live', packages });
     expect(schema).toHaveProperty('about.@id', `${site.canonicalOrigin}/app`);
+    expect(schema.description).toContain('site-wide Credits');
     expect(schema.offers).toMatchObject([{ name: 'Reviewed package', price: '12.50', priceCurrency: 'USD', itemOffered: { '@id': `${site.canonicalOrigin}/app` } }]);
     expect(buildPricingSchema(site.canonicalOrigin, { enabled: false, environment: 'live', packages })).not.toHaveProperty('offers');
     expect(buildPricingSchema(site.canonicalOrigin, { enabled: true, environment: 'sandbox', packages })).not.toHaveProperty('offers');

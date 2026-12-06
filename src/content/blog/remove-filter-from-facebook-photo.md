@@ -126,9 +126,9 @@ WatermarkGemini’s Object Remover provides a browser workflow for selecting a v
 1.  Refine the mask with Eraser, Undo or Clear. Check the edges so the selection does not include the subject you want to keep.
 2.  Read the actual quote before starting. Continue only when its stated cost and output are appropriate for your account.
 
-![WatermarkGemini diagnostic mask and a quote of one free image use](/uploads/blog-20261114/remove-filter-from-facebook-photo/figure-3.jpg)
+![WatermarkGemini diagnostic selection and processing preview](/uploads/blog-20261114/remove-filter-from-facebook-photo/figure-3.jpg)
 
-*Actual one-free-use quote from our diagnostic test. The diagonal mask spill on the laptop should be undone before a production edit; this test was not a flawless selection. Photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized and edited. [Image source](https://www.watermarkgemini.com/remove-object) [Photo and license](https://commons.wikimedia.org/wiki/File:Coffee_cup_next_to_laptop_on_wooden_table_in_cozy_indoor_workspace_during_daytime.jpg)*
+*Diagnostic selection from our test. The diagonal mask spill on the laptop should be undone before a production edit; this test was not a flawless selection. Photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized and edited. [Image source](https://www.watermarkgemini.com/remove-object) [Photo and license](https://commons.wikimedia.org/wiki/File:Coffee_cup_next_to_laptop_on_wooden_table_in_cozy_indoor_workspace_during_daytime.jpg)*
 
 1.  Compare the returned image with the original, download the PNG and open it outside the browser to inspect the result.
 
@@ -136,7 +136,7 @@ WatermarkGemini’s Object Remover provides a browser workflow for selecting a v
 
 *WatermarkGemini completed cup removal with Download PNG available. Test photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized source and edited result. One free test, November 14, 2026. [Image source](https://www.watermarkgemini.com/remove-object) [Photo and license](https://commons.wikimedia.org/wiki/File:Coffee_cup_next_to_laptop_on_wooden_table_in_cozy_indoor_workspace_during_daytime.jpg)*
 
-Our single authorized test used a CC BY 2.0 desk photo and one free image use. The cup was removed and a 1920 × 1282 PNG was downloaded. The diagnostic mask included overspill onto the laptop, and full-size inspection showed small bright residuals. The output still needs quality review. That test does not establish filter reversal, face recovery or identical results on other scenes. Use the original instead if a cleanup changes information you need to preserve.
+Our single authorized test used a CC BY 2.0 desk photo. The cup was removed and a 1920 × 1282 PNG was downloaded. The diagnostic mask included overspill onto the laptop, and full-size inspection showed small bright residuals. The output still needs quality review. That test does not establish filter reversal, face recovery or identical results on other scenes. Use the original instead if a cleanup changes information you need to preserve.
 
 ## Frequently asked questions
 

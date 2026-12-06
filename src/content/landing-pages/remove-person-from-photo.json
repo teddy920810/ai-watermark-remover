@@ -109,7 +109,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 4",
         "heading": "Online Photo Cleanup with Clear Usage and Privacy",
-        "description": "The photo object-removal workflow supports JPG/JPEG, PNG, WebP and JFIF up to 10 MB and returns a PNG. WatermarkGemini offers eligible shared free image uses; check the live allowance and any required credits before processing. Uploaded files, masks and results are stored privately and scheduled to expire after about 24 hours. Keep a local copy of the original for later comparisons.",
+        "description": "The object-removal workspace supports JPG/JPEG, PNG, WebP and JFIF up to 10 MB and returns PNG. Reward and purchased Credits share one balance across WatermarkGemini. Review the 10-Credit cost before processing. Files, masks and results are stored privately and scheduled to expire after about 24 hours. Keep the original for comparison.",
         "image": "/uploads/landing-20261121/remove-person-from-photo/Feature_04_Before_640x347.png",
         "imageAlt": "Illustrative before view of a laptop preview with a blue mask over a person on a waterfront path.",
         "imagePosition": "right",
@@ -211,7 +211,7 @@
       {
         "enabled": true,
         "question": "Can I remove a person from a photo online for free?",
-        "answer": "Eligible standard image operations can use the shared free-use balance: one use on first sign-in, daily check-in rewards, and a balance cap as shown in the account. If free uses are exhausted, check the workspace for available credits; purchase checkout may not yet be open."
+        "answer": "You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a maximum reward balance of 300 Credits. Reward and purchased Credits share one balance across WatermarkGemini. Review the full cost before starting. See /pricing for rates and packages. Purchased Credits cannot be exchanged for cash."
       },
       {
         "enabled": true,

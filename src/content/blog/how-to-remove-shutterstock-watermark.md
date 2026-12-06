@@ -84,7 +84,7 @@ Figure 1. WatermarkGemini Shutterstock Watermark Remover landing page (screensho
 ![WatermarkGemini image workspace showing Standard and PRO cleanup quality options](/uploads/how-to-remove-shutterstock-watermark/image7.png)
 
 - Browser workflow: select an image online, sign in with Google to process it, and review the displayed operation cost before starting. No desktop editor is required.
-- Eligible free image uses: standard image cleanup can use a limited free balance; the current homepage describes one initial sign-in use plus daily check-in allowances, capped at three. PRO processing and eligible brush refinement require credits.
+- Site-wide Credits: you receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, capped at a reward balance of 300 Credits. Reward and purchased Credits share one balance across WatermarkGemini. Standard image watermark removal costs 100 Credits, PRO costs 300 Credits, and brush refinement costs 100 Credits per operation.
 - Privacy and review: the service describes temporary uploads and scheduled 24-hour deletion; inspect the processed result against the source before using it.
 - Realistic output: dense, repeated marks may cover important detail. AI fills or reconstructs pixels; it cannot guarantee the exact original image underneath.
 
@@ -136,7 +136,7 @@ Adobe reference: [Remove objects in Photoshop (updated August 2026)](https://hel
 
 ![Illustrative scene: Two versions of a landscape photo, a marked preview and a clean image. Not a screenshot of the named software or evidence of a completed product test.](/uploads/how-to-remove-shutterstock-watermark/image1.jpeg)
 
-For permitted image-cleanup tasks, WatermarkGemini currently offers limited free standard-image uses for eligible signed-in accounts. Costs are shown before processing; other modes may require credits. Always check the live tool interface because free allowances and availability can change. If the goal is to publish a Shutterstock image, first secure the appropriate licensed download.
+You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a reward balance capped at 300 Credits. Credits work site-wide. Review the full cost in the workspace before starting. If the goal is to publish a Shutterstock image, first secure the appropriate licensed download.
 
 ## What to Check After AI or Photoshop Watermark Cleanup
 
@@ -165,7 +165,7 @@ There is no reliable quality guarantee. AI inpainting predicts replacement pixel
 
 ### Do I need to sign in to use WatermarkGemini?
 
-You can choose an image and inspect the upload workflow in the browser, but the current standard-image processing flow requires Google sign-in. The interface shows the operation cost before processing, and eligible accounts may have limited free image uses.
+You can choose an image and inspect the upload workflow in the browser, but the current standard-image processing flow requires Google sign-in. The interface shows the operation cost before processing, and reward and purchased Credits work site-wide.
 
 ### Can I crop out the Shutterstock watermark?
 

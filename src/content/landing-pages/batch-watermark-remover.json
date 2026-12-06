@@ -3,7 +3,7 @@
   "slug": "batch-watermark-remover",
   "toolKind": "watermark-remover",
   "title": "Batch Watermark Remover: Current Options | WatermarkGemini",
-  "description": "Need to remove watermarks from multiple images? Batch processing is not available yet. Explore current single-image cleanup, file limits, and costs.",
+  "description": "Clean images one at a time with site-wide Credits. Review current file requirements, processing costs, and how to organize multiple authorized images.",
   "eyebrow": "BATCH WATERMARK REMOVER",
   "heading": "Batch Watermark Remover — Current Availability and Image Options",
   "intro": "Looking to remove watermarks from multiple photos at once? Multi-file batch processing is not currently available in WatermarkGemini. You can work through authorized JPG, PNG, or WebP images one at a time using the current image workspace. Check the cost and result for each file before moving on to the next. Example comparisons are illustrative.",
@@ -50,12 +50,12 @@
       {
         "enabled": true,
         "question": "Can WatermarkGemini remove watermarks from multiple images at once?",
-        "answer": "No. Multi-file batch processing is not currently supported. You can process supported images individually, or choose another tool if you need a verified multi-file queue now. This page does not provide a batch upload, folder-processing, or bulk-download feature."
+        "answer": "WatermarkGemini processes one file at a time. Credits work site-wide, but they do not add multi-file processing. Review the cost of each supported file before starting."
       },
       {
         "enabled": true,
         "question": "Is there a free AI batch watermark remover here?",
-        "answer": "There is no available AI batch watermark removal feature here, free or paid. Current single-image work has its own cost and account allowance. Check the live quote and Pricing page. A free allowance for an individual image does not unlock multi-file processing."
+        "answer": "WatermarkGemini processes one supported file at a time using site-wide Credits. It does not offer batch processing. Review the full quote for each file before starting."
       },
       {
         "enabled": true,

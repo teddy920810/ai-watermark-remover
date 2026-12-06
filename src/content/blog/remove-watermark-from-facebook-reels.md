@@ -93,7 +93,7 @@ Use one MP4 at 24 fps, up to nine minutes and 100 MB under the published workflo
 
 *Fixed-region setup on the publisher’s example clip. The view precedes a quoted job.*
 
-Open the dedicated video workflow and choose the local file. Check several frames before drawing a tight fixed region or choosing automatic detection. Sign in when required and review the displayed processing cost. The video route uses allocated processing credits. The free still-image allowance is separate.
+Open the dedicated video workflow and choose the local file. Check several frames before drawing a tight fixed region or choosing automatic detection. Sign in when required and review the displayed processing cost. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Review the full cost before starting.
 
 ### Review the returned video and save it
 

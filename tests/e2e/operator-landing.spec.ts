@@ -43,7 +43,7 @@ test('operator feature copy and FAQ answers render supplied policy links', async
   const features = page.locator('.landing-features-section');
   await expect(features.getByRole('link', { name: 'Pricing', exact: true })).toHaveAttribute('href', 'https://www.watermarkgemini.com/pricing');
   await expect(features.getByRole('link', { name: 'Privacy', exact: true })).toHaveAttribute('href', 'https://www.watermarkgemini.com/privacy');
-  const pricingFaq = page.locator('.faq-list details').filter({ hasText: 'See the' }).filter({ hasText: 'for current terms before starting a video task' });
+  const pricingFaq = page.locator('.faq-list details').filter({ hasText: 'Is the Instagram watermark remover free?' });
   await pricingFaq.locator('summary').click();
   await expect(pricingFaq.getByRole('link', { name: 'Pricing page' })).toHaveAttribute('href', 'https://www.watermarkgemini.com/pricing');
 

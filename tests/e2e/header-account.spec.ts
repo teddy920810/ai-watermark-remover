@@ -47,6 +47,38 @@ test('unified Credits account rewards depend on reward eligibility rather than t
   expect(checkIns).toBe(1);
 });
 
+test('loading a signed-in balance does not flash obsolete image allowances', async ({ page }) => {
+  await signedIn(page);
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/api/me/benefits', async route => {
+    await pending;
+    await route.fulfill({ json: { walletMode: 'unified', unit: 'credits', credits: 100, cap: 300, dailyReward: 100, dailyRewardAvailable: 100, checkedInToday: false } });
+  });
+  try {
+    await page.goto('/');
+    const header = page.locator('.header-benefits');
+    await expect(header).toContainText('Credits');
+    await expect(header).not.toContainText(/Free uses|Daily check-in \+1$/);
+    await page.getByRole('button', { name: 'Account menu', exact: true }).click();
+    await expect(page.locator('.header-account-panel')).not.toContainText(/Purchased image credits|Loading image credits|Free uses/);
+    await expect(page.getByRole('link', { name: 'Credits & orders', exact: true })).toBeVisible();
+    release();
+    await expect(header).toContainText('100');
+  } finally { release(); }
+});
+
+test('the workspace overview describes site-wide Credits and offers image and video tools', async ({ page }) => {
+  await signedIn(page);
+  await page.route('**/api/v1/me', route => route.fulfill({ json: { walletMode: 'unified', unit: 'credits', credits: 100, admissionEnabled: true } }));
+  await openWorkspace(page, '/app');
+  const overview = page.locator('.unified-overview');
+  await expect(overview).toContainText('Use your gifted and purchased Credits with any Credits-based tool.');
+  await expect(overview).not.toContainText(/older accounts|free image uses|coming soon/i);
+  await expect(overview.getByRole('link', { name: /Image Watermark Remover/ })).toHaveAttribute('href', /operation=image-watermark/);
+  await expect(overview.getByRole('link', { name: /Video Watermark Remover/ })).toHaveAttribute('href', /operation=video-watermark/);
+});
+
 test('the account opens without signing out and supports keyboard, escape, and outside dismissal', async ({ page }) => {
   await signedIn(page);
   let signOutRequests = 0;

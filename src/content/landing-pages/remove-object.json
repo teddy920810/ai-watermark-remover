@@ -124,7 +124,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 4",
         "heading": "Edit Online and Download Your PNG",
-        "description": "The object remover opens a focused photo workspace after upload. Paint, adjust, undo, process, and compare within one browser session; there is no need to assemble layers in a separate desktop app. The page currently specifies common image formats up to 10 MB and a PNG download result. Confirm any eligible free uses or credits in the workspace before processing.",
+        "description": "The object remover opens a focused photo workspace after upload. Paint, adjust, undo, process, and compare within one browser session; there is no need to assemble layers in a separate desktop app. The page currently specifies common image formats up to 10 MB and a PNG download result. Review your Credits balance and the quoted cost in the workspace before processing.",
         "imagePosition": "left",
         "image": "/uploads/landing-20261121/remove-object/Feature_04_Edit_Online_Download_Before_640x347.png",
         "afterImage": "/uploads/landing-20261121/remove-object/Feature_04_Edit_Online_Download_After_640x347.png",
@@ -146,7 +146,7 @@
       {
         "enabled": true,
         "question": "Can I remove an object from an image for free?",
-        "answer": "Eligible accounts may receive limited free image uses. The available allowance and any processing cost are shown in the workspace; free access is not an unlimited editing guarantee."
+        "answer": "You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a maximum reward balance of 300 Credits. Reward and purchased Credits share one balance across WatermarkGemini. Review the full cost before starting. See /pricing for rates and packages. Object removal costs 10 Credits per operation."
       },
       {
         "enabled": true,

@@ -1,41 +1,41 @@
 {
   "draft": false,
   "slug": "tiktok-watermark-remover",
-  "title": "TikTok Watermark Remover for Saved Videos | WatermarkGemini",
-  "description": "Explore TikTok watermark remover options for videos saved to your device. Understand moving logos, usernames, file upload vs link download; video tool coming soon.",
-  "eyebrow": "TIKTOK WATERMARK REMOVER · Coming Soon",
-  "heading": "TikTok Watermark Remover for Saved Videos",
-  "intro": "Already saved one of your own TikTok videos with a moving logo or username? A file-based TikTok watermark remover needs to follow both marks through the entire clip, not only the first frame. WatermarkGemini is preparing this dedicated video workflow; current TikTok video cleanup is labeled Coming Soon. If you still have a watermark-free source export, use it first.\n\nIllustrative scenarios only. The dedicated video workflow is Coming Soon; these are not tested WatermarkGemini outputs.",
+  "title": "TikTok Watermark Remover & Video Downloader | WatermarkGemini",
+  "description": "Paste an authorized TikTok video link to preview and save an available MP4. For a saved file with a visible mark, use the separate video cleanup workspace.",
+  "eyebrow": "TIKTOK VIDEO DOWNLOADER",
+  "heading": "TikTok Watermark Remover and Video Downloader",
+  "intro": "Paste a full TikTok video link to preview and save an available MP4 using the free downloader. For a video already saved on your device, open the video watermark workspace to clean a visible overlay and review the Credits cost before processing. A fixed area does not track a moving logo or username. Edit only your own or authorized footage. Example comparisons are illustrative, not tested WatermarkGemini outputs.",
   "benefits": [
-    "Saved TikTok Video Focus",
-    "Moving Logo and Username",
-    "Video Tool Coming Soon"
+    "Free TikTok Link Downloader",
+    "Preview Before Saving",
+    "Video File Cleanup Available"
   ],
   "process": {
     "eyebrow": "How it works",
-    "heading": "How to Handle a TikTok Watermark on a Saved Video",
-    "intro": "Use the actual source file, check your rights and review the processing cost or availability before starting.",
+    "heading": "How to Download an Authorized TikTok Video",
+    "intro": "Paste a supported full video link, preview the available MP4, and save a clip you are authorized to use.",
     "steps": [
       {
         "number": "01",
-        "title": "Find Your Original TikTok Clip",
-        "description": "Use the clean project or export if you still have it. If only a watermarked saved MP4 exists, retain the source and identify every logo and username position.",
+        "title": "Paste an Authorized TikTok Link",
+        "description": "Paste a full tiktok.com/@user/video/… link for a video you own or may download. Short TikTok links are not supported. Keep the original clean export when available.",
         "image": "/uploads/landing-20261114/tiktok-watermark-remover/Steps_Concept/step-01-concept.webp",
-        "imageAlt": "Find Your Original TikTok Clip"
+        "imageAlt": "Paste an Authorized TikTok Link — illustrative workflow."
       },
       {
         "number": "02",
-        "title": "Confirm the Dedicated Video Tool Is Live",
-        "description": "The TikTok-specific moving-watermark workflow is not yet verified live. Check supported file upload, duration, tracking and cost before processing.",
+        "title": "Preview the Available Video",
+        "description": "Open the free TikTok downloader, review the available MP4 and confirm that it is the clip you intended to save. The link downloader does not use Credits.",
         "image": "/uploads/landing-20261114/tiktok-watermark-remover/Steps_Concept/step-02-concept.webp",
-        "imageAlt": "Confirm the Dedicated Video Tool Is Live"
+        "imageAlt": "Preview the Available Video — illustrative workflow."
       },
       {
         "number": "03",
-        "title": "Review Every Watermark Position Once Available",
-        "description": "Play the complete output, pausing at both watermark locations. Check audio, vertical framing, subtitles and any smear or flicker before using the clip.",
+        "title": "Save and Review Your Clip",
+        "description": "Save the available MP4 and check its picture, sound and permitted use. If you need to edit a visible overlay on a saved file, use the separate video watermark workspace and review its Credits quote.",
         "image": "/uploads/landing-20261114/tiktok-watermark-remover/Steps_Concept/step-03-concept.webp",
-        "imageAlt": "Review Every Watermark Position Once Available"
+        "imageAlt": "Save and Review Your Clip — illustrative workflow."
       }
     ]
   },
@@ -47,12 +47,12 @@
       {
         "enabled": true,
         "question": "How do I remove a TikTok watermark from a saved video?",
-        "answer": "Start with an original clean export of your own clip if available. If you only have a saved watermarked MP4, use a verified video editor capable of handling marks that switch corners. WatermarkGemini’s dedicated saved-file TikTok workflow is Coming Soon."
+        "answer": "Use the clean source export when available. For a supported saved MP4, open the video watermark workspace, review automatic detection or a fixed area, and confirm the Credits cost before processing. A fixed area does not follow marks that change position."
       },
       {
         "enabled": true,
         "question": "Can I remove the TikTok watermark online for free?",
-        "answer": "Some link downloaders offer free clean copies of public videos, while file editors often limit previews or exports. WatermarkGemini’s TikTok video processing and its price are not confirmed live. Limited free-image uses should not be advertised as free video cleanup."
+        "answer": "The TikTok link downloader is free and does not use Credits. It retrieves an available MP4 from a supported full video link. Editing a visible overlay on a saved file is a separate video processing operation. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Sign in and review the full cost before starting."
       },
       {
         "enabled": true,
@@ -62,17 +62,17 @@
       {
         "enabled": true,
         "question": "What is the difference between a TikTok link downloader and a watermark remover?",
-        "answer": "A downloader starts from a TikTok URL and may obtain an available clean copy; a watermark remover edits an MP4 already saved with the overlay. This planned WatermarkGemini page is a file-based workflow, not a verified link-downloading service."
+        "answer": "The free TikTok link downloader retrieves an available MP4 from a supported video URL. The video watermark workspace edits a file already saved on your device and uses Credits. The downloader does not provide moving-logo tracking or AI repair."
       },
       {
         "enabled": true,
         "question": "Can I remove the watermark without cropping the vertical video?",
-        "answer": "A tracked restoration method may preserve the 9:16 frame, whereas cropping both watermark positions can reduce the visible area. WatermarkGemini has not yet published a tested TikTok no-crop export. Use the original clean source when possible."
+        "answer": "Downloading an available source MP4 does not crop its frame. For a saved watermarked file, the video workspace can target a visible area without cropping the whole picture, but a fixed selection does not track moving marks and repair quality varies."
       },
       {
         "enabled": true,
         "question": "Can I remove a TikTok watermark on iPhone or Android?",
-        "answer": "Some browser tools can work on mobile, but support for WatermarkGemini’s upcoming TikTok video process is not yet confirmed. Check actual browser, upload limits, output format and credit requirements at launch instead of assuming a desktop feature works on every phone."
+        "answer": "Open the browser-based TikTok downloader, paste a supported full video link, preview the available MP4 and save it. Mobile download handling varies by browser. For a saved-file cleanup, use the video workspace and review its file check and Credits quote."
       },
       {
         "enabled": true,
@@ -82,17 +82,17 @@
       {
         "enabled": true,
         "question": "Will the edited TikTok video keep the original sound?",
-        "answer": "A verified video workflow should preserve sound and sync, but it must be tested across the exported file. The upcoming TikTok-specific WatermarkGemini operation has not published validated audio or codec specifications yet."
+        "answer": "The downloader saves the available MP4. Check playback and audio after saving because the source and available download determine the result. For AI cleanup of a saved file, compare the exported picture and sound with your original."
       },
       {
         "enabled": true,
         "question": "Can I remove the creator username as well as the logo?",
-        "answer": "The two marks can appear together and change location. Only modify content you created or have permission to edit, and preserve required attribution. Whether WatermarkGemini can handle both across a complete clip must be validated after launch."
+        "answer": "Only edit content you own or may modify, and preserve required attribution. The downloader retrieves an available file; it does not track or repair a username overlay. For saved-file cleanup, a fixed video selection does not follow marks that move between positions."
       },
       {
         "enabled": true,
         "question": "Can I process multiple TikTok videos at once?",
-        "answer": "Batch TikTok processing is not confirmed for this site. Do not rely on other providers’ batch features or the presence of a general uploader to infer that WatermarkGemini offers batch moving-watermark removal."
+        "answer": "Choose one link or file at a time. The current downloader and video workspace do not offer batch processing."
       },
       {
         "enabled": true,
@@ -107,15 +107,15 @@
   "features": {
     "eyebrow": "Why choose WatermarkGemini",
     "heading": "What to Check Before Using This Watermark Remover",
-    "intro": "A convincing preview is not enough for a video workflow. These four points explain the intended use, the visible-mark problem, the quality checks and which capabilities still need verification.",
+    "intro": "Review the file requirements, the marked area, the Credits cost and the complete result before using an edited video.",
     "items": [
       {
         "enabled": true,
         "eyebrow": "FEATURE 1",
-        "heading": "Designed Around Saved Files, Not TikTok Links",
-        "description": "Two different services compete for TikTok watermark queries: URL-based downloaders retrieve clean copies when available, while file-based removers edit an already downloaded video. WatermarkGemini’s planned route is for a permitted local file. A TikTok URL import or original-source downloader is not verified on this page.",
+        "heading": "Start from a TikTok Video Link",
+        "description": "Paste a supported full TikTok video URL into the free downloader and review the available MP4 before saving. For a clip already stored on your device, use the separate video watermark workspace for visible-overlay cleanup. Credits work site-wide for processing; the link downloader is free.",
         "image": "/uploads/landing-20261114/tiktok-watermark-remover/Feature_1076x872/feature-01-before.webp",
-        "imageAlt": "Laptop with local MP4 file thumbnail and TikTok-style pasted-link diagram crossed out as unsupported; informative not fake UI.",
+        "imageAlt": "Illustrative comparison of a saved video file and a TikTok link workflow.",
         "imagePosition": "left",
         "afterImage": "/uploads/landing-20261114/tiktok-watermark-remover/Feature_1076x872/feature-01-after.webp"
       },
@@ -123,7 +123,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 2",
         "heading": "Follow the Moving Logo and Username Across the Clip",
-        "description": "TikTok marks may alternate corners and include both a logo and creator handle. A frame that looks clean at the beginning can leave another mark later. A future product must inspect the full 9:16 timeline and preserve captions, faces and key objects across changes.",
+        "description": "TikTok marks may alternate corners and include a creator handle. Review the complete downloaded or edited clip. The video cleanup workspace offers automatic detection or a fixed area; the fixed selection does not follow a moving mark.",
         "image": "/uploads/landing-20261114/tiktok-watermark-remover/Feature_1076x872/feature-02-before.webp",
         "imageAlt": "Street dancer montage 0s/4s/8s showing sample overlay in two positions.",
         "imagePosition": "right",
@@ -133,7 +133,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 3",
         "heading": "Keep the Vertical Composition Where Possible",
-        "description": "Cropping both corners can shrink an already narrow video and cut off a creator’s face, captions or action. If your clean source project is available, re-export it first. A future reconstruction workflow should be measured against the original vertical frame before promising no-crop results.",
+        "description": "An available source MP4 avoids cropping the vertical frame. Keep your clean original when possible. For AI cleanup of a saved clip, compare the entire output with the source and inspect faces, captions and motion.",
         "image": "/uploads/landing-20261114/tiktok-watermark-remover/Feature_1076x872/feature-03-before.webp",
         "imageAlt": "Skateboard footage with 9:16 safe zones compared to aggressive cropped frame.",
         "imagePosition": "left",
@@ -142,10 +142,10 @@
       {
         "enabled": true,
         "eyebrow": "FEATURE 4",
-        "heading": "Check Availability, Rights and Output Quality",
-        "description": "This dedicated TikTok video feature is Coming Soon. Generic MP4 upload support on the site does not verify moving-logo cleanup for TikTok. After launch, assess playback, audio, codec, marks on both corners and the processing credit quote; edit only clips you made or are authorized to change.",
+        "heading": "Review Rights, Cost and Output",
+        "description": "The TikTok link downloader is free. For saved-file video cleanup, use MP4 at 24 fps, up to 9 minutes and 100 MB. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Sign in and review the full cost before starting. Inspect playback, sound and remaining marks, and edit only footage you own or may change.",
         "image": "/uploads/landing-20261114/tiktok-watermark-remover/Feature_1076x872/feature-04-before.webp",
-        "imageAlt": "Real site Coming Soon panel over creator workspace, no fabricated processing UI.",
+        "imageAlt": "Illustrative creator workspace for reviewing video rights and output.",
         "imagePosition": "right",
         "afterImage": "/uploads/landing-20261114/tiktok-watermark-remover/Feature_1076x872/feature-04-after.webp"
       }
@@ -156,22 +156,25 @@
       "id": "preview-1",
       "label": "Dance Clip",
       "image": "/uploads/landing-20261114/tiktok-watermark-remover/Hero_1280x694/hero-01-before.webp",
-      "imageAlt": "Original dance clip with a visible sample mark → matching authorized cleanup view; Illustrate mark movement between corners without claiming an actual TikTok output.",
-      "afterImage": "/uploads/landing-20261114/tiktok-watermark-remover/Hero_1280x694/hero-01-after.webp"
+      "imageAlt": "Illustrative dance clip comparison with a visible sample mark.",
+      "afterImage": "/uploads/landing-20261114/tiktok-watermark-remover/Hero_1280x694/hero-01-after.webp",
+      "afterImageAlt": "Illustrative dance clip cleanup comparison, not a tested WatermarkGemini result."
     },
     {
       "id": "preview-2",
       "label": "Skateboard Clip",
       "image": "/uploads/landing-20261114/tiktok-watermark-remover/Hero_1280x694/hero-02-before.webp",
-      "imageAlt": "Original skateboard clip with a visible sample mark → matching authorized cleanup view; Demonstrate tracking and motion-blur risk.",
-      "afterImage": "/uploads/landing-20261114/tiktok-watermark-remover/Hero_1280x694/hero-02-after.webp"
+      "imageAlt": "Illustrative skateboard clip comparison with a visible sample mark.",
+      "afterImage": "/uploads/landing-20261114/tiktok-watermark-remover/Hero_1280x694/hero-02-after.webp",
+      "afterImageAlt": "Illustrative skateboard clip cleanup comparison, not a tested WatermarkGemini result."
     },
     {
       "id": "preview-3",
       "label": "Cooking Tutorial",
       "image": "/uploads/landing-20261114/tiktok-watermark-remover/Hero_1280x694/hero-03-before.webp",
-      "imageAlt": "Original cooking tutorial with a visible sample mark → matching authorized cleanup view; Show logo vs valuable subtitles and full 9:16 framing.",
-      "afterImage": "/uploads/landing-20261114/tiktok-watermark-remover/Hero_1280x694/hero-03-after.webp"
+      "imageAlt": "Illustrative cooking tutorial comparison with a visible sample mark.",
+      "afterImage": "/uploads/landing-20261114/tiktok-watermark-remover/Hero_1280x694/hero-03-after.webp",
+      "afterImageAlt": "Illustrative cooking tutorial cleanup comparison, not a tested WatermarkGemini result."
     }
   ],
   "relatedTools": {
@@ -256,10 +259,10 @@
   },
   "cta": {
     "eyebrow": "Ready when you are",
-    "heading": "Check the Upcoming TikTok Video Tool",
-    "description": "Keep the original media you own, review the visible mark and check this page for a verified dedicated video workflow. Supported formats, processing costs and download details will be confirmed when the feature is released.",
-    "buttonLabel": "Check Availability",
+    "heading": "Open the Free TikTok Video Downloader",
+    "description": "Paste a supported full TikTok video link, preview the available MP4 and save a clip you are authorized to use.",
+    "buttonLabel": "Open TikTok downloader",
     "buttonHref": "#tool"
   },
-  "toolNote": "Dedicated feature coming soon; general upload format text must not imply support."
+  "toolNote": "Free link downloader. Full TikTok video URLs only; one clip at a time. Saved-file AI cleanup uses the separate video workspace and site-wide Credits."
 }

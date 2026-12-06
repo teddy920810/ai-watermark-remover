@@ -124,7 +124,7 @@
       {
         "number": "02",
         "title": "Review & Process",
-        "description": "Sign in to prepare your file. Review the cost on the processing button, then start when you are ready. Standard images can use free image uses; video and advanced modes use processing credits."
+        "description": "Sign in to prepare your file. Review the cost on the processing button, then start when you are ready. Gifted and purchased Credits work across Standard, PRO, refinement, background removal, object removal and video."
       },
       {
         "number": "03",
@@ -137,7 +137,7 @@
     "eyebrow": "Private by Design",
     "heading": "Your Images Stay Private",
     "headingHighlight": "Stay Private",
-    "description": "Your uploads are stored privately, access links expire, and uploaded media and results are scheduled for automatic deletion after 24 hours. Choosing and previewing a file does not use processing credits.",
+    "description": "Your uploads are stored privately, access links expire, and uploaded media and results are scheduled for automatic deletion after 24 hours. Choosing and previewing a file does not use Credits.",
     "linkLabel": "Learn About Our Privacy Approach →",
     "linkHref": "/privacy",
     "features": [
@@ -229,9 +229,9 @@
         "enabled": true,
         "eyebrow": "FEATURE 4",
         "heading": "Online Watermark Removal with Private Processing",
-        "description": "Use WatermarkGemini directly in your browser. Standard images can use free image uses; PRO, brush refinement and videos use processing credits. Uploaded media and results stay in private storage and are scheduled for automatic deletion after 24 hours.",
+        "description": "Use WatermarkGemini directly in your browser. Gifted and purchased Credits share one balance across WatermarkGemini and work with every Credits-based tool. The full cost is shown before you start. Uploaded media and results stay in private storage and are scheduled for automatic deletion after 24 hours.",
         "listItems": [
-          "Free Image Uses",
+          "Shared Credits Balance",
           "Cost Before Processing",
           "Private Storage",
           "24-Hour Deletion"
@@ -254,7 +254,7 @@
       {
         "enabled": true,
         "question": "Is WatermarkGemini a free watermark remover?",
-        "answer": "New or upgraded Credits accounts receive 100 Credits on first sign-in and 100 Credits through daily check-in, up to a reward balance of 300 Credits. Older accounts may retain one initial free image use and one daily check-in use, up to three free uses. The workspace shows your account’s current unit, allowance and full operation cost before processing. Check /pricing for current package and checkout availability; purchases are available only when checkout is enabled. Older PRO, brush refinement and video operations may use administrator-allocated processing credits."
+        "answer": "You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a maximum reward balance of 300 Credits. Gifted and purchased Credits share one balance across WatermarkGemini and work with every Credits-based tool. Review the full cost before starting. See /pricing for rates and packages. Purchased Credits cannot be exchanged for cash."
       },
       {
         "enabled": true,
@@ -269,7 +269,7 @@
       {
         "enabled": true,
         "question": "How do I remove watermark from image files on the homepage?",
-        "answer": "Choose an image and we automatically open the image workspace with your local preview. Sign in to prepare the file and calculate its cost. Click the processing button to start, then compare and download the returned JPG. Eligible standard results can be refined with a brush using processing credits."
+        "answer": "Choose an image and we automatically open the image workspace with your local preview. Sign in to prepare the file and calculate its cost. Click the processing button to start, then compare and download the returned JPG. Eligible standard results can be refined with a brush using Credits."
       },
       {
         "enabled": true,
@@ -284,7 +284,7 @@
       {
         "enabled": true,
         "question": "Does WatermarkGemini support video watermark removal?",
-        "answer": "Yes. Choose an MP4 from Upload file and we automatically open the dedicated video workspace. It accepts MP4 at 24 fps, up to 9 minutes and 100 MB. New or upgraded accounts use Credits; older accounts may use administrator-allocated processing credits. The workspace shows the applicable unit and full cost before you start. Free image uses and purchased image credits do not cover video processing."
+        "answer": "Yes. Choose an MP4 from Upload file and we automatically open the dedicated video workspace. It accepts MP4 at 24 fps, up to 9 minutes and 100 MB. Purchased and reward Credits both cover video watermark removal at 100 Credits per started 2 seconds: a 3-second video costs 200 Credits. Sign in and review the full cost before starting."
       },
       {
         "enabled": true,

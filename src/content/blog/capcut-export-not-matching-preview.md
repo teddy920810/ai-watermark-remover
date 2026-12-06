@@ -170,7 +170,7 @@ For this workflow, see [WatermarkGemini’s video text remover](https://www.wate
 1.  Keep your verified CapCut master. Prepare a separate MP4 meeting the page's current limits: 24 fps, up to nine minutes and 100 MB. Do not convert a higher-frame-rate master merely to solve an unrelated export defect.
 2.  Open the [video watermark remover](https://www.watermarkgemini.com/video-watermark-remover), enter the video workspace, and choose **Upload file**. Confirm the correct version appears in the preview.
 3.  Use automatic detection or the documented **Fixed area** selection where available. Choose a tight region for a stationary overlay and check its position throughout the shot.
-4.  Sign in when requested, inspect the allocated video balance, and review the quoted cost. Free image uses and purchased image credits do not automatically apply to video processing.
+4.  Sign in when requested and review your Credits balance and the quoted cost. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Sign in and review the full cost before starting.
 5.  Start with **Remove watermarks** only when the selection and charge are acceptable. Inspect the returned video at normal speed and through difficult frames.
 6.  Compare the repaired area, audio, captions, and overall appearance with your verified master. Download an acceptable returned MP4 using the browser's download settings and keep it as a separate version.
 

@@ -61,8 +61,7 @@ test('a tool without a status badge explains the compatible workspace and hands 
   await footer.locator('input[type=file]').setInputFiles({ name: 'from-footer.mp4', mimeType: 'video/mp4', buffer: video });
   await expect(page.getByText('from-footer.mp4', { exact: true })).toBeVisible();
   await expect(page.locator('[data-workspace-navigation] a[aria-current="page"][data-operation]')).toHaveAttribute('data-operation', 'video-watermark');
-  await expect(page.locator('.app-entry-notice')).toContainText(/video.*compatible workspace/i);
-  await expect(page.locator('.app-entry-notice')).not.toContainText(/not available|not open|unavailable/i);
+  await expect(page.locator('.app-entry-notice')).toHaveCount(0);
   expect(writes).toEqual([]);
 });
 test('choosing another file in App automatically switches media while keeping the original bytes local', async ({ page }) => {

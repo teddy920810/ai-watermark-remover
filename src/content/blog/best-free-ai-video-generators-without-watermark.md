@@ -139,12 +139,12 @@ For a product animation, remove an unrelated cup beside the product while preser
 
 *The real editor shows the blue selection and correction controls. This diagnostic selects a cup; it illustrates masking controls, not an automatic shadow-removal result. Photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized and edited. [Image source](https://www.watermarkgemini.com/remove-object)*
 
-1.  Review the displayed cost and available balance. Image tools share the site’s free-use balance; do not assume each tool has a separate free allowance.
+1.  Review the displayed cost and available balance. Reward and purchased Credits share one balance across WatermarkGemini.
 2.  Select **Remove object** to start. Wait for the generated image, then compare it with the original, especially railings, labels, edges, and repeating textures.
 
-![Real one-free-image-use quote and Remove object start button](/uploads/blog-20261114/best-free-ai-video-generators-without-watermark/figure-7.jpg)
+![WatermarkGemini object-removal selection and processing preview](/uploads/blog-20261114/best-free-ai-video-generators-without-watermark/figure-7.jpg)
 
-*Actual one-free-use quote from our diagnostic test. The diagonal mask spill on the laptop should be undone before a production edit; this test was not a flawless selection. Photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized and edited. [Image source](https://www.watermarkgemini.com/remove-object)*
+*Diagnostic selection from our test. The diagonal mask spill on the laptop should be undone before a production edit; this test was not a flawless selection. Photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized and edited. [Image source](https://www.watermarkgemini.com/remove-object)*
 
 1.  If the repair looks wrong, return to the original and refine the mask instead of repeatedly editing the damaged result. Use a more controlled editor for extensive reconstruction.
 2.  Download the accepted PNG to the location chosen by your browser’s download settings. Open that saved file, then upload it to the selected image-to-video tool and describe the intended motion.

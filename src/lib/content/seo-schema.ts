@@ -109,7 +109,7 @@ export function buildToolPageSchema(page: { canonicalOrigin: string; slug: strin
 /** Offer data comes only from the request's public payment catalog, never CMS prices. */
 export function buildPricingSchema(origin: string, catalog: { enabled: boolean; environment: string; packages: readonly { name: string; amountCents: number; currency: string }[] }) {
   return {
-    ...buildWebPageSchema({ canonicalOrigin: origin, path: '/pricing', name: 'Pricing', description: 'Compare image credit packages and operation costs. One-time purchases, no automatic renewal.' }),
+    ...buildWebPageSchema({ canonicalOrigin: origin, path: '/pricing', name: 'Pricing', description: 'Compare site-wide Credits packages and processing costs. One-time purchases, no automatic renewal.' }),
     about: { '@id': absoluteUrl(origin, '/app') },
     ...(catalog.enabled && catalog.environment === 'live' ? { offers: catalog.packages.map(item => ({ '@type': 'Offer', name: item.name, price: (item.amountCents / 100).toFixed(2), priceCurrency: item.currency, url: absoluteUrl(origin, '/pricing'), itemOffered: { '@id': absoluteUrl(origin, '/app') } })) } : {}),
   };

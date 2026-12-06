@@ -123,7 +123,7 @@ Record the time spent correcting captions, finding controls, and resolving expor
 
 If branding appears, locate its source before processing the rendered video. A separate CapCut end card can often be removed in the project. An editable logo or title can be changed on its own layer. A restriction attached to a premium asset calls for an eligible replacement or the appropriate license.
 
-A logo baked into imported footage is a different problem. First obtain the clean authorized original. If that is unavailable, reconstruction can change details and must be evaluated over motion. WatermarkGemini's dedicated video page currently describes a limited MP4 workflow with automatic detection or a fixed region. It requires compatible files and allocated processing credits; it is not a free video editor or a substitute for project editing.
+A logo baked into imported footage is a different problem. First obtain the clean authorized original. If that is unavailable, reconstruction can change details and must be evaluated over motion. WatermarkGemini's dedicated video page currently describes a limited MP4 workflow with automatic detection or a fixed region. It requires compatible files and sufficient Credits; it is not a free video editor or a substitute for project editing.
 
 Do not force a video through an image-only route. Cleaning a screenshot removes a mark from that screenshot, not from the underlying clip. It also cannot recreate an editable project or resolve a premium asset license.
 
@@ -158,7 +158,7 @@ Open [WatermarkGemini](https://www.watermarkgemini.com/) and select one JPG, PNG
 
 *WatermarkGemini image workspace with Standard and PRO choices before processing. This source image shows the entry or preparation state.*
 
-Sign in with Google to prepare the image. Check the available mode and the cost shown before processing. Standard can use an eligible free image use when available. PRO and eligible brush refinement use processing credits. Start once the shown option and cost fit this asset.
+Sign in with Google to prepare the image. Check the available mode and the cost shown before processing. Reward and purchased Credits share one balance across WatermarkGemini. Start once the shown option and cost fit this asset.
 
 ### Compare the returned image
 

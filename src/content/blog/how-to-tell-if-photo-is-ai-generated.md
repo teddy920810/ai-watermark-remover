@@ -199,7 +199,7 @@ Original WatermarkGemini homepage screenshot: visible overlay-cleanup workflow, 
 - Visible image cleanup: remove unwanted text, logos, stamps and watermark-like overlays in supported photos when you have editing rights.
 - Browser workflow: choose one JPG, PNG or WebP image, up to 10 MB, without installing a desktop application.
 - Background-aware results: the service attempts to preserve nearby details, although dense textures and large overlays may need further review.
-- Transparent processing step: preview the file and review available free-use allowance or the quoted processing cost before starting the task; Google sign-in is required to process.
+- Transparent processing step: preview the file and review your Credits balance and the full quoted cost before starting the task; Google sign-in is required to process.
 - Review before reuse: inspect the processed image against the source rather than assuming a perfect result.
 
 ### How to remove a permitted visible overlay with WatermarkGemini

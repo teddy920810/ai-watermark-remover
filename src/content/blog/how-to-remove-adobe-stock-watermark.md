@@ -91,7 +91,7 @@ A simple test is to examine straight edges crossing the removed area, such as a 
 
 ### What WatermarkGemini Can and Cannot Do
 
-The published image workflow accepts JPG, PNG and WebP files up to **10 MB**, one at a time, with JPG output. Free uses or credits depend on the current workspace. WatermarkGemini repairs visible marks on images you may edit; it cannot grant Adobe licensing rights or recreate a vector master from a low-resolution preview. For eligible files, [try the online image watermark remover](https://www.watermarkgemini.com/).
+The published image workflow accepts JPG, PNG and WebP files up to **10 MB**, one at a time, with JPG output. Reward and purchased Credits share one balance across WatermarkGemini. WatermarkGemini repairs visible marks on images you may edit; it cannot grant Adobe licensing rights or recreate a vector master from a low-resolution preview. For eligible files, [try the online image watermark remover](https://www.watermarkgemini.com/).
 
 ## Method 3: How to Remove Adobe Stock Watermark in Photoshop
 

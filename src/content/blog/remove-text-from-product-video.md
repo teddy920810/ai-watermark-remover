@@ -105,7 +105,7 @@ Open the video watermark remover and choose your local file. Check the opening, 
 
 ### Check the quoted cost and run the job
 
-Sign in when required and verify the displayed cost and available video processing credits. The standard free still-image allowance is separate. Submit the sample once the selection and quote are suitable. If the workspace rejects the input, confirm the file’s actual codec container, frame rate, size and duration rather than renaming its extension.
+Sign in when required and verify the displayed cost and available Credits. Reward and purchased Credits work site-wide. Submit the sample once the selection and quote are suitable. If the workspace rejects the input, confirm the file’s actual codec container, frame rate, size and duration rather than renaming its extension.
 
 ### Compare playback and save an acceptable result
 

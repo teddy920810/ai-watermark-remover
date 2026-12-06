@@ -131,7 +131,7 @@ Published image upload entry.
 Published watermark-removal preview and Standard or PRO choices. Result and Compare are disabled in this view.  
 [https://www.watermarkgemini.com/uploads/best-ai-watermark-remover/image4.png](https://www.watermarkgemini.com/uploads/best-ai-watermark-remover/image4.png)
 
-1.  Sign in when requested, review the displayed cost, and start the chosen operation. Standard free image uses, purchased image credits, and advanced processing credits are separate allowances.
+1.  Sign in when requested, review the displayed cost, and start the chosen operation. Reward and purchased Credits share one balance across WatermarkGemini.
 2.  Inspect the returned repair and compare important lettering and edges. Avoid a second operation until you know precisely what needs correcting and what it will cost.
 3.  Download the acceptable result to the browser's selected location. Reopen the saved file and assess it against the same criteria used for PixPurge.
 

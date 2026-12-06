@@ -132,7 +132,7 @@ Zoom in and check edges, skin, product details, backgrounds, and nearby textures
 
 Keep the original image separately so you can return to it if needed.
 
-Because the current WatermarkGemini MVP may occasionally return an unchanged copy, always inspect the result instead of assuming the visible mark has been removed.
+Upload an eligible image, review the cost and inspect the processed result before downloading. Results vary by source.
 
 Try WatermarkGemini or review its Terms of Use.
 

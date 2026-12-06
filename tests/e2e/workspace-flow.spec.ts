@@ -51,17 +51,17 @@ for (const viewport of [{ name: 'desktop', width: 1440, height: 900 }, { name: '
   test.describe(`video allowance · ${viewport.name}`, () => {
     test.use({ viewport: { width: viewport.width, height: viewport.height } });
 
-    test('explains administrator credits before anonymous upload', async ({ page }) => {
+    test('explains shared gifted and purchased Credits before anonymous upload', async ({ page }) => {
       await account(page, false);
       const writes: string[] = [];
       page.on('request', request => { if (request.method() === 'POST' && /\/api\/v1\/(uploads|quotes|jobs)/.test(request.url())) writes.push(request.url()); });
       await openWorkspace(page, '/app/video');
       await expect(page.getByRole('heading', { name: 'Choose a file' })).toBeVisible();
-      const explanation = page.getByText(/Video processing uses administrator-allocated processing credits/);
+      const explanation = page.getByText(/Gifted and purchased Credits work across all Credits-based tools, including video/);
       await expect(explanation).toBeVisible();
-      await expect(explanation).toContainText('Free image uses and purchased image credits do not apply.');
-      await expect(explanation).toContainText('File checks use no credits.');
-      await expect(explanation).toContainText('Review the quoted cost and click Remove watermarks to start processing.');
+      await expect(explanation).not.toContainText(/administrator|free image uses|purchased image credits/i);
+      await expect(explanation).toContainText('File checks use no Credits.');
+      await expect(explanation).toContainText('Review the full cost before processing.');
       expect(writes).toEqual([]);
     });
 
@@ -86,10 +86,10 @@ for (const viewport of [{ name: 'desktop', width: 1440, height: 900 }, { name: '
         submissions += 1; return json(route, { error: 'No video processing is authorized.' }, 409);
       });
       await openWorkspace(page, '/app/video');
-      await expect(page.getByText(/Video processing uses administrator-allocated processing credits/)).toBeVisible();
+      await expect(page.getByText('Gifted and purchased Credits work across all Credits-based tools, including video.', { exact: false })).toBeVisible();
       await page.getByLabel('Upload file to workspace').setInputFiles({ name: 'allowance.mp4', mimeType: 'video/mp4', buffer: video });
       await expect(page.getByRole('button', { name: 'Remove watermarks · 1 processing credit', exact: true })).toBeDisabled();
-      await expect(page.getByRole('alert')).toContainText('Ask an administrator to allocate processing credits.');
+      await expect(page.getByRole('alert')).toContainText('You do not have enough processing credits. No processing has started.');
       await expect(page.getByRole('link', { name: 'Buy image credits', exact: false })).toHaveCount(0);
       expect(submissions).toBe(0);
     });
@@ -147,7 +147,7 @@ for (const scenario of [
   const process = page.getByRole('button', { name: `Remove watermarks · ${scenario.cost}`, exact: true });
   await expect(process).toBeEnabled();
   if (scenario.unit === 'credits') {
-    await expect(page.getByText('Uses your shared Credits balance. Reward Credits are used first.', { exact: true })).toBeVisible();
+    await expect(page.getByText('Credits work site-wide. Reward Credits are used first.', { exact: true })).toBeVisible();
     await expect(page.getByText('Standard uses free image uses first, then purchased image credits.', { exact: true })).toHaveCount(0);
   }
   if (scenario.unit === 'credits' && scenario.operation === 'image-watermark') for (const [name, width, height] of [['desktop', 1440, 900], ['mobile', 390, 844]] as const) {

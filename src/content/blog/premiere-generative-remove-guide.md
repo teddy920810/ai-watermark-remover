@@ -129,9 +129,9 @@ The image workspace provides four relevant capabilities:
 2.  Select the distraction with Brush or Lasso. Review the mask and use Eraser or Undo if it covers important content.
 3.  Read the quote before choosing Remove object. Wait until the task is ready to review.
 
-![WatermarkGemini diagnostic mask and a quote of one free image use](/uploads/blog-20261114/premiere-generative-remove-guide/figure-4.jpg)
+![WatermarkGemini diagnostic selection and processing preview](/uploads/blog-20261114/premiere-generative-remove-guide/figure-4.jpg)
 
-*Actual one-free-use quote from our diagnostic test. The diagonal mask spill on the laptop should be undone before a production edit; this test was not a flawless selection. Photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized and edited. [Image source](https://www.watermarkgemini.com/remove-object) [Photo and license](https://commons.wikimedia.org/wiki/File:Coffee_cup_next_to_laptop_on_wooden_table_in_cozy_indoor_workspace_during_daytime.jpg)*
+*Diagnostic selection from our test. The diagonal mask spill on the laptop should be undone before a production edit; this test was not a flawless selection. Photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized and edited. [Image source](https://www.watermarkgemini.com/remove-object) [Photo and license](https://commons.wikimedia.org/wiki/File:Coffee_cup_next_to_laptop_on_wooden_table_in_cozy_indoor_workspace_during_daytime.jpg)*
 
 1.  Compare Original, Result and Compare views. Inspect lettering, faces and edges; return to the original if the repair changes important details.
 2.  Download the PNG and verify the saved file and crop before importing the still into your cover design.

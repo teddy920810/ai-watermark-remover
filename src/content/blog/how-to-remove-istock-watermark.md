@@ -75,7 +75,7 @@ If you have a photo or graphic you own, or a properly licensed creative asset th
 - Relevant image support: accepts one JPG/JPEG, PNG or WebP image up to 10 MB at a time.
 - AI-assisted cleanup: aims to rebuild the marked region using surrounding visual context; usefulness depends on the complexity of the image.
 - Review before saving: inspect the returned result and compare it with the original instead of assuming every mark disappears perfectly.
-- Transparent usage controls: Google sign-in is required to process; the workspace shows the cost before you start. Eligible standard image jobs can use free image uses; advanced and brush refinement modes may require credits.
+- Transparent usage controls: Google sign-in is required to process; the workspace shows the cost before you start. Reward and purchased Credits share one balance across WatermarkGemini.
 
 ![WatermarkGemini image upload page](/uploads/how-to-remove-istock-watermark/image5.png)
 
@@ -89,7 +89,7 @@ If you have a photo or graphic you own, or a properly licensed creative asset th
 
 **2\.** Choose your file. The homepage opens the image workspace with a local preview; choosing a file alone does not start paid processing.
 
-**3\.** Sign in with Google. The workspace prepares the upload and shows the available processing choice and its cost. Use an eligible standard image option if you have free image uses; review any credit cost before continuing.
+**3\.** Sign in with Google. The workspace prepares the upload and shows the available processing choice and its cost. Review your Credits balance and the full cost of the selected operation before continuing.
 
 **4\.** Start the image-cleanup task with the workspace processing button. Avoid promising that it will recover the exact hidden original; AI reconstructs a plausible replacement for covered pixels.
 
@@ -99,13 +99,13 @@ If you have a photo or graphic you own, or a properly licensed creative asset th
 
 *Original WatermarkGemini processing-workspace screenshot from the source article; use to illustrate the steps above.*
 
-Ready to try an authorized edit? Open the [WatermarkGemini online image watermark remover](https://www.watermarkgemini.com/) and check the current free-use balance or credit cost in the workspace.
+Ready to try an authorized edit? Open the [WatermarkGemini online image watermark remover](https://www.watermarkgemini.com/) and check the current Credits balance and quoted cost in the workspace.
 
 ## Can You Remove an iStock Watermark for Free?
 
 The phrase “remove iStock watermark free” can describe two very different goals. An iStock comp may be free to download for testing, but it is not a free license for public or commercial use. Removing its logo with another tool does not change that restriction. For a legitimately licensed asset, the best no-extra-editing route is often to retrieve the already purchased clean file, subject to account and subscription access.
 
-For an image you own or have permission to modify, WatermarkGemini offers free uses for eligible standard image cleanup. Its published rules currently describe one free use after first sign-in, a daily check-in use, and a balance cap of three; limits and availability can change. Sign-in is required for processing, and higher-end modes or brush refinement may use credits. Always confirm the actual price displayed before processing.
+You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a reward balance capped at 300 Credits. Credits work site-wide. Review the full cost in the workspace before starting. Google sign-in is required for cloud processing. Only edit images you own or may modify.
 
 ## How to Check Image Quality After Watermark Removal
 

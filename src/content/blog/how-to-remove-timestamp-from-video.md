@@ -75,7 +75,7 @@ Removing a separate subtitle stream can avoid re-encoding the picture, but it is
 
 ## Part 3 Repair a fixed timestamp with WatermarkGemini
 
-When the only available copy is a rendered file, WatermarkGemini's dedicated video watermark workspace is a conditional option for a fixed visible timestamp. Its current public requirements are one MP4 at 24 fps, no longer than nine minutes and no larger than 100 MB. Processing requires administrator-allocated credits; the free image allowance does not cover video.
+When the only available copy is a rendered file, WatermarkGemini's dedicated video watermark workspace is a conditional option for a fixed visible timestamp. Its current public requirements are one MP4 at 24 fps, no longer than nine minutes and no larger than 100 MB. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Sign in and review the full cost before starting.
 
 Two relevant cases are an owned camcorder clip with a fixed corner date and a product demonstration carrying an obsolete recording-time overlay. Both require permission to modify the footage and a careful check of the area behind the numbers. A timestamp crossing a moving face or product label is a much harder repair than one over a plain wall.
 

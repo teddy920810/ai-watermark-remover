@@ -20,13 +20,13 @@ If you need to know how to remove the Gamma watermark, first identify what the m
 
 > **Rights & quality:** Work from presentations and media you own or are authorized to edit. When the editable Gamma source still exists, fix the source and export again before trying to erase anything from a PDF, PPTX, or image.
 
-> **Current product status:** WatermarkGemini currently uses a Mock Provider that returns a copy of the uploaded image and does not currently remove watermarks. Product-specific steps below describe the intended authorized still-image workflow; do not treat the current output as a cleaned result.
+> Upload an eligible image, review the cost and inspect the processed result before downloading. Results vary by source.
 
 ## How to Remove Gamma Watermark: Quick Answer
 
-For most editable decks, a gamma watermark remover is not the first tool to reach for. If the presentation is in an eligible paid Gamma workspace, open the source deck, go to Share > Advanced Settings, hide the “Made by Gamma” badge, and create a fresh export. This source-level route preserves text, links, layout, and image quality better than editing a flattened file.
+For most editable decks, start with the source. In an eligible paid workspace, Gamma removes its badge automatically from shared views and PDF, PowerPoint and PNG exports. Check the current workspace plan and export again; no hide-badge switch is required. This source-level route preserves text, links, layout and image quality better than editing a flattened file.
 
-If the deck was created on Free and the badge still appears after upgrading, duplicate or copy the presentation into an eligible paid workspace, turn off branding there, and export the new copy. If the visible watermark is inside an imported still image instead of Gamma branding, use the original clean asset when available; when image cleanup is genuinely needed, WatermarkGemini is the recommended image-only workflow for an authorized image.
+The badge follows the current workspace plan, not the plan used to create the deck. Files exported before upgrading keep the badge; export again after upgrading. If the visible watermark is inside an imported still image instead of Gamma branding, use the original clean asset when available, or review an authorized image cleanup result separately.
 
 ![Identify which Gamma watermark situation you actually have.](/uploads/how-to-remove-gamma-watermark-figure-1.png)
 
@@ -38,8 +38,8 @@ The phrase “Gamma watermark” is used for several different things. The table
 
 | **What you see** | **Likely cause** | **Why it appears** | **Best first fix** | **Risk** |
 | --- | --- | --- | --- | --- |
-| “Made with Gamma” on a paid deck | Gamma branding is still enabled | The workspace can hide branding, but the setting has not been applied to this presentation/share state | Hide branding in Share > Advanced Settings and re-export | Very low |
-| Badge remains after upgrading | Deck was created under Free | Gamma says Free-created presentations can remain tied to the badge after upgrade | Duplicate/copy into an eligible paid workspace, then export from the new deck | Low |
+| “Made with Gamma” on a paid deck | The deck may be in another workspace or the export is old | The current workspace plan determines whether Gamma adds its badge | Check the workspace plan, then create a fresh export | Very low |
+| Badge remains after upgrading | Old export or a different Free workspace | Existing downloads do not update when the workspace plan changes | Confirm the deck is in the paid workspace and export again | Low |
 | Old PDF/PPTX still shows the badge | The file was exported earlier | Changing a source setting does not rewrite an already exported file | Return to the source deck and create a fresh export | Very low |
 | Your own logo/footer/title is visible | It is a layer your team added | The element is part of your presentation design, not Gamma branding | Edit or remove your own layer in the source deck | Very low |
 | Mark is inside an imported image | The image already contained it | Gamma’s branding setting cannot change pixels inside an image | Replace the image with a clean authorized source; use image cleanup only if needed | Depends on image |
@@ -49,46 +49,38 @@ The phrase “Gamma watermark” is used for several different things. The table
 ### Hide “Made with Gamma” in an Eligible Paid Workspace
 
 > **Best for**
-> - The presentation is already in a Plus, Pro, or Ultra workspace and the Gamma badge is still visible.
-> - You still have the editable Gamma deck, so there is no reason to edit a flattened export.
-> - You want the cleanest route with the lowest risk to text, links, layout, and images.
+> - You still have the editable Gamma deck in an eligible paid workspace.
+> - You want to preserve editable text, links, layout and images.
 
-A made with Gamma watermark remover is unnecessary when the badge is still controlled by Gamma itself. For an editable presentation, change the source branding state first; only move to export-level editing when the original deck is unavailable.
+Gamma removes its badge automatically from shared views and exports in an eligible paid workspace. There is no hide-badge switch to enable on a paid plan.
 
-**1\.** Open the original Gamma presentation in the workspace that has the eligible paid plan.
+**1\.** Open the original presentation and confirm which workspace contains it.
 
-**2\.** Select Share in the upper-right area, then open Advanced Settings.
+**2\.** Check that this workspace has an eligible paid plan; another workspace on the same account may still be Free.
 
-**3\.** Turn on the option that hides “Made by Gamma” branding. If the wording differs, use Gamma’s current branding control rather than a third-party workaround.
+**3\.** Preview the shared or published view. A badge is not normally displayed in your own editor.
 
-**4\.** Preview the deck in the same sharing or presentation mode you plan to use.
+**4\.** Create a fresh PDF, PowerPoint or PNG export. An older downloaded file will not update automatically.
 
-**5\.** Create a new PDF or PowerPoint export and check the first, middle, and final cards before publishing.
+**5\.** Check the first, middle and final cards. If the badge remains, refresh or sign in again, then contact Gamma Support if needed.
 
 ![Source-level Gamma branding workflow.](/uploads/how-to-remove-gamma-watermark-figure-2.png)
 
 ***Figure 2. Source-level Gamma branding workflow.***
 
-> **Official guidance:** Gamma currently lists the ability to hide the “Made with Gamma” badge for Plus, Pro, and Ultra. Free does not include that control. Re-check plan names and labels before publication because subscription features can change.
+> **Official guidance:** [Gamma’s current sharing and branding documentation](https://help.gamma.app/en/articles/11047226-how-do-collaboration-and-sharing-settings-work-in-gamma) explains automatic removal based on the workspace plan and the need to export old files again.
 
 ### Remove Gamma Watermark After Upgrading from Free
 
-> **Best for**
-> - You upgraded, but the original presentation still shows “Made with Gamma.”
-> - The deck was first created or shared from a Free workspace.
-> - A new paid deck exports cleanly, but the old Free-created deck does not.
+The badge depends on the current workspace plan when the deck is viewed or exported, not the plan used to create it. Upgrading does not rewrite files you already downloaded.
 
-This is a common failure case because upgrading the account is not the same as rewriting the deck’s original branding state. Gamma’s current help says the badge can remain tied to a presentation created under Free.
+**1\.** Check the workspace containing the deck, rather than only the account’s subscription screen.
 
-**1\.** Keep the Free-created presentation unchanged as a reference.
+**2\.** If it is the upgraded paid workspace, export again. You generally do not need to duplicate the presentation.
 
-**2\.** Create or open a destination presentation inside the eligible paid workspace.
+**3\.** If the deck is still in a different Free workspace, move it to the eligible paid workspace or copy it there when necessary. Check access, card order, fonts and links afterward.
 
-**3\.** Duplicate the deck or copy the cards/slides into the paid-workspace presentation using the current Gamma interface.
-
-**4\.** Check card order, fonts, images, links, speaker notes, and embedded content after the copy.
-
-**5\.** Hide Gamma branding in the new presentation and export a short sample before creating the full deliverable.
+**4\.** Refresh the shared view or sign out and back in. Contact Gamma Support if a new export from the paid workspace still includes the badge.
 
 ![Free-created deck fallback: copy into an eligible paid workspace.](/uploads/how-to-remove-gamma-watermark-figure-3.png)
 
@@ -150,7 +142,7 @@ A gamma watermark remover from PDF should be a fallback because PDF content may 
 
 When the watermark belongs to an imported image, the cleanest fix is to replace that asset with the original licensed image. Gamma’s branding controls cannot restore pixels that were already part of the image before it was added to the deck.
 
-If no clean source exists and the still image is yours or authorized, a verified image watermark remover can be used as a separate image-editing step. WatermarkGemini is intended for this narrow image-only scenario after a real processor is enabled; it does not currently clean the image and never removes Gamma branding from a presentation, PDF, or PPTX.
+If no clean source exists and the still image is yours or authorized, image cleanup is a separate editing step. WatermarkGemini’s image workflow does not directly edit Gamma presentations, native PDF files or PPTX files. Review the actual image result before returning it to the deck.
 
 **1\.** Open the Gamma card and confirm the mark is inside the image rather than the deck layout.
 
@@ -212,11 +204,11 @@ Product boundary: WatermarkGemini currently provides an image upload and job-flo
 
 ### Can I remove the Gamma watermark on the Free plan?
 
-Gamma’s current Help Center says Free users cannot hide the “Made with Gamma” badge. Plus, Pro, and Ultra can. If your deck was created on Free, the supported fallback is to move or duplicate the content into an eligible paid workspace and export again.
+Gamma Free includes the badge in shared views and exports. Eligible paid workspaces remove it automatically. Check the current workspace plan and create a fresh export after upgrading; the plan used when the deck was created does not determine its current badge.
 
 ### Why is the Gamma watermark still there after I upgraded?
 
-The deck may have been created under Free. Gamma says that badge can remain tied to the presentation even after an upgrade, so copying the content into a paid-workspace deck can be necessary.
+Check whether the deck is in the workspace that was upgraded and whether you are looking at an old export. Export again from the eligible paid workspace, then refresh the shared view. Copying is only relevant if the deck remains in a different Free workspace.
 
 ### Does changing the Gamma branding setting remove the watermark from an old PDF?
 
@@ -224,11 +216,11 @@ No. The setting affects new sharing/export behavior; an already generated PDF or
 
 ### How to Remove Gamma Watermark from PPT for Free
 
-If you are asking how to remove Gamma watermark for free, the official source-level hide-branding control is not part of Gamma Free. For a PPTX you own, checking whether the badge is a separate editable object may provide an export-level fallback, but the cleanest route is still to use the appropriate Gamma workspace and create a fresh export.
+If you are asking how to remove Gamma watermark for free, Gamma Free includes its badge in shared views and exports. For a PPTX you own, checking whether the badge is a separate editable object may provide an export-level fallback, but the cleanest route is still to use the appropriate Gamma workspace and create a fresh export.
 
 ## Best Way to Remove Gamma Watermark: Final Recommendation
 
-For most users, the best answer to how to remove Gamma watermark from PPT is source-first: fix “Made with Gamma” in the eligible Gamma workspace and export again. If the goal is how to remove made with Gamma watermark in PPT but only a PowerPoint file remains, inspect Slide Master before editing pixels. A verified gamma watermark remover is most useful for a separate authorized image-level watermark; WatermarkGemini currently previews that workflow but does not produce a cleaned image, while the presentation branding itself should be handled at the source.
+For most users, the best answer to how to remove Gamma watermark from PPT is source-first: fix “Made with Gamma” in the eligible Gamma workspace and export again. If the goal is how to remove made with Gamma watermark in PPT but only a PowerPoint file remains, inspect Slide Master before editing pixels. A verified gamma watermark remover is most useful for a separate authorized image-level watermark; WatermarkGemini is an option for that separate image workflow; inspect the actual result before use. Presentation branding itself should be handled at the source.
 
 ## Sources
 
@@ -236,4 +228,4 @@ For most users, the best answer to how to remove Gamma watermark from PPT is sou
 -   [Gamma Help Center: subscription plans and branding removal](https://help.gamma.app/en/articles/8077107-how-can-i-upgrade-my-gamma-subscription) — <https://help.gamma.app/en/articles/8077107-how-can-i-upgrade-my-gamma-subscription>
 -   [WatermarkGemini: authorized still-image cleanup](https://watermarkgemini.com/) — <https://watermarkgemini.com/>
 
-**Source check:** Links above were reviewed on August 22, 2026. Feature availability, account eligibility, and platform wording may change; confirm the current product UI before publishing a product-specific instruction.
+**Source check:** Gamma guidance above was checked on December 6, 2026. Feature availability, account eligibility, and platform wording may change; confirm the current product UI before publishing a product-specific instruction.

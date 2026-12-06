@@ -60,7 +60,7 @@ test('unified Credits paused admission and insufficient balance retain the file 
 for (const operation of ['background-removal', 'object-removal'] as const) test(`unified Credits ${operation} spends 10 once and downloads the original PNG format`, async ({ page }, testInfo) => {
   const state = await imageOperationFixture(page, { operation, unified: true, output, downloadOrigin });
   await expect(page.locator('.workspace-balances')).toContainText('100 Credits');
-  await expect(page.getByText('Uses your shared Credits balance. Reward Credits are used first.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Credits work site-wide. Reward Credits are used first.', { exact: true })).toBeVisible();
   const label = operation === 'object-removal' ? 'Remove object' : 'Remove background';
   expect(state.submissions).toBe(0);
   await page.getByRole('button', { name: `${label} · 10 Credits`, exact: true }).click();

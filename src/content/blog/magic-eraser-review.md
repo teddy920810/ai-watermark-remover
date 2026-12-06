@@ -101,7 +101,7 @@ When comparing brush and lasso tools, look at the shape of the area you want to 
 
 *Brush selection over an object in a sample image [View the source screenshot](https://www.watermarkgemini.com/uploads/blog-20261114/remove-filter-from-facebook-photo/figure-2.jpg)*
 
-*Sample mask and one-free-use quote [View the source screenshot](https://www.watermarkgemini.com/uploads/blog-20261114/remove-filter-from-facebook-photo/figure-3.jpg)*
+*Sample mask and processing preview [View the source screenshot](https://www.watermarkgemini.com/uploads/blog-20261114/remove-filter-from-facebook-photo/figure-3.jpg)*
 
 *Sample result with Download PNG available [View the source screenshot](https://www.watermarkgemini.com/uploads/blog-20261114/remove-filter-from-facebook-photo/figure-4.jpg)*
 

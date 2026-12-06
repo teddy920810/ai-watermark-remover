@@ -36,7 +36,8 @@ describe('operations TikTok watermark article', () => {
     expect(data.coverImage).toBe(`/uploads/${imageSlug}-figure-1.png`);
     expect(body).not.toMatch(/^(?:SEO title|Meta description|Slug|Primary keyword|Secondary cluster):/m);
     expect(body.match(/^## /gm)).toHaveLength(9);
-    expect(body).toContain('Image-only route; TikTok video feature Coming Soon');
+    expect(body).toContain('separate free TikTok link downloader and saved-file video cleanup are available');
+    expect(body).not.toMatch(/coming soon|future launch/i);
     expect(body).toContain('Not for: video files, a batch of images, TikTok URLs');
     expect(body.replace(/\*\*/g, '')).toContain('Q5: How to remove the TikTok watermark for free');
     expect(body).toContain('https://www.watermarkgemini.com/tiktok-watermark-remover');

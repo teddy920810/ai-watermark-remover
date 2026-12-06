@@ -52,7 +52,7 @@
       {
         "number": "02",
         "title": "Review the Watermark Cleanup and Credits",
-        "description": "Sign in with Google to WatermarkGemini, not with your Gemini password. Check the operation, processing cost, free-use eligibility and available balance shown in the workspace. Start image watermark removal only after you confirm the quote; selecting a file alone does not use a removal allowance."
+        "description": "Sign in with Google to WatermarkGemini, not with your Gemini password. Review the selected operation, Credits balance and full cost before starting. Choosing a file alone does not use Credits."
       },
       {
         "number": "03",
@@ -102,7 +102,7 @@
       {
         "eyebrow": "FEATURE 4",
         "heading": "Know What Is Removed, What Stays and What It Costs",
-        "description": "This service works with visible image marks. It does not claim to remove invisible Google SynthID, C2PA Content Credentials or a required AI-origin disclosure. JPG, PNG and WebP inputs up to 10 MB are supported, with JPG output. Google sign-in is required before processing; eligible standard images may use limited free uses, while other modes require available credits. Uploaded files and results use private temporary storage and are generally scheduled for deletion after about 24 hours; deletion can occur later.",
+        "description": "This service works with visible image marks. It does not claim to remove invisible Google SynthID, C2PA Content Credentials or a required AI-origin disclosure. JPG, PNG and WebP inputs up to 10 MB are supported, with JPG output. Google sign-in is required before processing; reward and purchased Credits work site-wide. Uploaded files and results use private temporary storage and are generally scheduled for deletion after about 24 hours; deletion can occur later.",
         "enabled": true,
         "image": "/uploads/landing-20261121/nano-banana-watermark-remover/Feature_04_Before_640x347.png",
         "imageAlt": "Illustrative before view of a teapot and cup with a Gemini sparkle in the corner.",
@@ -195,7 +195,7 @@
   "faq": {
     "eyebrow": "Nano Banana watermark FAQ",
     "heading": "Nano Banana Watermark Remover FAQs",
-    "intro": "Answers about Nano Banana Pro, Nano Banana 2, visible Gemini marks, free uses, image quality and what editing does not change.",
+    "intro": "Answers about Nano Banana Pro, Nano Banana 2, visible Gemini marks, Credits, image quality and what editing does not change.",
     "items": [
       {
         "enabled": true,
@@ -220,7 +220,7 @@
       {
         "enabled": true,
         "question": "Is there a free Nano Banana watermark remover online?",
-        "answer": "Eligible standard WatermarkGemini image cleanup can use a limited free-use balance: one free use on first sign-in and daily check-in rewards, subject to the account cap. Other processing may need credits; purchases may not currently be available. Check the exact allowance and cost on the processing button. It is not an unlimited, no-signup local-only remover."
+        "answer": "You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a reward balance capped at 300 Credits. Reward and purchased Credits work across WatermarkGemini. Review the full cost before starting."
       },
       {
         "enabled": true,

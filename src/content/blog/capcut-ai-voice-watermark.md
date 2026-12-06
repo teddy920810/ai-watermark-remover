@@ -89,7 +89,7 @@ This is a visual edit to a saved MP4. It does not replace CapCut's account contr
 - **Fixed-area selection:** lets you target one screen region for a stationary mark, rather than using a selection that follows a moving object.
 - **AI region reconstruction:** attempts to rebuild the area behind the visible overlay, allowing a full-frame cleanup attempt instead of immediately cropping the picture.
 
-The [documented workflow](https://www.watermarkgemini.com/blog/best-ai-watermark-remover) accepts one MP4 at 24 fps, up to nine minutes and 100 MB. Video work uses its own allocated processing credits. An image allowance is not a video allowance, and a moving-watermark tracking mode is not documented for this workflow.
+The [documented workflow](https://www.watermarkgemini.com/blog/best-ai-watermark-remover) accepts one MP4 at 24 fps, up to nine minutes and 100 MB. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Review the full cost before starting. Moving-watermark tracking is not supported.
 
 ### Steps for the fixed-overlay workflow
 
