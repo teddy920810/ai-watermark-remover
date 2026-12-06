@@ -82,7 +82,7 @@
       {
         "enabled": true,
         "question": "Is this NotebookLM watermark remover free?",
-        "answer": "Eligible standard image tasks can use limited free uses after Google sign-in. Additional work may require credits. Always review the operation and cost shown in the workspace before starting."
+        "answer": "You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a maximum reward balance of 300 Credits. Reward and purchased Credits share one balance across WatermarkGemini. Review the full cost before starting. See /pricing for rates and packages. Purchased Credits cannot be exchanged for cash."
       },
       {
         "enabled": true,
@@ -244,7 +244,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 4",
         "heading": "Use a Private Browser Image Workflow",
-        "description": "Save a permitted slide as an image, sign in with Google, review the processing cost, and inspect the returned JPG. Eligible standard image work can use limited free uses; advanced tasks may require credits. Submitted files are held in temporary private storage and generally scheduled for expiry.",
+        "description": "Save a permitted slide as an image, sign in with Google, review the processing cost, and inspect the returned JPG. Reward and purchased Credits share one balance across WatermarkGemini. Submitted files are held in temporary private storage and generally scheduled for expiry.",
         "image": "/uploads/landing-20261114/notebooklm-watermark-remover/Feature_1076x872/feature-04-before.webp",
         "imageAlt": "Real workspace screenshot with PNG slide preview; no invented PDF-upload control.",
         "imagePosition": "right",

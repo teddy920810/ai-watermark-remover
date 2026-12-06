@@ -50,10 +50,10 @@ Our tool, WatermarkGemini, offers a browser-based image cleanup workflow for vis
 
 - **Automatic detection:** For a licensed photo copy, automatic detection offers a starting point without locating a separate watermark layer.
 - **AI-assisted reconstruction:** The tool is designed to rebuild the area around a mark using nearby image information. Inspect facial detail, fabric texture and background patterns; complex details may still need a different source image. Inspect photographic details and tonal transitions, especially where a mark overlaps a subject; an estimated repair cannot reveal the exact original hidden pixels.
-- **Optional refinement:** The site lists brush refinement as an advanced mode, with processing credits. Check its availability and cost before using it.
+- **Optional refinement:** The site lists brush refinement as an advanced mode, with Credits. Check its availability and cost before using it.
 - **Compare before saving:** The advertised workflow includes reviewing the returned result against the original before download. This is useful for spotting marks that remain and details that have changed.
 
-For the current image workflow, the website lists JPG, PNG and WebP files up to 10 MB. Standard images can use available free image uses; advanced modes may require credits. Sign-in is required before upload and processing. See the [WatermarkGemini image tool](https://www.watermarkgemini.com/) for current conditions.
+For the current image workflow, the website lists JPG, PNG and WebP files up to 10 MB. Reward and purchased Credits share one balance across WatermarkGemini. Sign-in is required before upload and processing. See the [WatermarkGemini image tool](https://www.watermarkgemini.com/) for current conditions.
 
 #### How to Use WatermarkGemini for Photographer Photos
 

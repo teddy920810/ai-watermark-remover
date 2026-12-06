@@ -100,7 +100,7 @@ test('checkout confirms only the selected plan and keeps image and processing ba
   await expect(review).toContainText('Regular');
   await expect(review).toContainText('15 image credits');
   await expect(review).toContainText('$9.99');
-  await expect(review).toContainText('PRO, brush refinement, and video processing use separate administrator credits');
+  await expect(review).toContainText('Review the quoted unit and cost in the workspace before processing.');
   await expect(review).toContainText('Free uses are used first');
   await expect(page.locator('.credit-packages')).toHaveCount(0);
   await expect(page.locator('.payment-rates')).toHaveCount(0);
@@ -121,7 +121,7 @@ test('image-credit purchase discovery opens public Pricing and preserves the exi
   await expect(page).toHaveURL(/\/pricing$/);
   await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'More images. One simple purchase.' })).toBeVisible();
-  await expect(page.getByText('These image credits do not cover PRO, brush refinement, or video processing.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Each operation shows its cost before confirmation.', { exact: false })).toBeVisible();
 });
 
 async function imageUseWorkspace(page: Page, options: { purchased?: number; processing?: number; omitPurchased?: boolean } = {}) {
@@ -164,8 +164,8 @@ test('PRO processing stays unavailable with only purchased image credits', async
   await page.getByLabel('Upload file to workspace').setInputFiles({ name: 'image-use.jpg', mimeType: 'image/jpeg', buffer: image });
   await selectWorkspaceOperation(page, 'image-watermark-pro');
   await expect(page.getByRole('button', { name: 'Remove watermarks · 3 processing credits', exact: true })).toBeDisabled();
-  await expect(page.getByRole('alert')).toContainText('Ask an administrator');
-  await expect(page.locator('.workspace-controls')).toContainText('Purchased image credits do not apply.');
+  await expect(page.getByRole('alert')).toContainText('You do not have enough processing credits. No processing has started.');
+  await expect(page.locator('.workspace-controls')).toContainText('Review the quoted unit and full cost before processing.');
   await expect(page.getByRole('link', { name: 'Buy image credits', exact: true })).toHaveCount(0);
 });
 
@@ -196,7 +196,7 @@ test('purchase remains unavailable when payment configuration is disabled', asyn
   let paypalRequests = 0;
   page.on('request', (request) => { if (request.url().includes('paypal.com/sdk')) paypalRequests += 1; });
   await page.goto('/app/credits');
-  await expect(page.getByText('Purchases are not available yet.', { exact: false })).toBeVisible();
+  await expect(page.getByText('Purchases are currently unavailable.', { exact: false })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Checkout unavailable' })).toBeDisabled();
   await expect(page.getByRole('region', { name: 'Credits per image operation' })).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'Review your purchase' })).toContainText('Starter');

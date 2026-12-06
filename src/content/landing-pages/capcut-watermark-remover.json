@@ -1,12 +1,12 @@
 {
   "draft": false,
   "slug": "capcut-watermark-remover",
-  "toolKind": "watermark-remover",
+  "toolKind": "video-watermark-remover",
   "title": "CapCut Watermark Remover: Ending, Template & Video Fixes",
   "description": "How to remove CapCut watermarks from ending clips, templates and videos. See free in-app fixes and when an authorized MP4 needs a separate cleanup tool.",
   "eyebrow": "CAPCUT WATERMARK REMOVER",
   "heading": "CapCut Watermark Remover for Ending Clips & Video Marks",
-  "intro": "Trying to remove a CapCut watermark from a video? First check whether the logo is a separate ending clip or an editable template overlay—both are often easier to remove inside CapCut before export. If the mark is baked into an MP4 you own or may edit, explore WatermarkGemini's separate Video Watermark Remover for supported fixed-area cleanup. The CapCut-specific processing workflow on this page is not available yet. All comparisons here are illustrative, not verified processing results.",
+  "intro": "First check whether the CapCut logo is a separate ending clip or an editable template overlay; removing it in the source project avoids repairing video pixels. For a visible mark baked into an authorized MP4, use WatermarkGemini's video watermark workspace. Review the file requirements and Credits cost, then inspect the full result. Example comparisons are illustrative, not tested WatermarkGemini outputs.",
   "benefits": [
     "Delete an editable ending clip first",
     "Check template and Pro restrictions",
@@ -16,7 +16,7 @@
     "hero": {
       "eyebrow": "CAPCUT IMAGE EXPORTS",
       "heading": "CapCut workflow",
-      "demoBadgeTitle": "The CapCut-specific processing workflow is not available yet."
+      "demoBadgeTitle": "Use the existing video workspace and review the Credits cost before processing."
     },
     "dropzone": {}
   },
@@ -42,7 +42,7 @@
       {
         "number": "03",
         "title": "Review Eligibility, Cost and Result",
-        "description": "For a supported MP4 that you own or may edit, open the separate video workspace, sign in, and review any administrator-allocated video credits before processing. Compare the result throughout the clip for flicker, altered details and sound. CapCut-specific processing is not live on this page.",
+        "description": "For an authorized MP4 at 24 fps, up to 9 minutes and 100 MB, sign in and review the full cost before processing. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Sign in and review the full cost before starting. Compare the result throughout the clip for flicker, altered detail and sound.",
         "image": "/uploads/capcut-operations-feature-3.png",
         "imageAlt": "Review before you export"
       }
@@ -81,7 +81,7 @@
       {
         "enabled": true,
         "question": "Is this CapCut watermark remover available online right now?",
-        "answer": "The dedicated CapCut-specific workflow on this page is not live yet. WatermarkGemini does offer a separate general Video Watermark Remover for eligible MP4 files with supported fixed-area processing. Its existence does not mean every CapCut video or moving logo is supported."
+        "answer": "Yes. This page uses the existing video watermark workspace for supported MP4 files. Choose automatic detection or a fixed-area selection, review the Credits quote, and inspect the full clip. Moving-watermark tracking is not supported."
       },
       {
         "enabled": true,
@@ -101,7 +101,7 @@
       {
         "enabled": true,
         "question": "Is CapCut watermark remover online free and unlimited?",
-        "answer": "No unlimited-free claim is supported for the dedicated CapCut tool because that workflow is not released. Deleting a separate outro in CapCut can be free. WatermarkGemini's general video processing requires administrator-allocated video credits, with the cost displayed before processing."
+        "answer": "Deleting a separate outro in your own CapCut project can be free. For an embedded mark, Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Sign in and review the full cost before starting. The workspace requires enough Credits for the full clip."
       },
       {
         "enabled": true,
@@ -151,7 +151,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 3",
         "heading": "Clean an Authorized Fixed Logo After Export",
-        "description": "When the source project is unavailable and a small logo stays in a fixed location throughout an authorized exported MP4, WatermarkGemini's separate general video tool offers automatic detection or a fixed-area workflow. The supported format is MP4 at 24 fps, no more than 9 minutes or 100 MB; video processing needs allocated credits. Inspect motion, edges and sound after processing.",
+        "description": "When the source project is unavailable, use the video watermark workspace for a small fixed mark in an authorized MP4. The format is MP4 at 24 fps, up to 9 minutes and 100 MB. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Sign in and review the full cost before starting. Inspect motion, edges and sound after processing.",
         "imagePosition": "right",
         "image": "/uploads/landing-20261121/capcut-watermark-remover/Feature_03_Before_640x347.png",
         "afterImage": "/uploads/landing-20261121/capcut-watermark-remover/Feature_03_After_640x347.png",
@@ -162,7 +162,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 4",
         "heading": "Avoid Blurry Patches, Flicker and Misleading Free Claims",
-        "description": "Cropping may cut off faces or subtitles, while a blurred square can remain obvious in motion. A fixed-area cleanup is not motion tracking and may fail when a logo moves across shots. The dedicated CapCut tool here is not released, so do not promise free one-click CapCut removal; use the live general video tool only after checking its limits and price.",
+        "description": "Cropping can cut off faces or captions, while blur may remain obvious in motion. Review the full result from automatic detection or a fixed-area selection. The fixed area does not follow a moving mark. Keep the original file and review the Credits quote before starting.",
         "imagePosition": "left",
         "image": "/uploads/landing-20261121/capcut-watermark-remover/Feature_04_Before_640x347.png",
         "afterImage": "/uploads/landing-20261121/capcut-watermark-remover/Feature_04_After_640x347.png",
@@ -172,9 +172,9 @@
     ]
   },
   "cta": {
-    "eyebrow": "CAPCUT IMAGE EXPORTS",
+    "eyebrow": "CAPCUT VIDEO CLEANUP",
     "heading": "Choose the Right CapCut Watermark Fix",
-    "description": "Delete an editable outro in CapCut first. Already have an authorized MP4 with a fixed in-frame mark? Check our separate video tool and its cost and format limits; the CapCut-specific workflow here is still unavailable.",
+    "description": "Remove an editable outro in CapCut first. For a visible mark embedded in an authorized MP4, use the video watermark workspace and review its file limits and Credits cost.",
     "buttonLabel": "Upload file",
     "buttonHref": "/video-watermark-remover"
   },

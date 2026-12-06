@@ -29,9 +29,10 @@ describe('pure public catalog presentation', () => {
     const legacy = renderToStaticMarkup(createElement(CreditCatalog, { catalog: publicPaymentCatalog(getPaymentConfig({})) }));
     expect(legacy).toContain('1 free use on first sign-in');
     expect(legacy).toContain('All three standard image tools');
-    expect(legacy).not.toContain('All six processing operations');
+    expect(legacy).not.toContain('Credits work site-wide');
     const unified = renderToStaticMarkup(createElement(CreditCatalog, { catalog: publicPaymentCatalog(getPaymentConfig({ UNIVERSAL_CREDITS_ENABLED: 'true' })) }));
-    for (const text of ['All six processing operations', '100 Credits on first sign-in', 'Reward balance capped at 300 Credits', 'PRO watermark removal', 'Brush refinement', 'Video watermark removal', '100 Credits per started 2 seconds', 'No payment can be made']) expect(unified).toContain(text);
+    for (const text of ['Credits work site-wide', '100 Credits on first sign-in', 'Reward balance capped at 300 Credits', 'PRO watermark removal', 'Brush refinement', 'Video watermark removal', '100 Credits per started 2 seconds', 'No payment can be made']) expect(unified).toContain(text);
+    expect(unified).not.toMatch(/six operations|all six|not available yet|until checkout opens/i);
     expect(unified).not.toContain('Free uses are used first');
     } finally {
       rmSync(temporary, { recursive: true, force: true });

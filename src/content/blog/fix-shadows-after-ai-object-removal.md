@@ -128,12 +128,12 @@ For an ecommerce photo, remove an unrelated prop and its cast shadow while retai
 
 *The real editor shows the blue selection and correction controls. This diagnostic selects a cup; it illustrates masking controls, not an automatic shadow-removal result. Photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized and edited. [Image source](https://www.watermarkgemini.com/remove-object)*
 
-1.  Check the displayed processing quote and available image balance. Shared free use does not mean unlimited attempts or a separate allowance for every tool.
+1.  Check the displayed processing quote and your Credits balance. Reward and purchased Credits share one balance across WatermarkGemini.
 2.  Select **Remove object** to start. Compare the returned image with the original, checking the former object boundary, the far end of the shadow, and any seam crossing the reconstructed area.
 
-![Real one-free-image-use quote and Remove object start button](/uploads/blog-20261114/fix-shadows-after-ai-object-removal/figure-5.jpg)
+![WatermarkGemini object-removal selection and processing preview](/uploads/blog-20261114/fix-shadows-after-ai-object-removal/figure-5.jpg)
 
-*Actual one-free-use quote from our diagnostic test. The diagonal mask spill on the laptop should be undone before a production edit; this test was not a flawless selection. Photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized and edited. [Image source](https://www.watermarkgemini.com/remove-object)*
+*Diagnostic selection from our test. The diagonal mask spill on the laptop should be undone before a production edit; this test was not a flawless selection. Photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized and edited. [Image source](https://www.watermarkgemini.com/remove-object)*
 
 1.  If a dark remnant, repeated texture, or missing legitimate shadow remains, return to the original and revise the mask. For extensive tonal or texture damage, continue with the controlled Photoshop methods above.
 2.  Download the accepted PNG to the location selected in your browser’s download settings. Open the exported file at normal size and 100% zoom before using it in a listing or sharing it.

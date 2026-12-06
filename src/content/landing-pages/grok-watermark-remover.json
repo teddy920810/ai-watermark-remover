@@ -76,7 +76,7 @@
       {
         "enabled": true,
         "question": "Is Grok watermark removal free?",
-        "answer": "Eligible standard image tasks may use limited free uses, subject to your balance. Google sign-in is required, and some operations need credits. Review the exact processing cost in the workspace; this is not unlimited free removal."
+        "answer": "You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a maximum reward balance of 300 Credits. Reward and purchased Credits share one balance across WatermarkGemini. Review the full cost before starting. See /pricing for rates and packages. Purchased Credits cannot be exchanged for cash."
       },
       {
         "enabled": true,
@@ -238,7 +238,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 4",
         "heading": "Process Still Images with Clear Privacy and Cost Terms",
-        "description": "The current WatermarkGemini image workspace accepts a single supported photo and requires Google sign-in before processing. Review the cost and permitted free-image allowance before starting. Uploaded files are kept in temporary private storage, not indefinitely public galleries, and are scheduled to expire.",
+        "description": "The image workspace accepts a single supported photo and requires Google sign-in before processing. Reward and purchased Credits share one balance across WatermarkGemini. Review the full cost before starting. Uploaded files use temporary private storage and are scheduled to expire.",
         "image": "/uploads/landing-20261114/grok-watermark-remover/Features_538x436/feature-04-before.webp",
         "imageAlt": "Real image workspace screenshot with quoted costs, not a fabricated tool UI.",
         "imagePosition": "right",

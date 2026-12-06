@@ -30,7 +30,7 @@ Important: “best” here means the best documented fit for a use case, not the
 
 | **Tool** | **Best use** | **Photos** | **Video** | **Free-use reality** |
 | --- | --- | --- | --- | --- |
-| WatermarkGemini | Online photo cleanup; short MP4 with fixed mark | Yes | MP4, limited | Eligible standard image uses; video needs allocated credits |
+| WatermarkGemini | Online photo cleanup; short MP4 with fixed mark | Yes | MP4, limited | Site-wide Credits; review the quoted cost |
 | WatermarkRemover.io | Automatic image cleanup | Yes | Separate tool listed | 3 free credits/month on published pricing page |
 | Cleanup.pictures | Manual brush for photos | Yes | No in this tool | Free exports limited to 720px |
 | Media.io | Online video watermark selection and repair | Other tools available | MP4 / MOV | Free trial credits; free exports may carry a watermark |
@@ -52,12 +52,12 @@ WatermarkGemini is designed for visible watermark, logo, text and stamp cleanup 
 
 ### What WatermarkGemini Can Do
 
-- Image support: one JPG/JPEG, PNG or WebP up to 10 MB. Standard image removal can use the available free image allowance; PRO and eligible brush refinement use processing credits.
+- Image support: one JPG/JPEG, PNG or WebP up to 10 MB. Reward and purchased Credits share one balance across WatermarkGemini.
 - Video support: one MP4 at 24 fps, up to 9 minutes and 100 MB. Choose automatic detection or a fixed selection for a watermark that stays in one area.
 - Review before export: the workflow offers original/result comparison and displays the processing cost before a task starts.
 - Privacy controls: uploaded files and outputs are scheduled for deletion after 24 hours, with temporary result links rather than permanent public image URLs.
 
-The trade-offs matter. The tool requires Google sign-in before processing. Video processing uses administrator-allocated credits rather than the free image allowance. There is no batch processing, dedicated PDF workflow or moving-watermark tracking. The final appearance depends on the background and mark; AI cannot reliably recover the exact hidden original pixels.
+The trade-offs matter. The tool requires Google sign-in before processing. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Sign in and review the full cost before starting. There is no batch processing, dedicated PDF workflow or moving-watermark tracking. The final appearance depends on the background and mark; AI cannot reliably recover the exact hidden original pixels.
 
 ![WatermarkGemini image and video entry points on the online upload interface.](/uploads/best-ai-watermark-remover/image2.png)
 
@@ -73,7 +73,7 @@ Video workspace in the supplied article: the fixed selection applies at the same
 
 2\. Review the local preview, then sign in with Google to open the image workspace and prepare the upload.
 
-3\. Check the available Standard or PRO processing option and the displayed cost. Use an eligible Standard free image use when available, or the appropriate credited mode.
+3\. Check the available Standard or PRO processing option and the displayed cost. Choose the appropriate operation and review its Credits cost before starting.
 
 4\. Start the supported cleanup. Review the original and processed views at full size, especially around letters, sharp edges, faces and textured areas.
 
@@ -160,7 +160,7 @@ See also [iPhone watermark remover apps](https://www.watermarkgemini.com/blog/be
 | Manual selection for one image | Cleanup.pictures | 720px free export may be too small |
 | Product photo touch-up | Photoroom | Retouch utility free; verify account and export |
 | Video experiment | Media.io | Trial credits/exports may be limited or watermarked |
-| Supported short MP4 with fixed mark | WatermarkGemini video | Video credits are separate; not a free-video promise |
+| Supported short MP4 with fixed mark | WatermarkGemini video | Site-wide Credits; 100 per started 2 seconds |
 
 For professional or print output, check dimensions, file format, download quality, subscription conditions and whether the vendor adds an export watermark. In 2026, a “best AI watermark remover free” query often points to limited free use rather than a no-conditions, unlimited service.
 
@@ -206,7 +206,7 @@ Do not assume so. Free tiers can limit image size, export resolution, number of 
 
 ### Which AI watermark remover is best for video?
 
-If you have a short fixed-watermark MP4 at 24 fps and within WatermarkGemini’s file limits, its video tool is one option, with allocated credits. Media.io is another browser-based choice for MP4/MOV clips and offers more than one selection method. Compare format support, motion handling, cost and the full-clip preview rather than selecting by brand name alone.
+If you have a short fixed-watermark MP4 at 24 fps and within WatermarkGemini’s file limits, its video tool is one option, with site-wide Credits. Media.io is another browser-based choice for MP4/MOV clips and offers more than one selection method. Compare format support, motion handling, cost and the full-clip preview rather than selecting by brand name alone.
 
 ### Can an AI watermark remover erase a watermark without blurring the image?
 

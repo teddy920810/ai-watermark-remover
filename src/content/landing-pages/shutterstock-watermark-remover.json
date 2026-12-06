@@ -21,19 +21,19 @@
         "number": "01",
         "title": "Confirm Rights and Obtain the Clean Asset",
         "description": "For a Shutterstock preview, license the image and download the official unwatermarked file. Only use editing tools when you have clear permission to modify an existing source.",
-        "imageAlt": "Confirm Rights and Obtain the Clean Asset — actual product interface or explicitly labeled planned workflow."
+        "imageAlt": "Confirm Rights and Obtain the Clean Asset — illustrative workflow."
       },
       {
         "number": "02",
         "title": "Select Only an Authorized Review Mark",
         "description": "If your own licensed file contains a temporary review overlay you are authorized to remove, upload a supported image, sign in and inspect the credit quote.",
-        "imageAlt": "Select Only an Authorized Review Mark — actual product interface or explicitly labeled planned workflow."
+        "imageAlt": "Select Only an Authorized Review Mark — illustrative workflow."
       },
       {
         "number": "03",
         "title": "Check the Edited Image and License Terms",
         "description": "Review any repaired area and compression differences, keep the original and relevant license records, and use the result only within the granted rights.",
-        "imageAlt": "Check the Edited Image and License Terms — actual product interface or explicitly labeled planned workflow."
+        "imageAlt": "Check the Edited Image and License Terms — illustrative workflow."
       }
     ]
   },
@@ -85,7 +85,7 @@
       {
         "enabled": true,
         "question": "Which image formats does the current tool accept?",
-        "answer": "The page describes JPG, PNG and WebP files up to 10 MB, with a JPG output. Confirm the current uploader limits and the estimated processing credits before submitting a permitted image."
+        "answer": "The page describes JPG, PNG and WebP files up to 10 MB, with a JPG output. Confirm the current uploader limits and the estimated Credits before submitting a permitted image."
       },
       {
         "enabled": true,
@@ -106,7 +106,7 @@
       "image": "/uploads/landing-20261114/shutterstock-watermark-remover/Hero_640x347/hero-01-before.webp",
       "imageAlt": "Start with the Official Licensed Shutterstock Download — authorized source image before cleanup or illustrative mark.",
       "afterImage": "/uploads/landing-20261114/shutterstock-watermark-remover/Hero_640x347/hero-01-after.webp",
-      "afterImageAlt": "Start with the Official Licensed Shutterstock Download — actual verified output, or clearly labeled planned/illustrative comparison."
+      "afterImageAlt": "Start with the Official Licensed Shutterstock Download — illustrative comparison, not a tested WatermarkGemini result."
     },
     {
       "id": "preview-2",
@@ -114,7 +114,7 @@
       "image": "/uploads/landing-20261114/shutterstock-watermark-remover/Hero_640x347/hero-02-before.webp",
       "imageAlt": "Clean Your Own Temporary Review Label — authorized source image before cleanup or illustrative mark.",
       "afterImage": "/uploads/landing-20261114/shutterstock-watermark-remover/Hero_640x347/hero-02-after.webp",
-      "afterImageAlt": "Clean Your Own Temporary Review Label — actual verified output, or clearly labeled planned/illustrative comparison."
+      "afterImageAlt": "Clean Your Own Temporary Review Label — illustrative comparison, not a tested WatermarkGemini result."
     },
     {
       "id": "preview-3",
@@ -122,7 +122,7 @@
       "image": "/uploads/landing-20261114/shutterstock-watermark-remover/Hero_640x347/hero-03-before.webp",
       "imageAlt": "Review an Approved Client Proof Image — authorized source image before cleanup or illustrative mark.",
       "afterImage": "/uploads/landing-20261114/shutterstock-watermark-remover/Hero_640x347/hero-03-after.webp",
-      "afterImageAlt": "Review an Approved Client Proof Image — actual verified output, or clearly labeled planned/illustrative comparison."
+      "afterImageAlt": "Review an Approved Client Proof Image — illustrative comparison, not a tested WatermarkGemini result."
     }
   ],
   "relatedTools": {
@@ -251,7 +251,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 4",
         "heading": "Online Image Review with Clear Limits",
-        "description": "For permitted edits, the current image workflow lists JPG, PNG or WebP input up to 10 MB and JPG output. Select a supported file, sign in and check the processing cost before proceeding. The result may change some pixels or compression, so compare it against the original. Do not promise free Shutterstock downloads, guaranteed perfect repair, or endorsement by the stock provider.",
+        "description": "For permitted edits, the current image workflow lists JPG, PNG or WebP input up to 10 MB and JPG output. Select a supported file, sign in and check the processing cost before proceeding. The result may change some pixels or compression, so compare it against the original. Image cleanup does not provide a stock license or guarantee perfect repair. WatermarkGemini is not endorsed by Shutterstock.",
         "image": "/uploads/landing-20261114/shutterstock-watermark-remover/Feature_538x436/feature-04-before.webp",
         "imageAlt": "Online Image Review with Clear Limits — same camera frame and matched target region.",
         "imagePosition": "right",

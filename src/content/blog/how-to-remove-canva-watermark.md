@@ -126,7 +126,7 @@ Published image upload entry.
 Published watermark-removal preview and Standard or PRO choices. Result and Compare are disabled in this view.  
 [https://www.watermarkgemini.com/uploads/best-ai-watermark-remover/image4.png](https://www.watermarkgemini.com/uploads/best-ai-watermark-remover/image4.png)
 
-1.  Review the displayed cost and start processing through the operation button. Free image uses and advanced processing credits follow separate rules, and new purchases may not be available.
+1.  Review the displayed cost and start processing through the operation button. Reward and purchased Credits share one balance across WatermarkGemini.
 2.  Compare the returned image at the former mark and nearby text or product edges. Request eligible refinement only when necessary and after reviewing its cost.
 3.  Download the accepted result through your browser, reopen it, and upload that new file into a duplicate Canva design. Recheck the image's crop and dimensions there.
 

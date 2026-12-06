@@ -25,7 +25,7 @@
       {
         "number": "02",
         "title": "Sign In and Review the Cost",
-        "description": "Open the image workspace, sign in with Google, and check the processing cost and any eligible free image uses. Start the visible-mark cleanup when the file and cost are acceptable; this does not scan or strip C2PA or SynthID."
+        "description": "Open the image workspace, sign in with Google, and review your Credits balance and the full cost. Start when the file and cost are acceptable. This visible-mark cleanup does not scan or strip C2PA or SynthID."
       },
       {
         "number": "03",
@@ -72,7 +72,7 @@
       {
         "enabled": true,
         "question": "Is this a free ChatGPT watermark remover?",
-        "answer": "New or upgraded Credits accounts receive 100 Credits on first sign-in and 100 Credits through daily check-in, up to a reward balance of 300 Credits. Older accounts may retain one initial free image use and one daily check-in use, up to three free uses. The workspace shows your account’s current unit, allowance and full operation cost before processing. Check /pricing for current package and checkout availability; purchases are available only when checkout is enabled."
+        "answer": "You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a maximum reward balance of 300 Credits. Reward and purchased Credits share one balance across WatermarkGemini. Review the full cost before starting. See /pricing for rates and packages. Purchased Credits cannot be exchanged for cash."
       },
       {
         "enabled": true,

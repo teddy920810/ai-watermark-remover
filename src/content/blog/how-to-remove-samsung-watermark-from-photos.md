@@ -37,7 +37,7 @@ Choose based on whether the photo is already saved, whether an original version 
 
 | **Method** | **Best fit** | **What to watch for** |
 | --- | --- | --- |
-| WatermarkGemini (online) | Saved photo; preserve the full frame; no desktop app | One image up to 10 MB; inspect the result; processing may return an unchanged copy |
+| WatermarkGemini (online) | Saved photo; preserve the full frame; no desktop app | One image up to 10 MB; inspect the result; review the quote and actual result |
 | Samsung Gallery Object Eraser | Supported Galaxy phone; small visible watermark | Menu differs by model and One UI; repair quality varies |
 | Revert to original | Original or reversible Galaxy Gallery edit still available | Not offered for every saved photo or exported copy |
 | Crop | Mark fully in an expendable corner | Removes part of the composition |
@@ -57,7 +57,7 @@ When a Samsung photo is already saved and the phone model name, date, or custom 
 - **Avoid complex desktop editing:** You can upload and process a supported photo in your browser rather than setting up manual clone or healing layers in Photoshop.
 - **Handle more than model-name labels:** The image tool is intended for visible text, dates, logos, and stamps—relevant to Galaxy model watermarks and camera date/time overlays.
 - **Review before accepting:** The site offers original-versus-result comparison so you can check surrounding colors, repeated textures, and affected edges before downloading.
-- **Clear practical limits:** It accepts a single JPG/JPEG, PNG, or WEBP image up to 10 MB. The homepage presents standard image processing as free, with Google sign-in before processing; the current output is JPG.
+- **Clear practical limits:** It accepts a single JPG/JPEG, PNG, or WEBP image up to 10 MB. You receive 100 Credits on first sign-in to try the tool for free. Standard removal costs 100 Credits per image. Gifted and purchased Credits work across all Credits-based tools; the current output is JPG.
 
 For example, consider a travel photo with a Samsung model name in the lower-left sky. Cropping may cut into the intended framing, while online cleanup gives you a chance to review a version that retains the overall scene. A date stamp across grass, hair, or fine architecture is harder: always inspect the returned details instead of assuming perfect restoration.
 
@@ -87,7 +87,7 @@ A useful before-and-after check depends on the background behind the watermark. 
 
 ![Three photographic watermarked scenes with sky, detailed meadow and architectural lines that demand different quality checks.](/uploads/how-to-remove-samsung-watermark-from-photos-figure-7.jpg)
 
-WatermarkGemini’s website displays illustrative comparison scenes, not independently verified Samsung-specific before-and-after tests. Actual output depends on the file, and the current Terms of Use state that demo processing may return an unchanged copy. Treat the result as something to evaluate, not as a guaranteed clean removal.
+WatermarkGemini’s website displays illustrative comparison scenes, not independently verified Samsung-specific before-and-after tests. Upload an eligible image, review the cost and inspect the processed result before downloading. Results vary by source.
 
 **When to use another method:** If the watermark covers a face, handwritten text, an identification number, or other important detail, restoring a genuine original may be preferable to a generated repair. Always keep the unedited source.
 
@@ -177,7 +177,7 @@ Use Gallery’s Object Eraser or AI Erase if your Galaxy phone supports it, or u
 
 ### How Can I Remove a Samsung Watermark from Photos Online for Free?
 
-WatermarkGemini currently offers free standard image processing for one supported JPG/JPEG, PNG, or WEBP photo up to 10 MB, with Google sign-in required before processing. Review the result before downloading; the Terms of Use note that demo processing may return an unchanged image.
+Try Samsung photo watermark removal for free with the 100 Credits on first sign-in. Standard removal costs 100 Credits per image. Gifted and purchased Credits work across all Credits-based tools. Upload one JPG/JPEG, PNG or WebP image up to 10 MB, sign in and review the full quote before processing.
 
 ### Does Turning Off the Samsung Camera Watermark Remove It from Existing Photos?
 

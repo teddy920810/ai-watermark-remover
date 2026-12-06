@@ -125,7 +125,7 @@ The [site's image workflow guide](https://www.watermarkgemini.com/blog/best-ai-w
 
 1.  Open the linked Grok image page and choose **Open workspace** if the landing-page upload is unavailable. Select the image watermark operation. Use one JPG, PNG, or WebP no larger than 10 MB and keep the original.
 2.  Choose your illustration and confirm that the preview shows the intended image. Check that the visible mark is the part you are authorized to remove, rather than required attribution or meaningful content.
-3.  Sign in when prompted. Select the available Standard or PRO image mode and read the processing quote. A free image allowance is account-dependent; do not assume one is available.
+3.  Sign in when prompted. Select the available Standard or PRO image mode and read the processing quote. Reward and purchased Credits share one balance across WatermarkGemini.
 4.  Use the workspace's **Remove watermarks** processing action only after reviewing the operation and cost. Wait for the returned result before making further edits.
 5.  Compare the repaired region at full size. Look for altered letters you intended to keep, damaged hair, broken straight lines, and repeated textures. Use offered refinement only when its scope and additional cost are clear.
 6.  Download the accepted image. The documented still-image workflow returns JPG; your browser's download preference determines the destination. Give the edited version a new filename and retain the source.

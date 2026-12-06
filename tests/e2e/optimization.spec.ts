@@ -111,7 +111,7 @@ test('the tool list distinguishes no sign-in from account allowances', async ({ 
   await page.goto('/app?view=tools');
   await expect(page.getByText('Ready for everyone. No account or Credits needed.')).toBeVisible();
   await expect(page.getByRole('heading', { name: /Sign-in tools/i })).toBeVisible();
-  await expect(page.getByText(/Older accounts may have free image uses/)).toBeVisible();
+  await expect(page.getByText('Use your gifted and purchased Credits with any Credits-based tool. Each tool shows its cost before you start.', { exact: true })).toBeVisible();
 });
 
 test('only the selected hero sample requests full comparison images', async ({ page }) => {

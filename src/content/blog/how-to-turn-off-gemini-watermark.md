@@ -124,7 +124,7 @@ WatermarkGemini is not the Gemini Apps Media Watermark setting. Use the native s
 - Automatic visible-overlay detection for watermarks, logos, text, stamps, signatures, and visible AI-image marks.
 - Single-image browser workflow for JPG, JPEG, PNG, or WEBP files up to 10 MB.
 - Before-and-after comparison so you can inspect edges, textures, colors, and nearby details before downloading.
-- Current homepage guidance says to review the cost before starting; eligible standard results can be refined with a brush using administrator-allocated processing credits.
+- Current homepage guidance says to review the cost before starting; eligible standard results can be refined with a brush for 100 Credits per operation. Credits work site-wide.
 - Private upload positioning: the homepage states that uploads and results are scheduled for deletion after 24 hours.
 - Free processing and download with Google sign-in required before processing.
 

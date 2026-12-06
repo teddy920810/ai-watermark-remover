@@ -28,7 +28,7 @@
       {
         "number": "02",
         "title": "Choose a Small Fixed Region and Review Credits",
-        "description": "In the video workspace, sign in and select a tight fixed area around the distraction, or test automatic mark detection for overlay-like items. The area stays active for every frame, including frames when the object is absent. Confirm the quote and allocated video credits first.",
+        "description": "Sign in and select a tight fixed area around the distraction, or use automatic detection for a visible overlay. The area applies throughout the clip, including frames where the object is absent. Review your Credits balance and the full quote before starting.",
         "image": "/uploads/landing-new-20261114/remove-object-from-video/feature-04.webp",
         "imageAlt": "Illustrative remove object from video use case 4: check real file limits, credits and privacy, showing one matched scene without cropping or missing subjects."
       },
@@ -109,7 +109,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 4",
         "heading": "Check Real File Limits, Credits and Privacy",
-        "description": "The currently documented video workspace processes one compatible MP4 at 24 fps, up to 9 minutes and 100 MB. Google sign-in and administrator-allocated processing credits are required; standard photo free uses are separate. Fixed-area cleanup and automatic watermark detection are the documented controls. Uploads and results use private temporary storage scheduled for deletion after around 24 hours; avoid unsupported claims about prompt selection, multi-keyframe tracking or batch exports.",
+        "description": "The currently documented video workspace processes one compatible MP4 at 24 fps, up to 9 minutes and 100 MB. Google sign-in and sufficient Credits are required. Reward and purchased Credits share one balance across WatermarkGemini. Video processing costs 100 Credits per started 2 seconds. Fixed-area cleanup and automatic watermark detection are the documented controls. Uploads and results use private temporary storage scheduled for deletion after around 24 hours; avoid unsupported claims about prompt selection, multi-keyframe tracking or batch exports.",
         "image": "/uploads/landing-20261121/remove-object-from-video/Feature_04_Before_640x347.png",
         "imageAlt": "Illustrative before view of a laptop and camera with an orange item on the desk.",
         "imagePosition": "right",
@@ -216,7 +216,7 @@
       {
         "enabled": true,
         "question": "Is remove object from video free?",
-        "answer": "Not on the currently documented WatermarkGemini video workflow. Video processing requires allocated credits, with the quote displayed before processing. Free standard image operations are a separate allowance; the image free balance is not an unlimited video trial."
+        "answer": "You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a reward balance capped at 300 Credits. Reward and purchased Credits work across WatermarkGemini. Review the full cost before starting. Video processing costs 100 Credits per started 2 seconds."
       },
       {
         "enabled": true,

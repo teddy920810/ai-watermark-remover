@@ -107,9 +107,9 @@ Keep the source and work through the cleanup separately from any Meta disclosure
 2.  Cover the complete distraction, including a related shadow when necessary. Refine the selection so it stays away from the subject you want to preserve.
 3.  Read the displayed quote and start only when its cost is acceptable. Wait for completion rather than saving the masked preview.
 
-![WatermarkGemini diagnostic mask and a quote of one free image use](/uploads/blog-20261114/does-meta-ai-watermark-images/figure-2.jpg)
+![WatermarkGemini diagnostic selection and processing preview](/uploads/blog-20261114/does-meta-ai-watermark-images/figure-2.jpg)
 
-*Actual one-free-use quote from our diagnostic test. The diagonal mask spill on the laptop should be undone before a production edit; this test was not a flawless selection. Photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized and edited. [Image source](https://www.watermarkgemini.com/remove-object) [Photo and license](https://commons.wikimedia.org/wiki/File:Coffee_cup_next_to_laptop_on_wooden_table_in_cozy_indoor_workspace_during_daytime.jpg)*
+*Diagnostic selection from our test. The diagonal mask spill on the laptop should be undone before a production edit; this test was not a flawless selection. Photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized and edited. [Image source](https://www.watermarkgemini.com/remove-object) [Photo and license](https://commons.wikimedia.org/wiki/File:Coffee_cup_next_to_laptop_on_wooden_table_in_cozy_indoor_workspace_during_daytime.jpg)*
 
 1.  Compare the original and result, download the PNG and open it outside the browser. If important detail changes, return to the source or revise the selection.
 

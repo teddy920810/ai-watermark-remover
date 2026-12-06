@@ -116,9 +116,9 @@ WatermarkGemini’s Object Remover can be considered for this visible cleanup. I
 2.  Confirm Remove object, then use Brush or Lasso to cover the complete distraction. Include a shadow only if it should disappear.
 3.  Refine the mask with Eraser or Undo, keeping it off important neighboring content. Inspect the actual processing quote before starting.
 
-![WatermarkGemini diagnostic mask and a quote of one free image use](/uploads/blog-20261114/seedream-5-5-watermark/figure-2.jpg)
+![WatermarkGemini diagnostic selection and processing preview](/uploads/blog-20261114/seedream-5-5-watermark/figure-2.jpg)
 
-*Actual one-free-use quote from our diagnostic test. The diagonal mask spill on the laptop should be undone before a production edit; this test was not a flawless selection. Photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized and edited. [Image source](https://www.watermarkgemini.com/remove-object) [Photo and license](https://commons.wikimedia.org/wiki/File:Coffee_cup_next_to_laptop_on_wooden_table_in_cozy_indoor_workspace_during_daytime.jpg)*
+*Diagnostic selection from our test. The diagonal mask spill on the laptop should be undone before a production edit; this test was not a flawless selection. Photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized and edited. [Image source](https://www.watermarkgemini.com/remove-object) [Photo and license](https://commons.wikimedia.org/wiki/File:Coffee_cup_next_to_laptop_on_wooden_table_in_cozy_indoor_workspace_during_daytime.jpg)*
 
 1.  Wait for completion and use Original, Result and Compare to check the repair. Return to the source if important detail changes.
 2.  Download the PNG before the temporary result expires. Open the saved file and inspect the repaired region, edges and text at full size.

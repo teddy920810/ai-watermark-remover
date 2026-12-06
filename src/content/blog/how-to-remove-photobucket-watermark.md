@@ -66,10 +66,10 @@ Our tool, WatermarkGemini, offers a browser-based image cleanup workflow for vis
 
 - **Automatic detection:** For an authorized local backup, automatic detection can offer a starting point for a visible overlay.
 - **AI-assisted reconstruction:** The tool is designed to rebuild the area around a mark using nearby image information. Inspect fine details, color transitions and compression artifacts; complex details may still need a different source image. A large Photobucket mark can cross many textures; check each affected area and seek the original if important detail is obscured.
-- **Optional refinement:** The site lists brush refinement as an advanced mode, with processing credits. Check its availability and cost before using it.
+- **Optional refinement:** The site lists brush refinement as an advanced mode, with Credits. Check its availability and cost before using it.
 - **Compare before saving:** The advertised workflow includes reviewing the returned result against the original before download. This is useful for spotting marks that remain and details that have changed.
 
-For the current image workflow, the website lists JPG, PNG and WebP files up to 10 MB. Standard images can use available free image uses; advanced modes may require credits. Sign-in is required before upload and processing. See the [WatermarkGemini image tool](https://www.watermarkgemini.com/) for current conditions.
+For the current image workflow, the website lists JPG, PNG and WebP files up to 10 MB. Reward and purchased Credits share one balance across WatermarkGemini. Sign-in is required before upload and processing. See the [WatermarkGemini image tool](https://www.watermarkgemini.com/) for current conditions.
 
 #### How to Use WatermarkGemini for Photobucket Photos
 

@@ -124,7 +124,7 @@ WatermarkGemini is an online video watermark remover for common visible overlays
 - You want to compare an AI-reconstructed region with the original before deciding whether the result is acceptable.
 - You do not need moving-watermark tracking: a fixed selection applies to the same area throughout the clip.
 
-The service currently specifies MP4 at 24 fps, up to 9 minutes and 100 MB. It offers automatic detection or fixed-area selection. Video processing requires credits allocated by an administrator; the site shows the cost before processing, and the free image allowance is separate. These restrictions matter for anyone searching “remove Filmora watermark online free”: WatermarkGemini should not be presented as a free, unlimited Filmora video remover.
+The service currently specifies MP4 at 24 fps, up to 9 minutes and 100 MB. It offers automatic detection or fixed-area selection. Video processing requires credits allocated by an administrator; the site shows the cost before processing, and reward and purchased Credits work site-wide. These restrictions matter for anyone searching “remove Filmora watermark online free”: WatermarkGemini should not be presented as a free, unlimited Filmora video remover.
 
 ### Step-by-Step: Clean a Compatible Filmora Video
 
@@ -138,7 +138,7 @@ The service currently specifies MP4 at 24 fps, up to 9 minutes and 100 MB. It of
 
 3\. Sign in when prompted, let the compatibility check complete, and choose automatic detection or a fixed area around the visible mark.
 
-4\. Examine the selected region and the quoted processing credits. Start only if the allocation and preview meet your needs.
+4\. Examine the selected region and the quoted Credits. Start only if the allocation and preview meet your needs.
 
 5\. Compare the returned video with the original. Scrub through the entire marked sequence and play the sound; watch for shimmer, smearing, unstable edges and newly distorted objects.
 
@@ -159,7 +159,7 @@ The cost depends on whether you qualify for an official free export, need ongoin
 | New-user free export | Potentially $0 for one clean export | One per eligible Wondershare ID; complete within 3 days after redemption |
 | Refer-a-friend reward | Potentially $0 with qualifying reward | Eligibility and redemption benefits vary |
 | Filmora paid plan | Example US prices: $49.99/year Basic; $79.99 perpetual | Confirm current platform/version restrictions and checkout price |
-| WatermarkGemini online video cleanup | Administrator-allocated video credits | Not covered by normal free image uses; repair is not guaranteed |
+| WatermarkGemini online video cleanup | Site-wide Credits | 100 Credits per started 2 seconds; repair is not guaranteed |
 
 Verify Filmora prices directly on the [official Filmora plans page](https://filmora.wondershare.com/shop/buy/buy-video-editor.html) before making a purchase.
 
@@ -199,7 +199,7 @@ No. A subscription or applicable license allows a fresh watermark-free export fr
 
 ### Can I Remove a Filmora Watermark Online for Free?
 
-Some tools offer limited previews or trials, but “free” varies by service and may exclude the final download. WatermarkGemini’s video workflow specifically requires administrator-allocated credits; its free image uses do not make video processing free. Check pricing, upload conditions and rights before choosing any tool.
+Some tools offer limited previews or trials, but “free” varies by service and may exclude the final download. WatermarkGemini's video workflow uses site-wide Credits at 100 Credits per started 2 seconds. Reward and purchased Credits can both cover the quoted cost. Check pricing, upload conditions and rights before choosing any tool.
 
 ### Will Removing a Watermark Damage Video Quality?
 

@@ -132,7 +132,7 @@
       {
         "number": "02",
         "title": "Remove the Visible Gemini Watermark",
-        "description": "Sign in with Google to prepare the image, then check the displayed cost and any eligible free image uses before starting. WatermarkGemini processes the visible marked area; it does not remove invisible SynthID or other provenance information.",
+        "description": "For cloud image processing, sign in with Google and review your Credits balance and the full cost before starting. Credits work site-wide. Visible-mark cleanup does not remove invisible SynthID or other provenance information.",
         "imageAlt": "Illustration of visible watermark processing"
       },
       {
@@ -181,8 +181,8 @@
       {
         "enabled": true,
         "eyebrow": "FEATURE 4",
-        "heading": "Free Image Uses, Clear Costs and Private Uploads",
-        "description": "Eligible standard image operations can use limited free image uses. The current allowance provides one use when you first sign in and another through daily check-in, with a maximum free-use balance of three. The workspace shows the processing cost before you start. Submitted files and results use private temporary storage and are generally scheduled to expire after about 24 hours, although actual deletion can occur later. Review the Privacy Policy before uploading sensitive material.",
+        "heading": "Site-Wide Credits, Clear Costs and Private Uploads",
+        "description": "You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a maximum reward balance of 300 Credits. Reward and purchased Credits share one balance across WatermarkGemini. Review the full cost before starting. See /pricing for rates and packages. The separate free Gemini tool processes supported files locally without sign-in or Credits. Cloud uploads and results use private temporary storage and are scheduled to expire after about 24 hours. Review the Privacy Policy before uploading sensitive material.",
         "image": "/uploads/landing-20261114/gemini-watermark-remover/Feature_538x436/feature-04-before.webp",
         "imageAlt": "Illustrative upload and private workflow concept",
         "imagePosition": "right",
@@ -215,7 +215,7 @@
       {
         "enabled": true,
         "question": "Is Gemini Watermark Remover free to use?",
-        "answer": "The separate free Gemini tool at /app/free/gemini processes supported files locally without sign-in or Credits. Cloud image processing has separate rules. New or upgraded Credits accounts receive 100 Credits on first sign-in and 100 Credits through daily check-in, up to a reward balance of 300 Credits. Older accounts may retain one initial free image use and one daily check-in use, up to three free uses. The workspace shows your account’s current unit, allowance and full operation cost before processing. Check /pricing for current package and checkout availability; purchases are available only when checkout is enabled."
+        "answer": "The separate free Gemini tool at /app/free/gemini processes supported files locally without sign-in or Credits. Cloud image processing has separate rules. You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a maximum reward balance of 300 Credits. Reward and purchased Credits share one balance across WatermarkGemini. Review the full cost before starting. See /pricing for rates and packages. Purchased Credits cannot be exchanged for cash."
       },
       {
         "enabled": true,

@@ -91,7 +91,7 @@ This is conditional pixel cleanup. It cannot recover the precise words the gener
 - **Fixed-area selection:** allows a small screen-space box around a stationary garbled block when automatic detection is unsuitable.
 - **AI region reconstruction:** attempts to fill the removed text area from surrounding visual information, providing a background on which you can place real type in the editor.
 
-The [current page](https://www.watermarkgemini.com/remove-text-from-video) lists MP4 at 24 fps, up to nine minutes and 100 MB. Video processing uses allocated credits and requires sign-in and a cost review. It is not a documented moving-sign tracking workflow.
+The [current page](https://www.watermarkgemini.com/remove-text-from-video) lists MP4 at 24 fps, up to nine minutes and 100 MB. Video processing costs 100 Credits per started 2 seconds. Reward and purchased Credits work site-wide. Review the full cost before starting. Google sign-in is required for processing. It is not a documented moving-sign tracking workflow.
 
 ### Steps for an eligible clip
 
@@ -104,7 +104,7 @@ The [current page](https://www.watermarkgemini.com/remove-text-from-video) lists
 1.  Keep the original and export an authorized MP4 meeting the listed limits. Inspect the full text region over the whole shot; if it moves or changes size, choose tracking, a deliberate cover, or regeneration instead.
 2.  Open the [video text remover](https://www.watermarkgemini.com/remove-text-from-video), enter the video workspace, and choose **Upload file**. Confirm that the preview is the intended clip.
 3.  Use the documented automatic detection or **Fixed area** controls where available. For irregular glyphs, a tight fixed box may be more appropriate. Include the complete visible lettering without needlessly covering nearby product edges.
-4.  Sign in if prompted. Check the separate video processing balance and quoted cost. Do not assume purchased image credits or an image free-use balance can pay for video work.
+4.  Sign in if prompted. Review your Credits balance and the full quoted cost. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Sign in and review the full cost before starting.
 5.  Start with **Remove watermarks** only after confirming the operation. Wait for a returned result, then watch the repaired area while objects and lighting move behind it.
 6.  Reject output with leftover strokes, flickering fill, changed labels, or damaged subject detail. If the result is suitable, download the returned MP4 through your browser's configured save location under a new filename.
 7.  Import that accepted clip back into the editor and add the approved text layer. Export and inspect again, because cleanup alone has not corrected the message.

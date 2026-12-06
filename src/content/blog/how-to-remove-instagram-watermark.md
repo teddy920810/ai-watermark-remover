@@ -58,7 +58,7 @@ There is a trade-off: AI must infer what was hidden under the watermark. A small
 
 4. **Choose the removal area.** Try automatic detection, or draw a fixed region around the logo or username if it remains in one spot. Keep the selection as tight as the tool allows without cutting through the letters.
 
-5. **Review the credit quote and process.** Check the credits required before confirming. Video-processing credits must first be allocated to your account by an administrator.
+5. **Review the credit quote and process.** Check the credits required before confirming. Video watermark removal costs 100 Credits per started 2 seconds. Gifted and purchased Credits work across all Credits-based tools, including video. Review the full cost before starting.
 
 6. **Preview carefully and download.** Watch the beginning, middle and end of the clip; inspect the repaired background, check that speech or music still plays as expected, then download the processed MP4 if it looks acceptable.
 
@@ -80,7 +80,7 @@ A useful comparison tests two situations separately. **Case A: a fixed logo on a
 
 ### WatermarkGemini Video Requirements and Limitations
 
-As listed on the [current product page](https://www.watermarkgemini.com/video-watermark-remover), the workspace accepts **one MP4, 24 fps, up to 9 minutes and 100 MB**. Video processing requires **administrator-allocated credits**, with a quote shown before you proceed. It does **not support moving-watermark tracking**. Re-encoding and AI reconstruction can affect local detail, and output quality varies with the source. These conditions are more useful to know in advance than a promise of “free, lossless removal.”
+As listed on the [current product page](https://www.watermarkgemini.com/video-watermark-remover), the workspace accepts **one MP4, 24 fps, up to 9 minutes and 100 MB**. Video processing costs **100 Credits per started 2 seconds**, with a quote shown before you proceed. Gifted and purchased Credits work across all Credits-based tools, including video. It does **not support moving-watermark tracking**. Re-encoding and AI reconstruction can affect local detail, and output quality varies with the source. These conditions are more useful to know in advance than a promise of “free, lossless removal.”
 
 ![Same travel Reel frame with original sharp detail and a simulated blurred repair patch.](/uploads/how-to-remove-instagram-watermark-figure-8.jpg)
 
@@ -161,7 +161,7 @@ There is no single best option for every file. Choose based on what you actually
 
 ### How Can I Remove an Instagram Reel Watermark Online for Free?
 
-If you have the original project, re-exporting costs nothing extra. Cropping with a phone editor is another free workaround. Some online AI removers offer limited previews, but “online” does not mean “unlimited free.” WatermarkGemini currently requires administrator-assigned video credits; check the quote before processing.
+If you have the original project, re-exporting costs nothing extra. Cropping with a phone editor is another free workaround. Some online AI removers offer limited previews, but “online” does not mean “unlimited free.” Video watermark removal costs 100 Credits per started 2 seconds. Gifted and purchased Credits work across all Credits-based tools, including video. Review the full cost before starting.
 
 ### Can You Remove an Instagram Watermark from a Downloaded Reel?
 

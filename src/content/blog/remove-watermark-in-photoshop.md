@@ -120,7 +120,7 @@ Published image upload entry.
 Published watermark-removal preview and Standard or PRO choices. Result and Compare are disabled in this view.  
 [https://www.watermarkgemini.com/uploads/best-ai-watermark-remover/image4.png](https://www.watermarkgemini.com/uploads/best-ai-watermark-remover/image4.png)
 
-1.  Read the cost on the processing button, then start the selected operation. Standard free image uses and advanced processing credits are separate balances.
+1.  Read the cost on the processing button, then start the selected operation. Reward and purchased Credits share one balance across WatermarkGemini.
 2.  Compare the returned result with the original. If eligible refinement is available, correct only the remaining problem and review its new cost before another request.
 3.  Download the accepted file to your browser's chosen location. Reopen it and inspect dimensions, repaired edges, and any transparency needed for the next layout.
 

@@ -106,11 +106,11 @@ These capabilities support a local visual repair. They do not establish control 
 *WatermarkGemini brush selection over a cup in a licensed desk photo. Test photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized source and edited result. One free test, November 14, 2026. [Image source](https://www.watermarkgemini.com/remove-object) [Photo and license](https://commons.wikimedia.org/wiki/File:Coffee_cup_next_to_laptop_on_wooden_table_in_cozy_indoor_workspace_during_daytime.jpg)*
 
 1.  Inspect the selection around neighboring text, faces and product edges. Refine with Eraser or Undo before starting.
-2.  Read the actual processing quote. Start only when the stated cost is acceptable; a free allowance is account-specific and can change.
+2.  Read the actual processing quote. Start only when the stated cost is acceptable; reward and purchased Credits work site-wide.
 
-![WatermarkGemini diagnostic mask and a quote of one free image use](/uploads/blog-20261114/qwen-studio-watermark/figure-2.jpg)
+![WatermarkGemini diagnostic selection and processing preview](/uploads/blog-20261114/qwen-studio-watermark/figure-2.jpg)
 
-*Actual one-free-use quote from our diagnostic test. The diagonal mask spill on the laptop should be undone before a production edit; this test was not a flawless selection. Photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized and edited. [Image source](https://www.watermarkgemini.com/remove-object) [Photo and license](https://commons.wikimedia.org/wiki/File:Coffee_cup_next_to_laptop_on_wooden_table_in_cozy_indoor_workspace_during_daytime.jpg)*
+*Diagnostic selection from our test. The diagonal mask spill on the laptop should be undone before a production edit; this test was not a flawless selection. Photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized and edited. [Image source](https://www.watermarkgemini.com/remove-object) [Photo and license](https://commons.wikimedia.org/wiki/File:Coffee_cup_next_to_laptop_on_wooden_table_in_cozy_indoor_workspace_during_daytime.jpg)*
 
 1.  Review Original, Result and Compare after processing. Download the PNG while the temporary result is available, then open the local file and check it at full size.
 
@@ -118,7 +118,7 @@ These capabilities support a local visual repair. They do not establish control 
 
 *WatermarkGemini completed cup removal with Download PNG available. Test photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized source and edited result. One free test, November 14, 2026. [Image source](https://www.watermarkgemini.com/remove-object) [Photo and license](https://commons.wikimedia.org/wiki/File:Coffee_cup_next_to_laptop_on_wooden_table_in_cozy_indoor_workspace_during_daytime.jpg)*
 
-The single test for this article used a publicly licensed desk photo, not a Qwen watermark. One free image use produced a downloadable 1920 × 1282 PNG with the cup removed. The diagnostic mask included overspill onto the laptop, and full-size inspection showed small bright residuals. The output still needs quality review. This establishes that tested object-cleanup route only; it does not demonstrate removal of Qwen branding or hidden provenance.
+The single test for this article used a publicly licensed desk photo, not a Qwen watermark. The test produced a downloadable 1920 × 1282 PNG with the cup removed. The diagnostic mask included overspill onto the laptop, and full-size inspection showed small bright residuals. The output still needs quality review. This establishes that tested object-cleanup route only; it does not demonstrate removal of Qwen branding or hidden provenance.
 
 If the result changes important details or leaves an obvious repair, return to the source and revise the selection or use an unmarked original supplied through a permitted route. Do not stack repeated generative edits until you lose track of which parts of the asset remain accurate.
 

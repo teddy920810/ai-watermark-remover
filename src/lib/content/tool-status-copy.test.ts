@@ -5,14 +5,6 @@ import { contentImages } from '../../../scripts/lib/content-baseline.mjs';
 import baseline from '../../../tests/fixtures/seo-content-baseline.json';
 
 const directory = new URL('../../content/landing-pages/', import.meta.url);
-// Preserve the operations labels except for the subsequently authorized Facebook update.
-const operatorLabels: Record<string, string> = {
-  'kling-watermark-remover.json': 'KLING WATERMARK REMOVER · Coming Soon',
-  'remove-subtitle-from-video.json': 'REMOVE SUBTITLE FROM VIDEO · COMING SOON',
-  'sora-watermark-remover.json': 'SORA WATERMARK REMOVER · Coming Soon',
-  'tiktok-watermark-remover.json': 'TIKTOK WATERMARK REMOVER · Coming Soon',
-  'veo-watermark-remover.json': 'VEO WATERMARK REMOVER · Coming Soon',
-};
 
 describe('tool status copy requested by the content owner', () => {
   it('makes Facebook available through the existing video operation without changing editorial media', () => {
@@ -29,12 +21,16 @@ describe('tool status copy requested by the content owner', () => {
     expect(page.cta.buttonLabel).toBe('Upload video');
     expect(contentImages(page)).toEqual(baseline.files.find(record => record.file === file)?.images);
   });
-  it.each(readdirSync(directory).filter(file => file.endsWith('.json')))('preserves the content-owner availability wording in %s', file => {
+  it.each(readdirSync(directory).filter(file => file.endsWith('.json')))('does not advertise an upcoming feature in %s', file => {
     const page = JSON.parse(readFileSync(new URL(file, directory), 'utf8'));
-    if (operatorLabels[file]) {
-      expect(page.eyebrow).toBe(operatorLabels[file]);
-      expect(page.statusLabel).toBeUndefined();
-    } else expect(JSON.stringify(page)).not.toMatch(/coming\s+soon/i);
+    expect(JSON.stringify(page)).not.toMatch(/com(?:e|ing)\s+soon/i);
+  });
+
+  it.each(['sora-watermark-remover', 'veo-watermark-remover', 'kling-watermark-remover', 'capcut-watermark-remover', 'instagram-watermark-remover', 'remove-subtitle-from-video'])('routes %s to the existing video operation', slug => {
+    const page = JSON.parse(readFileSync(new URL(`${slug}.json`, directory), 'utf8'));
+    expect(pageRecommendation(page)).toEqual({ operation: 'video-watermark' });
+    const descriptions = [page.intro, page.features.intro, ...page.features.items.map((item: { description: string }) => item.description)];
+    expect(descriptions.join('\n')).not.toMatch(/future[^\n]{0,50}workflow|will publish supported export|capabilities still need verification|upcoming/i);
   });
 
   it('removes Coming Soon from every header navigation link', () => {

@@ -72,7 +72,7 @@ Use the [WatermarkGemini Video Watermark Remover](https://www.watermarkgemini.co
 
 1.  Open the video workspace with a separate eligible MP4. In the local preview, scrub past the section containing the mark.
 2.  Draw a fixed area if the logo stays within one rectangle. For a clear logo with an uncertain location, inspect the automatic selection. Return to your timeline if the mark travels far outside the region.
-3.  Sign in, review the displayed cost and allocated video credits, and start only when the selection and quote make sense.
+3.  Sign in, review the displayed cost and available Credits, and start only when the selection and quote make sense.
 4.  Play the returned video, then download the MP4. Reopen it independently and check the sound, duration, original framing and edges near the patch. If repair flickers or changes a face, review a shorter excerpt or return to a clean source.
 
 [See the fixed-area video workflow](https://www.watermarkgemini.com/blog/remove-hardcoded-subtitles-from-video).

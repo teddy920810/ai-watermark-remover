@@ -24,7 +24,7 @@ For a browser edit of a fixed mark on an eligible MP4, WatermarkGemini is the fi
 
 [Open WatermarkGemini Video Watermark Remover](https://www.watermarkgemini.com/video-watermark-remover)
 
-Use this route for a fixed label on a supported MP4 handoff or a production clip that can be trimmed to one shot with a stable mark. The selected rectangle must be able to cover the overlay without masking unrelated detail for the affected duration. The workspace asks you to sign in and use administrator-assigned video processing credits. Free image uses and purchased image credits do not apply to this operation.
+Use this route for a fixed label on a supported MP4 handoff or a production clip that can be trimmed to one shot with a stable mark. The selected rectangle must be able to cover the overlay without masking unrelated detail for the affected duration. Sign in and review the full cost before starting. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Sign in and review the full cost before starting.
 
 For this workflow, see [video logo removal](https://www.watermarkgemini.com/remove-logo-from-video).
 

@@ -13,7 +13,7 @@ describe('CapCut operations content', () => {
   it('uses the approved copy while retaining the existing route and availability', () => {
     const page = JSON.parse(readFileSync(pageUrl, 'utf8'));
     expect(page).toMatchObject({
-      slug: 'capcut-watermark-remover', toolKind: 'watermark-remover', draft: false,
+      slug: 'capcut-watermark-remover', toolKind: 'video-watermark-remover', draft: false,
       title: 'CapCut Watermark Remover: Ending, Template & Video Fixes',
       heading: 'CapCut Watermark Remover for Ending Clips & Video Marks',
     });
@@ -33,7 +33,7 @@ describe('CapCut operations content', () => {
     ]);
     expect(page.faq.items).toHaveLength(11);
     expect(page.faq.items.find((item: { question: string }) => item.question.includes('available online')).answer)
-      .toContain('CapCut-specific workflow on this page is not live yet');
+      .toContain('Yes. This page uses the existing video watermark workspace');
     expect(page.cta.buttonHref).toBe('/video-watermark-remover');
     expect(JSON.stringify(page)).not.toMatch(/HOLD|Candidate copy:|Production placement|Asset preview:|Initial answers|future operations updates/);
   });

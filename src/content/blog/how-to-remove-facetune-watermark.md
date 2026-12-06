@@ -47,10 +47,10 @@ Our tool, WatermarkGemini, offers a browser-based image cleanup workflow for vis
 
 - **Automatic detection:** For a saved Facetune portrait, automatic detection can provide a starting point without recreating the original edit in the app.
 - **AI-assisted reconstruction:** The tool is designed to rebuild the area around a mark using nearby image information. Inspect skin texture, eyes and fine edges; complex details may still need a different source image. Zoom in on makeup, hair and small facial details after processing; these areas can make a repair more noticeable than an even background.
-- **Optional refinement:** The site lists brush refinement as an advanced mode, with processing credits. Check its availability and cost before using it.
+- **Optional refinement:** The site lists brush refinement as an advanced mode, with Credits. Check its availability and cost before using it.
 - **Compare before saving:** The advertised workflow includes reviewing the returned result against the original before download. This is useful for spotting marks that remain and details that have changed.
 
-For the current image workflow, the website lists JPG, PNG and WebP files up to 10 MB. Standard images can use available free image uses; advanced modes may require credits. Sign-in is required before upload and processing. See the [WatermarkGemini image tool](https://www.watermarkgemini.com/) for current conditions.
+For the current image workflow, the website lists JPG, PNG and WebP files up to 10 MB. Reward and purchased Credits share one balance across WatermarkGemini. Sign-in is required before upload and processing. See the [WatermarkGemini image tool](https://www.watermarkgemini.com/) for current conditions.
 
 #### How to Use WatermarkGemini for Facetune Photos
 
@@ -66,7 +66,7 @@ For the current image workflow, the website lists JPG, PNG and WebP files up to 
 
 ### Handle a Watermark in an Existing Facetune Video
 
-For an authorized saved video, [WatermarkGemini’s video tool](https://www.watermarkgemini.com/video-watermark-remover) describes processing a compatible MP4 without cropping. The published limits are 24 fps, up to 9 minutes and 100 MB. Its described workflow is to sign in, upload, select automatic detection or a fixed area, check the allocated credits and quoted cost, then process and compare the result. A fixed area stays in the same position and moving-watermark tracking is not supported.
+For an authorized saved video, [WatermarkGemini’s video tool](https://www.watermarkgemini.com/video-watermark-remover) describes processing a compatible MP4 without cropping. The published limits are 24 fps, up to 9 minutes and 100 MB. Its described workflow is to sign in, upload, select automatic detection or a fixed area, check your Credits balance and the quoted cost, then process and compare the result. A fixed area stays in the same position and moving-watermark tracking is not supported.
 
 Check the result throughout the video, including the sound and any facial details, and keep the original. If your project is still available, compare this route with a new export under Facetune’s current plan.
 

@@ -199,13 +199,14 @@ describe('Samsung and Instagram operations articles', () => {
     }
     for (const link of article.links) expect(body).toContain(link);
     if (article.name === 'instagram') {
-      expect(body).toContain('administrator-allocated credits');
+      expect(body).toContain('100 Credits per started 2 seconds');
       expect(body).toContain('does not support moving-watermark tracking');
       expect(body).toContain('not claims of completed WatermarkGemini tests');
       expect(body).not.toContain('https://www.watermarkgemini.com/instagram-watermark-remover');
       expect(body).toContain('Alpine lake travel Reel scene with a simulated blurred patch covering a corner username mark.');
     } else {
-      expect(body).toContain('demo processing may return an unchanged copy');
+      expect(body).toContain('Upload an eligible image, review the cost and inspect the processed result before downloading. Results vary by source.');
+      expect(body).not.toMatch(/demo processing|unchanged copy/i);
       expect(body).toContain('Turning off the camera option does not rewrite an exported photo.');
     }
   });

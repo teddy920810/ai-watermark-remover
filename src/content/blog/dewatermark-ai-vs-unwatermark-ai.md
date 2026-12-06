@@ -105,7 +105,7 @@ Reference image — image workspace and mode controls: [https://www.watermarkgem
 
 Reference image — image-preview tabs: [https://www.watermarkgemini.com/uploads/best-ai-watermark-remover/image11.png](https://www.watermarkgemini.com/uploads/best-ai-watermark-remover/image11.png)
 
-If processing is unavailable, first check file compatibility, sign-in, the selected operation, and the actual allowance shown in the workspace. Do not assume buying a credit package unlocks every advanced mode. Keep the original and use another suitable editor if the available operation cannot produce an acceptable result.
+If processing is unavailable, first check file compatibility, sign-in, the selected operation, and the actual allowance shown in the workspace. Credits work site-wide; the selected operation must still accept your file and have enough Credits for its full quote. Keep the original and use another suitable editor if the available operation cannot produce an acceptable result.
 
 ## Which one should you choose?
 

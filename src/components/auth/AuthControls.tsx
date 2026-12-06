@@ -102,12 +102,12 @@ export default function AuthControls() {
     const balanceFull = unified ? unified.dailyRewardAvailable === 0 : legacy ? legacy.balance >= legacy.cap : false;
     const checkInLabel = benefits?.checkedInToday
       ? 'Checked in today'
-      : balanceFull ? 'Balance full' : unified ? `Daily check-in +${unified.dailyRewardAvailable} Credits` : 'Daily check-in +1';
+      : balanceFull ? 'Balance full' : unified ? `Daily check-in +${unified.dailyRewardAvailable} Credits` : legacy ? 'Daily check-in +1' : 'Daily check-in';
     return (
       <div className="header-user-tools">
-        <section className="header-benefits" aria-label={unified ? 'Credits' : 'Free image uses'}>
-          <span title={benefitError ? 'Balance unavailable — open your account to retry' : unified ? 'Available Credits' : 'Free image uses'}>
-            <span className="header-benefit-label">{unified ? 'Credits ' : 'Free uses '}</span>
+        <section className="header-benefits" aria-label={legacy ? 'Free image uses' : 'Credits'}>
+          <span title={benefitError ? 'Balance unavailable — open your account to retry' : legacy ? 'Free image uses' : 'Available Credits'}>
+            <span className="header-benefit-label">{legacy ? 'Free uses ' : 'Credits '}</span>
             <strong>{benefitError ? '—' : unified ? unified.credits : legacy ? `${legacy.balance}/${legacy.cap}` : '…'}</strong>
             {benefitError && <span className="sr-only">Balance unavailable</span>}
           </span>
@@ -155,10 +155,10 @@ export default function AuthControls() {
               {benefitError ? 'Balance unavailable. Please try again.' : unified ? `${unified.credits} Credits` : legacy ? `Free uses ${legacy.balance}/${legacy.cap}` : 'Loading balance…'}
             </p>
             <a href="/app/image">Open workspace</a>
-            {!unified && <p className="account-balance">
+            {legacy && <p className="account-balance">
               {benefitError ? 'Purchased image credits unavailable' : legacy ? `Purchased image credits ${legacy.paidBalance ?? 0}` : 'Loading image credits…'}
             </p>}
-            <a href={unified ? '/app/credits' : '/pricing'}>{unified ? 'Credits & orders' : 'Buy image credits'}</a>
+            <a href={legacy ? '/pricing' : '/app/credits'}>{legacy ? 'Buy image credits' : 'Credits & orders'}</a>
             {benefitError ? <button type="button" onClick={loadBenefits} disabled={benefitPending}>{benefitPending ? 'Updating…' : 'Retry'}</button> : (
               <button className="account-menu-check-in" type="button" onClick={checkIn} disabled={benefitPending || !benefits || benefits.checkedInToday || balanceFull}>
                 {benefitPending ? 'Updating…' : checkInLabel}

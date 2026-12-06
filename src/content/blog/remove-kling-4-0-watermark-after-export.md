@@ -118,7 +118,7 @@ Published fixed-area preview. This screen is signed out and does not show a comp
 [https://www.watermarkgemini.com/uploads/best-ai-watermark-remover/image5.png](https://www.watermarkgemini.com/uploads/best-ai-watermark-remover/image5.png)
 
 1.  Use the available automatic mode or fixed-area selection. With a fixed area, cover the complete target and inspect what crosses that region later in the clip.
-2.  Sign in when required and review the current cost and processing allowance. Video needs separately allocated processing credits; a free image use is not a video entitlement.
+2.  Sign in when required and review the current cost and processing allowance. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Review the full cost before starting.
 3.  Start through the processing button displaying the quote. If the operation cannot start, stop at that point and use the source or another accepted workflow.
 4.  Review the returned video for moving texture, damaged edges, flicker, and audio changes. Download only an acceptable result and reopen the local MP4 to verify duration, dimensions, and synchronization.
 

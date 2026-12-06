@@ -52,7 +52,7 @@ Our tool, WatermarkGemini, offers a dedicated [online video watermark remover](h
 
 For this workflow, see [removing a fixed logo from an authorized video](https://www.watermarkgemini.com/remove-logo-from-video).
 
-The site currently lists one MP4 at **24 fps, up to 9 minutes and 100 MB**. Video uses processing credits, which the site says must be allocated by an administrator; review the quoted cost before starting. The site also says unsupported frame rates and nonzero rotation metadata need correction before upload.
+The site currently lists one MP4 at **24 fps, up to 9 minutes and 100 MB**. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Review the full cost before starting. The site also says unsupported frame rates and nonzero rotation metadata need correction before upload.
 
 #### How to Use WatermarkGemini for KineMaster Video
 

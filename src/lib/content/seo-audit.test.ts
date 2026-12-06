@@ -21,11 +21,11 @@ describe('authorized November 29 SEO audit', () => {
     expect(blog('how-to-remove-timestamp-from-video').body).not.toContain('https://support.apple.com/en-us/guide/imovie/mova56757e7e/mac');
     expect(blog('how-to-remove-watermark-tiktok').body).toContain('[Apple’s guide to cropping videos on iPhone](https://support.apple.com/en-za/guide/iphone/iph0f3ebb1dd/ios)');
   });
-  it('states both current and legacy allowance rules and avoids a hardcoded purchase pause', () => {
+  it('keeps the revised homepage on shared Credits and preserves other reviewed allowance copy', () => {
     for (const file of ['src/content/homepage/home.json', 'src/content/landing-pages/gemini-watermark-remover.json', 'src/content/landing-pages/chatgpt-watermark-remover.json']) {
       const faq = JSON.parse(readFileSync(file, 'utf8')).faq.items.map((item: { answer: string }) => item.answer).join(' ');
       expect(faq).toContain('100 Credits');
-      expect(faq).toContain('Older accounts');
+      expect(faq).not.toContain('Older accounts');
       expect(faq).not.toContain('new purchases are paused');
     }
     const gemini = JSON.parse(readFileSync('src/content/landing-pages/gemini-watermark-remover.json', 'utf8')).faq.items;

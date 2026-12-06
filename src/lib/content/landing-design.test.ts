@@ -43,7 +43,7 @@ describe('independent tool landing-page previews', () => {
     const privacy = gemini.features.items[3];
     expect(privacy.heading.trim().length).toBeGreaterThan(0);
     expect(privacy.description).toMatch(/private/i);
-    expect(privacy.description).toMatch(/free (?:processing balance|image uses)|processing cost/i);
+    expect(privacy.description).toMatch(/Credits.*across WatermarkGemini/i);
     expect(privacy.description).toMatch(/24 hours/i);
     expect(privacy.description).not.toMatch(/no credits to purchase|unlimited/i);
   });

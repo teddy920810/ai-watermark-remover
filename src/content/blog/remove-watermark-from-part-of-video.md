@@ -61,7 +61,7 @@ Use [WatermarkGemini’s video watermark remover](https://www.watermarkgemini.co
 
 1.  In your timeline editor, split at the first marked frame and again at the first clean frame. Do not create a gap. Export just the affected segment, preserving the project dimensions and frame rate where supported.
 2.  Upload the excerpt to WatermarkGemini. Confirm compatibility, use a fixed-area selection around the visible logo and scrub to check that the mark remains in the same location.
-3.  Review the quote and allocated video credits in the signed-in workspace for this exact excerpt. The public image plan does not establish a video balance. Start processing only after confirming the quoted cost.
+3.  Review the quote and your Credits balance in the signed-in workspace for this exact excerpt. Credits work site-wide. Start processing only after confirming the quoted cost.
 4.  Review the processing quote and confirm only if it fits. Preview the result in full and inspect moving detail behind the mark. Download the repaired clip.
 5.  Return the repaired clip to the original position in the timeline. Verify its frame count against the selected range. Trim correctly or redo the excerpt if the replacement would slip the following footage.
 6.  Compare both cut points and the audio against the untouched source. If the audio in the repaired excerpt changed, use the editor to keep the authorized original audio aligned where the project allows it.

@@ -34,7 +34,7 @@
     },
     {
       "file": "src/content/blog/how-to-remove-gpt-image-2-5-grain-noise.md",
-      "semanticSha256": "06fcf65d29862f42b7b94828a50afca9313b5747f72c3be089bc7bf8aed280af",
+      "semanticSha256": "bc7379669aed5743999ebbe93ed51873f7315338227cbf02f29f276728d591b8",
       "images": [
         {
           "path": "/frontmatter/coverImage",
@@ -60,7 +60,7 @@
           "alt": "Creator comparing two product photo versions beside a camera"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187"
+      "contentOwnerApproval": "Content owner explicitly approved these page corrections and their combined release on 2026-12-06; exact annotations are retained in the local release evidence."
     },
     {
       "file": "src/content/blog/how-to-remove-grok-watermark.md",
@@ -86,7 +86,7 @@
     },
     {
       "file": "src/content/blog/how-to-remove-instagram-watermark.md",
-      "semanticSha256": "76594613ee95ca79f5b4bf896adeb6460808e0d1afe2ceb3630baf95f476d0b3",
+      "semanticSha256": "bd3440675b21eb1d6e00c5935a35ee7fc17240e42ccffc4cc4161896cf6dfdf2",
       "images": [
         {
           "path": "/frontmatter/coverImage",
@@ -182,7 +182,7 @@
           "alt": "Clean vertical beach sunset video frame with no platform watermark."
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187"
+      "contentOwnerApproval": "Content owner explicitly approved these page corrections and their combined release on 2026-12-06; exact annotations are retained in the local release evidence."
     },
     {
       "file": "src/content/blog/how-to-remove-metadata-from-image.md",
@@ -216,7 +216,7 @@
     },
     {
       "file": "src/content/blog/how-to-remove-samsung-watermark-from-photos.md",
-      "semanticSha256": "b4940f79fc27400a8d521c4122351f6363199d6c8da4fce5a14db3bc1ca9313a",
+      "semanticSha256": "ef6721226bb5aa1166e42f11eb975b8ac1fbcc74936748416a3bcfae9dcd5aaa",
       "images": [
         {
           "path": "/frontmatter/coverImage",
@@ -297,7 +297,7 @@
           "alt": "Clean illustrative photo of alpine mountains and lake without visible phone model watermark."
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187"
+      "contentOwnerApproval": "Content owner explicitly approved these page corrections and their combined release on 2026-12-06; exact annotations are retained in the local release evidence."
     },
     {
       "file": "src/content/blog/remove-moving-watermark-from-video.md",
@@ -353,7 +353,7 @@
     },
     {
       "file": "src/content/homepage/home.json",
-      "semanticSha256": "8c1f053c7189d6abea08a042a23cbbf6e0fa2155c41bacd29d846d808392d666",
+      "semanticSha256": "28508522e425b7b090378dc744c7ccc221dde9421b3788de26727f8f959eee35",
       "images": [
         {
           "path": "/shareImage",
@@ -588,12 +588,12 @@
           "value": "Before-and-after architecture sketch showing a handwritten signature removed"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187",
+      "contentOwnerApproval": "Content owner explicitly approved these page corrections and their combined release on 2026-12-06; exact annotations are retained in the local release evidence.",
       "previousContentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/169"
     },
     {
       "file": "src/content/landing-pages/batch-watermark-remover.json",
-      "semanticSha256": "04db3dcc579839cb1d5a948d1b7d74713263319c430c12aa4e980d5c0dc55bdb",
+      "semanticSha256": "d24152edbf102bb9bda25445e678f943880e8f2c1b9a2838f066083430d28ae7",
       "images": [
         {
           "path": "/heroSamples/0/image",
@@ -708,11 +708,11 @@
           "value": "Illustrative after view of the same botanical print without the edition text."
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/170"
+      "contentOwnerApproval": "Explicit user authorization in Codex on 2026-12-05: site-wide Credits copy; remove obsolete availability labels and feature counts; no user-facing migration notes. Local-only changes."
     },
     {
       "file": "src/content/landing-pages/capcut-watermark-remover.json",
-      "semanticSha256": "f519d9eaabd22847eeeb80bea26a9884d3dcaa12f23b39145fe24c6f743705e1",
+      "semanticSha256": "34875dcff731b3a1e2d52ad864819780fa03c4373d80876b0227bb45fb506e34",
       "images": [
         {
           "path": "/process/steps/0/image",
@@ -851,23 +851,23 @@
           "value": "Illustrative after view of the same lake frame without that mark."
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/170"
+      "contentOwnerApproval": "Explicit user authorization in Codex on 2026-12-05: site-wide Credits copy; remove obsolete availability labels and feature counts; no user-facing migration notes. Local-only changes."
     },
     {
       "file": "src/content/landing-pages/facebook-watermark-remover.json",
-      "semanticSha256": "ab410a71322c4872821784a14ee4d3adcc71187dc445de50a5528cabb6f0a62e",
+      "semanticSha256": "df139ea9218ad41d027e3176337447d931c0aeac7776f79a2903cd5acd416320",
       "images": [
         {
           "path": "/process/steps/0/imageAlt",
-          "value": "Find the Original Facebook Video — actual product interface or explicitly labeled planned workflow."
+          "value": "Find the Original Facebook Video — illustrative workflow."
         },
         {
           "path": "/process/steps/1/imageAlt",
-          "value": "Check Which Mark Needs Cleanup — actual product interface or explicitly labeled planned workflow."
+          "value": "Check Which Mark Needs Cleanup — illustrative workflow."
         },
         {
           "path": "/process/steps/2/imageAlt",
-          "value": "Review an Authorized Clean Export — actual product interface or explicitly labeled planned workflow."
+          "value": "Review an Authorized Clean Export — illustrative workflow."
         },
         {
           "path": "/heroSamples/0/image",
@@ -883,7 +883,7 @@
         },
         {
           "path": "/heroSamples/0/afterImageAlt",
-          "value": "Clean a Reels Overlay from Your Own Clip — actual verified output, or clearly labeled planned/illustrative comparison."
+          "value": "Clean a Reels Overlay from Your Own Clip — illustrative comparison, not a tested WatermarkGemini result."
         },
         {
           "path": "/heroSamples/1/image",
@@ -899,7 +899,7 @@
         },
         {
           "path": "/heroSamples/1/afterImageAlt",
-          "value": "Prepare an Old Brand Video for a New Campaign — actual verified output, or clearly labeled planned/illustrative comparison."
+          "value": "Prepare an Old Brand Video for a New Campaign — illustrative comparison, not a tested WatermarkGemini result."
         },
         {
           "path": "/heroSamples/2/image",
@@ -915,7 +915,7 @@
         },
         {
           "path": "/heroSamples/2/afterImageAlt",
-          "value": "Review Username and Attribution Areas Carefully — actual verified output, or clearly labeled planned/illustrative comparison."
+          "value": "Review Username and Attribution Areas Carefully — illustrative comparison, not a tested WatermarkGemini result."
         },
         {
           "path": "/features/items/0/image",
@@ -966,11 +966,11 @@
           "value": "/uploads/landing-20261114/facebook-watermark-remover/Feature_538x436/feature-04-after.webp"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/201"
+      "contentOwnerApproval": "Explicit user authorization in Codex on 2026-12-05: site-wide Credits copy; remove obsolete availability labels and feature counts; no user-facing migration notes. Local-only changes."
     },
     {
       "file": "src/content/landing-pages/gemini-watermark-remover.json",
-      "semanticSha256": "cf3dfb422f5e3d3d410ccdd56561babd3265f7b5c2eb675725fed5b712442749",
+      "semanticSha256": "b0701be56fd8920576a1de0dfc43eaa7df7e56d0e8d2243890c6310782eddac1",
       "images": [
         {
           "path": "/heroSamples/0/image",
@@ -1081,12 +1081,12 @@
           "value": "/uploads/landing-20261114/gemini-watermark-remover/Feature_538x436/feature-04-after.webp"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187",
+      "contentOwnerApproval": "Explicit user authorization in Codex on 2026-12-05: site-wide Credits copy; remove obsolete availability labels and feature counts; no user-facing migration notes. Local-only changes.",
       "previousContentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
     },
     {
       "file": "src/content/landing-pages/grok-watermark-remover.json",
-      "semanticSha256": "1a79e30e56b100920abba1ed5b4ff279c3baf1aaeb1b44261c31f44db59e3179",
+      "semanticSha256": "d8c53e7c168c56e01c4cb7b62d277ce1204493d7cb160d0f49035c6e30fa9fb9",
       "images": [
         {
           "path": "/heroSamples/0/image",
@@ -1173,11 +1173,11 @@
           "value": "/uploads/landing-20261114/grok-watermark-remover/Features_538x436/feature-04-after.webp"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
+      "contentOwnerApproval": "Explicit user authorization in Codex on 2026-12-05: site-wide Credits copy; remove obsolete availability labels and feature counts; no user-facing migration notes. Local-only changes."
     },
     {
       "file": "src/content/landing-pages/instagram-watermark-remover.json",
-      "semanticSha256": "0eeb57e0b360b4621dd462ea5bf74cbe2e1846623da64c682dfffd282ff72912",
+      "semanticSha256": "3db910f1aec1cf0a97abb2c4353de0fa653fe9b9a9d7f18498e062363e1dd761",
       "images": [
         {
           "path": "/heroSamples/0/image",
@@ -1292,11 +1292,11 @@
           "value": "Illustrative after view of the same baking frame without the identifier."
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/170"
+      "contentOwnerApproval": "Explicit user authorization in Codex on 2026-12-05: site-wide Credits copy; remove obsolete availability labels and feature counts; no user-facing migration notes. Local-only changes."
     },
     {
       "file": "src/content/landing-pages/kling-watermark-remover.json",
-      "semanticSha256": "33ab9c9683fe11bd33185c4990c3dd4a7ee654293b1fea1ad467366d0731bfc1",
+      "semanticSha256": "5333ed3a91c5fa1223a75aa7194ef579964d005f6b79742ba6febe09121b39b7",
       "images": [
         {
           "path": "/process/steps/0/image",
@@ -1304,7 +1304,7 @@
         },
         {
           "path": "/process/steps/0/imageAlt",
-          "value": "Export a Still Frame You May Edit"
+          "value": "Choose an Image or Video You May Edit — illustrative workflow."
         },
         {
           "path": "/process/steps/1/image",
@@ -1312,7 +1312,7 @@
         },
         {
           "path": "/process/steps/1/imageAlt",
-          "value": "Review the Image Operation"
+          "value": "Review the Operation and Credits Cost — illustrative workflow."
         },
         {
           "path": "/process/steps/2/image",
@@ -1320,7 +1320,7 @@
         },
         {
           "path": "/process/steps/2/imageAlt",
-          "value": "Check the Result Before Download"
+          "value": "Check the Result Before Download — illustrative workflow."
         },
         {
           "path": "/heroSamples/0/image",
@@ -1328,11 +1328,15 @@
         },
         {
           "path": "/heroSamples/0/imageAlt",
-          "value": "Original kling portrait frame with a visible sample mark → matching authorized cleanup view; Inspect skin, steam and motion blur as still-image detail."
+          "value": "Illustrative kling portrait frame comparison with a visible sample mark."
         },
         {
           "path": "/heroSamples/0/afterImage",
           "value": "/uploads/landing-20261114/kling-watermark-remover/Hero_1280x694/hero-01-after.webp"
+        },
+        {
+          "path": "/heroSamples/0/afterImageAlt",
+          "value": "Illustrative kling portrait frame cleanup comparison, not a tested WatermarkGemini result."
         },
         {
           "path": "/heroSamples/1/image",
@@ -1340,11 +1344,15 @@
         },
         {
           "path": "/heroSamples/1/imageAlt",
-          "value": "Original science fiction still with a visible sample mark → matching authorized cleanup view; Show difficult gradients and reflections."
+          "value": "Illustrative science fiction still comparison with a visible sample mark."
         },
         {
           "path": "/heroSamples/1/afterImage",
           "value": "/uploads/landing-20261114/kling-watermark-remover/Hero_1280x694/hero-02-after.webp"
+        },
+        {
+          "path": "/heroSamples/1/afterImageAlt",
+          "value": "Illustrative science fiction still cleanup comparison, not a tested WatermarkGemini result."
         },
         {
           "path": "/heroSamples/2/image",
@@ -1352,11 +1360,15 @@
         },
         {
           "path": "/heroSamples/2/imageAlt",
-          "value": "Original fantasy artwork with a visible sample mark → matching authorized cleanup view; Inspect textures while maintaining full frame."
+          "value": "Illustrative fantasy artwork comparison with a visible sample mark."
         },
         {
           "path": "/heroSamples/2/afterImage",
           "value": "/uploads/landing-20261114/kling-watermark-remover/Hero_1280x694/hero-03-after.webp"
+        },
+        {
+          "path": "/heroSamples/2/afterImageAlt",
+          "value": "Illustrative fantasy artwork cleanup comparison, not a tested WatermarkGemini result."
         },
         {
           "path": "/features/items/0/image",
@@ -1364,7 +1376,7 @@
         },
         {
           "path": "/features/items/0/imageAlt",
-          "value": "Kitchen portrait frame and enlarged sample mark; annotate example not official Kling output."
+          "value": "Illustrative kitchen portrait frame with an enlarged sample mark."
         },
         {
           "path": "/features/items/0/afterImage",
@@ -1400,19 +1412,19 @@
         },
         {
           "path": "/features/items/3/imageAlt",
-          "value": "Actual image-upload interface showing a permitted still; separate Coming Soon status, not a fake video timeline."
+          "value": "Illustrative editing scene for reviewing an authorized Kling image or video."
         },
         {
           "path": "/features/items/3/afterImage",
           "value": "/uploads/landing-20261114/kling-watermark-remover/Feature_1076x872/feature-04-after.webp"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187",
+      "contentOwnerApproval": "Explicit user authorization in Codex on 2026-12-05: site-wide Credits copy; remove obsolete availability labels and feature counts; no user-facing migration notes. Local-only changes.",
       "previousContentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
     },
     {
       "file": "src/content/landing-pages/notebooklm-watermark-remover.json",
-      "semanticSha256": "d0c58651d1737f80505870bc608a13079982aa48fe961e25df8fa8efb12e1877",
+      "semanticSha256": "3462425b0ea6e453307158ff7a3014c8ece64ef38ee4fca9078817a864695b58",
       "images": [
         {
           "path": "/process/steps/0/image",
@@ -1523,12 +1535,12 @@
           "value": "/uploads/landing-20261114/notebooklm-watermark-remover/Feature_1076x872/feature-04-after.webp"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187",
+      "contentOwnerApproval": "Explicit user authorization in Codex on 2026-12-05: site-wide Credits copy; remove obsolete availability labels and feature counts; no user-facing migration notes. Local-only changes.",
       "previousContentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
     },
     {
       "file": "src/content/landing-pages/pdf-watermark-remover.json",
-      "semanticSha256": "accc880be275a2179c25644d0021b3144feec54d4d7316cc7bbf6a5813f3ca80",
+      "semanticSha256": "a16f5331efffec51ffb40c5e9b4ba93ab006a4f22be4dd01c20ed7d533f43379",
       "images": [
         {
           "path": "/process/steps/0/image",
@@ -1639,12 +1651,12 @@
           "value": "/uploads/landing-20261114/pdf-watermark-remover/Hero_1280x694/hero-03-after.webp"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/187",
+      "contentOwnerApproval": "Explicit user authorization in Codex on 2026-12-05: site-wide Credits copy; remove obsolete availability labels and feature counts; no user-facing migration notes. Local-only changes.",
       "previousContentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
     },
     {
       "file": "src/content/landing-pages/remove-background.json",
-      "semanticSha256": "2610be3f6a6c2e9331c4af6b52c145c8918189d3a48fbdf99c795d98f3b93456",
+      "semanticSha256": "fe382e33325d890b767e13a92bad742e08c2d47478d7223fd9c609a2b38bd4d8",
       "images": [
         {
           "path": "/process/steps/0/image",
@@ -1783,11 +1795,11 @@
           "value": "Illustrative after view of the retriever isolated against a checkerboard illustration."
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/170"
+      "contentOwnerApproval": "Explicit user authorization in Codex on 2026-12-05: site-wide Credits copy; remove obsolete availability labels and feature counts; no user-facing migration notes. Local-only changes."
     },
     {
       "file": "src/content/landing-pages/remove-logo-from-image.json",
-      "semanticSha256": "9d40b292acca9d2f9f5a69f6c63052c3df0d3293f7312c3a2c8167ef10533073",
+      "semanticSha256": "ff29ff5cdfe42eecd7b4c8c7d31562bc71f78d682e4cdb92a94dbae26a558c58",
       "images": [
         {
           "path": "/process/steps/0/image",
@@ -1855,7 +1867,7 @@
         },
         {
           "path": "/features/items/3/imageAlt",
-          "value": "Actual workspace screenshot with logo image preview and cost quote; do not invent feature buttons."
+          "value": "Workspace showing a logo image preview and processing cost quote."
         },
         {
           "path": "/features/items/3/afterImage",
@@ -1898,23 +1910,23 @@
           "value": "/uploads/landing-20261114/remove-logo-from-image/Hero_1280x694/hero-03-after.webp"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
+      "contentOwnerApproval": "Explicit user authorization in Codex on 2026-12-05: site-wide Credits copy; remove obsolete availability labels and feature counts; no user-facing migration notes. Local-only changes."
     },
     {
       "file": "src/content/landing-pages/remove-subtitle-from-video.json",
-      "semanticSha256": "9bfacd826b1202d637de54d6fa1a0f0ebab18e1490c260391ac0e01b9b728806",
+      "semanticSha256": "23c70bbf3e879e4d45dbb33b4449441ad7e9bc806163e41be9724a8d3d074d06",
       "images": [
         {
           "path": "/process/steps/0/imageAlt",
-          "value": "Check Whether Subtitles Can Be Turned Off — actual product interface or explicitly labeled planned workflow."
+          "value": "Check Whether Subtitles Can Be Turned Off — illustrative workflow."
         },
         {
           "path": "/process/steps/1/imageAlt",
-          "value": "Identify Burned-In Caption Areas — actual product interface or explicitly labeled planned workflow."
+          "value": "Identify Burned-In Caption Areas — illustrative workflow."
         },
         {
           "path": "/process/steps/2/imageAlt",
-          "value": "Verify the Clean Export When Available — actual product interface or explicitly labeled planned workflow."
+          "value": "Review the Full Cost and Result — illustrative workflow."
         },
         {
           "path": "/heroSamples/0/image",
@@ -1930,7 +1942,7 @@
         },
         {
           "path": "/heroSamples/0/afterImageAlt",
-          "value": "Remove Burned-In Dialogue Subtitles — actual verified output, or clearly labeled planned/illustrative comparison."
+          "value": "Remove Burned-In Dialogue Subtitles — illustrative comparison, not a tested WatermarkGemini result."
         },
         {
           "path": "/heroSamples/1/image",
@@ -1946,7 +1958,7 @@
         },
         {
           "path": "/heroSamples/1/afterImageAlt",
-          "value": "Clean Two-Line Subtitles from Your Own Clip — actual verified output, or clearly labeled planned/illustrative comparison."
+          "value": "Clean Two-Line Subtitles from Your Own Clip — illustrative comparison, not a tested WatermarkGemini result."
         },
         {
           "path": "/heroSamples/2/image",
@@ -1962,7 +1974,7 @@
         },
         {
           "path": "/heroSamples/2/afterImageAlt",
-          "value": "Prepare an Old Captioned Video for Re-Editing — actual verified output, or clearly labeled planned/illustrative comparison."
+          "value": "Prepare an Old Captioned Video for Re-Editing — illustrative comparison, not a tested WatermarkGemini result."
         },
         {
           "path": "/features/items/0/image",
@@ -2013,11 +2025,11 @@
           "value": "/uploads/landing-20261114/remove-subtitle-from-video/Feature_538x436/feature-04-after.webp"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
+      "contentOwnerApproval": "Explicit user authorization in Codex on 2026-12-05: site-wide Credits copy; remove obsolete availability labels and feature counts; no user-facing migration notes. Local-only changes."
     },
     {
       "file": "src/content/landing-pages/remove-text-from-image.json",
-      "semanticSha256": "38bce01c3c03b9f927a5e6be50dc1ba27119db0715851b6e72aed7fa72305c67",
+      "semanticSha256": "1d86e79c8e370c173b9a3f22d05bd5ce9d0943a17a91b56254e8fd45a8b1f867",
       "images": [
         {
           "path": "/heroSamples/0/image",
@@ -2128,23 +2140,23 @@
           "value": "/uploads/landing-20261114/remove-text-from-image/Feature_1076x872/feature-04-after.webp"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
+      "contentOwnerApproval": "Explicit user authorization in Codex on 2026-12-05: site-wide Credits copy; remove obsolete availability labels and feature counts; no user-facing migration notes. Local-only changes."
     },
     {
       "file": "src/content/landing-pages/shutterstock-watermark-remover.json",
-      "semanticSha256": "21af20c4be57fe48b0a36d4e12ea0e15c86f57df790ef620893d2d3c21f1f383",
+      "semanticSha256": "cb6a0d3c7df5d5da3daafbaddcae44b360a731cb3b830dc772a63a7345449733",
       "images": [
         {
           "path": "/process/steps/0/imageAlt",
-          "value": "Confirm Rights and Obtain the Clean Asset — actual product interface or explicitly labeled planned workflow."
+          "value": "Confirm Rights and Obtain the Clean Asset — illustrative workflow."
         },
         {
           "path": "/process/steps/1/imageAlt",
-          "value": "Select Only an Authorized Review Mark — actual product interface or explicitly labeled planned workflow."
+          "value": "Select Only an Authorized Review Mark — illustrative workflow."
         },
         {
           "path": "/process/steps/2/imageAlt",
-          "value": "Check the Edited Image and License Terms — actual product interface or explicitly labeled planned workflow."
+          "value": "Check the Edited Image and License Terms — illustrative workflow."
         },
         {
           "path": "/heroSamples/0/image",
@@ -2160,7 +2172,7 @@
         },
         {
           "path": "/heroSamples/0/afterImageAlt",
-          "value": "Start with the Official Licensed Shutterstock Download — actual verified output, or clearly labeled planned/illustrative comparison."
+          "value": "Start with the Official Licensed Shutterstock Download — illustrative comparison, not a tested WatermarkGemini result."
         },
         {
           "path": "/heroSamples/1/image",
@@ -2176,7 +2188,7 @@
         },
         {
           "path": "/heroSamples/1/afterImageAlt",
-          "value": "Clean Your Own Temporary Review Label — actual verified output, or clearly labeled planned/illustrative comparison."
+          "value": "Clean Your Own Temporary Review Label — illustrative comparison, not a tested WatermarkGemini result."
         },
         {
           "path": "/heroSamples/2/image",
@@ -2192,7 +2204,7 @@
         },
         {
           "path": "/heroSamples/2/afterImageAlt",
-          "value": "Review an Approved Client Proof Image — actual verified output, or clearly labeled planned/illustrative comparison."
+          "value": "Review an Approved Client Proof Image — illustrative comparison, not a tested WatermarkGemini result."
         },
         {
           "path": "/features/items/0/image",
@@ -2243,11 +2255,11 @@
           "value": "/uploads/landing-20261114/shutterstock-watermark-remover/Feature_538x436/feature-04-after.webp"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
+      "contentOwnerApproval": "Explicit user authorization in Codex on 2026-12-05: site-wide Credits copy; remove obsolete availability labels and feature counts; no user-facing migration notes. Local-only changes."
     },
     {
       "file": "src/content/landing-pages/sora-watermark-remover.json",
-      "semanticSha256": "a5d328ffd39e59c60fa8810a7b75f84e1fed79775a82e1eda200da5192995d0b",
+      "semanticSha256": "9598bda71ffbd8761c295f61555e2f294c4a67cb3c5d03b4a8f8064778161da8",
       "images": [
         {
           "path": "/process/steps/0/image",
@@ -2255,7 +2267,7 @@
         },
         {
           "path": "/process/steps/0/imageAlt",
-          "value": "Keep Your Original Sora Video"
+          "value": "Keep Your Original Sora Video — illustrative workflow."
         },
         {
           "path": "/process/steps/1/image",
@@ -2263,7 +2275,7 @@
         },
         {
           "path": "/process/steps/1/imageAlt",
-          "value": "Check Availability Before Processing"
+          "value": "Upload and Review the Credits Cost — illustrative workflow."
         },
         {
           "path": "/process/steps/2/image",
@@ -2271,7 +2283,7 @@
         },
         {
           "path": "/process/steps/2/imageAlt",
-          "value": "Review the Entire Export Once Available"
+          "value": "Inspect the Complete Result — illustrative workflow."
         },
         {
           "path": "/features/items/0/image",
@@ -2315,7 +2327,7 @@
         },
         {
           "path": "/features/items/3/imageAlt",
-          "value": "Illustrative laptop feature-status scene, clean screen with Coming Soon label, not a real workspace screenshot."
+          "value": "Illustrative editing scene for reviewing Sora video cleanup requirements."
         },
         {
           "path": "/features/items/3/afterImage",
@@ -2327,11 +2339,15 @@
         },
         {
           "path": "/heroSamples/0/imageAlt",
-          "value": "Original cinematic portrait with a visible sample mark → matching authorized cleanup view; Explain how movement and reflections make a mark difficult; demonstration only."
+          "value": "Illustrative cinematic portrait video frame with a visible sample mark."
         },
         {
           "path": "/heroSamples/0/afterImage",
           "value": "/uploads/landing-20261114/sora-watermark-remover/Hero_1280x694/hero-01-after.webp"
+        },
+        {
+          "path": "/heroSamples/0/afterImageAlt",
+          "value": "Illustrative cinematic portrait cleanup comparison, not a tested WatermarkGemini result."
         },
         {
           "path": "/heroSamples/1/image",
@@ -2339,11 +2355,15 @@
         },
         {
           "path": "/heroSamples/1/imageAlt",
-          "value": "Original action sequence with a visible sample mark → matching authorized cleanup view; Explain why tracking through motion matters rather than comparing only one frame."
+          "value": "Illustrative action sequence video frame with a visible sample mark."
         },
         {
           "path": "/heroSamples/1/afterImage",
           "value": "/uploads/landing-20261114/sora-watermark-remover/Hero_1280x694/hero-02-after.webp"
+        },
+        {
+          "path": "/heroSamples/1/afterImageAlt",
+          "value": "Illustrative action sequence cleanup comparison, not a tested WatermarkGemini result."
         },
         {
           "path": "/heroSamples/2/image",
@@ -2351,18 +2371,22 @@
         },
         {
           "path": "/heroSamples/2/imageAlt",
-          "value": "Original animated storyboard with a visible sample mark → matching authorized cleanup view; Show the need to inspect linework, character outlines and cut transitions."
+          "value": "Illustrative animated storyboard video frame with a visible sample mark."
         },
         {
           "path": "/heroSamples/2/afterImage",
           "value": "/uploads/landing-20261114/sora-watermark-remover/Hero_1280x694/hero-03-after.webp"
+        },
+        {
+          "path": "/heroSamples/2/afterImageAlt",
+          "value": "Illustrative animated storyboard cleanup comparison, not a tested WatermarkGemini result."
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
+      "contentOwnerApproval": "Explicit user authorization in Codex on 2026-12-05: site-wide Credits copy; remove obsolete availability labels and feature counts; no user-facing migration notes. Local-only changes."
     },
     {
       "file": "src/content/landing-pages/tiktok-watermark-remover.json",
-      "semanticSha256": "b98cedfdc091a2ebdc3daf863ddc8a998d63786e52b0a0bce75e28c6b0f1f8d4",
+      "semanticSha256": "5a5c74cf50a230c2f41240868210cf2fa5498ed14a3cc78e51e6219378a9bc07",
       "images": [
         {
           "path": "/process/steps/0/image",
@@ -2370,7 +2394,7 @@
         },
         {
           "path": "/process/steps/0/imageAlt",
-          "value": "Find Your Original TikTok Clip"
+          "value": "Paste an Authorized TikTok Link — illustrative workflow."
         },
         {
           "path": "/process/steps/1/image",
@@ -2378,7 +2402,7 @@
         },
         {
           "path": "/process/steps/1/imageAlt",
-          "value": "Confirm the Dedicated Video Tool Is Live"
+          "value": "Preview the Available Video — illustrative workflow."
         },
         {
           "path": "/process/steps/2/image",
@@ -2386,7 +2410,7 @@
         },
         {
           "path": "/process/steps/2/imageAlt",
-          "value": "Review Every Watermark Position Once Available"
+          "value": "Save and Review Your Clip — illustrative workflow."
         },
         {
           "path": "/features/items/0/image",
@@ -2394,7 +2418,7 @@
         },
         {
           "path": "/features/items/0/imageAlt",
-          "value": "Laptop with local MP4 file thumbnail and TikTok-style pasted-link diagram crossed out as unsupported; informative not fake UI."
+          "value": "Illustrative comparison of a saved video file and a TikTok link workflow."
         },
         {
           "path": "/features/items/0/afterImage",
@@ -2430,7 +2454,7 @@
         },
         {
           "path": "/features/items/3/imageAlt",
-          "value": "Real site Coming Soon panel over creator workspace, no fabricated processing UI."
+          "value": "Illustrative creator workspace for reviewing video rights and output."
         },
         {
           "path": "/features/items/3/afterImage",
@@ -2442,11 +2466,15 @@
         },
         {
           "path": "/heroSamples/0/imageAlt",
-          "value": "Original dance clip with a visible sample mark → matching authorized cleanup view; Illustrate mark movement between corners without claiming an actual TikTok output."
+          "value": "Illustrative dance clip comparison with a visible sample mark."
         },
         {
           "path": "/heroSamples/0/afterImage",
           "value": "/uploads/landing-20261114/tiktok-watermark-remover/Hero_1280x694/hero-01-after.webp"
+        },
+        {
+          "path": "/heroSamples/0/afterImageAlt",
+          "value": "Illustrative dance clip cleanup comparison, not a tested WatermarkGemini result."
         },
         {
           "path": "/heroSamples/1/image",
@@ -2454,11 +2482,15 @@
         },
         {
           "path": "/heroSamples/1/imageAlt",
-          "value": "Original skateboard clip with a visible sample mark → matching authorized cleanup view; Demonstrate tracking and motion-blur risk."
+          "value": "Illustrative skateboard clip comparison with a visible sample mark."
         },
         {
           "path": "/heroSamples/1/afterImage",
           "value": "/uploads/landing-20261114/tiktok-watermark-remover/Hero_1280x694/hero-02-after.webp"
+        },
+        {
+          "path": "/heroSamples/1/afterImageAlt",
+          "value": "Illustrative skateboard clip cleanup comparison, not a tested WatermarkGemini result."
         },
         {
           "path": "/heroSamples/2/image",
@@ -2466,19 +2498,35 @@
         },
         {
           "path": "/heroSamples/2/imageAlt",
-          "value": "Original cooking tutorial with a visible sample mark → matching authorized cleanup view; Show logo vs valuable subtitles and full 9:16 framing."
+          "value": "Illustrative cooking tutorial comparison with a visible sample mark."
         },
         {
           "path": "/heroSamples/2/afterImage",
           "value": "/uploads/landing-20261114/tiktok-watermark-remover/Hero_1280x694/hero-03-after.webp"
+        },
+        {
+          "path": "/heroSamples/2/afterImageAlt",
+          "value": "Illustrative cooking tutorial cleanup comparison, not a tested WatermarkGemini result."
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
+      "contentOwnerApproval": "Explicit user authorization in Codex on 2026-12-05: site-wide Credits copy; remove obsolete availability labels and feature counts; no user-facing migration notes. Local-only changes."
     },
     {
       "file": "src/content/landing-pages/veo-watermark-remover.json",
-      "semanticSha256": "cbe19ef8b1360a294a54d125d01b3072a218bb6245e42a32a3e006f80899b543",
+      "semanticSha256": "9d25fe5a8f1f79951a83a5681e9bf0cded8ad3036bf53f199c86220a3d5c00c2",
       "images": [
+        {
+          "path": "/process/steps/0/imageAlt",
+          "value": "Find Your Authorized Veo or Flow Export — illustrative workflow."
+        },
+        {
+          "path": "/process/steps/1/imageAlt",
+          "value": "Upload and Review the Credits Cost — illustrative workflow."
+        },
+        {
+          "path": "/process/steps/2/imageAlt",
+          "value": "Inspect the Complete Result — illustrative workflow."
+        },
         {
           "path": "/features/items/0/image",
           "value": "/uploads/landing-20261114/veo-watermark-remover/Feature_538x436/feature-01-before.webp"
@@ -2521,7 +2569,7 @@
         },
         {
           "path": "/features/items/3/imageAlt",
-          "value": "Actual or documentary screenshot of Coming Soon state; no hypothetical processing window."
+          "value": "Illustrative editing scene for reviewing Veo video cleanup requirements."
         },
         {
           "path": "/features/items/3/afterImage",
@@ -2533,11 +2581,15 @@
         },
         {
           "path": "/heroSamples/0/imageAlt",
-          "value": "Original coastal scene with a visible sample mark → matching authorized cleanup view; Check foam, water motion and frame-to-frame texture."
+          "value": "Illustrative coastal scene video frame with a visible sample mark."
         },
         {
           "path": "/heroSamples/0/afterImage",
           "value": "/uploads/landing-20261114/veo-watermark-remover/Hero_640x347/hero-01-after.webp"
+        },
+        {
+          "path": "/heroSamples/0/afterImageAlt",
+          "value": "Illustrative coastal scene cleanup comparison, not a tested WatermarkGemini result."
         },
         {
           "path": "/heroSamples/1/image",
@@ -2545,11 +2597,15 @@
         },
         {
           "path": "/heroSamples/1/imageAlt",
-          "value": "Original city night with a visible sample mark → matching authorized cleanup view; Demonstrate difficult gradients and motion near mark."
+          "value": "Illustrative city night video frame with a visible sample mark."
         },
         {
           "path": "/heroSamples/1/afterImage",
           "value": "/uploads/landing-20261114/veo-watermark-remover/Hero_640x347/hero-02-after.webp"
+        },
+        {
+          "path": "/heroSamples/1/afterImageAlt",
+          "value": "Illustrative city night cleanup comparison, not a tested WatermarkGemini result."
         },
         {
           "path": "/heroSamples/2/image",
@@ -2557,30 +2613,34 @@
         },
         {
           "path": "/heroSamples/2/imageAlt",
-          "value": "Original nature documentary with a visible sample mark → matching authorized cleanup view; Illustrate temporal consistency and object edges across frames."
+          "value": "Illustrative nature documentary video frame with a visible sample mark."
         },
         {
           "path": "/heroSamples/2/afterImage",
           "value": "/uploads/landing-20261114/veo-watermark-remover/Hero_640x347/hero-03-after.webp"
+        },
+        {
+          "path": "/heroSamples/2/afterImageAlt",
+          "value": "Illustrative nature documentary cleanup comparison, not a tested WatermarkGemini result."
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
+      "contentOwnerApproval": "Explicit user authorization in Codex on 2026-12-05: site-wide Credits copy; remove obsolete availability labels and feature counts; no user-facing migration notes. Local-only changes."
     },
     {
       "file": "src/content/landing-pages/video-watermark-remover.json",
-      "semanticSha256": "99beef3d66966cf15a3ba767dcef6271c3d03b257fec7e359b1af200cbc021d2",
+      "semanticSha256": "4cc557edccfb9889c0f3849cda471397d8094746025beb988d65d71b02dde216",
       "images": [
         {
           "path": "/process/steps/0/imageAlt",
-          "value": "Upload Your Eligible MP4 — actual product interface or explicitly labeled planned workflow."
+          "value": "Upload Your Eligible MP4 — illustrative workflow."
         },
         {
           "path": "/process/steps/1/imageAlt",
-          "value": "Choose the Mark and Review Credits — actual product interface or explicitly labeled planned workflow."
+          "value": "Choose the Mark and Review Credits — illustrative workflow."
         },
         {
           "path": "/process/steps/2/imageAlt",
-          "value": "Preview Motion and Download — actual product interface or explicitly labeled planned workflow."
+          "value": "Preview Motion and Download — illustrative workflow."
         },
         {
           "path": "/features/items/0/image",
@@ -2636,7 +2696,7 @@
         },
         {
           "path": "/heroSamples/0/imageAlt",
-          "value": "Remove a Fixed Corner Watermark from Video — authorized source image before cleanup or illustrative mark."
+          "value": "Illustrative video frame with a visible corner logo."
         },
         {
           "path": "/heroSamples/0/afterImage",
@@ -2644,7 +2704,7 @@
         },
         {
           "path": "/heroSamples/0/afterImageAlt",
-          "value": "Remove a Fixed Corner Watermark from Video — actual verified output, or clearly labeled planned/illustrative comparison."
+          "value": "Illustrative video frame showing corner-logo cleanup, not a tested WatermarkGemini result."
         },
         {
           "path": "/heroSamples/1/image",
@@ -2652,7 +2712,7 @@
         },
         {
           "path": "/heroSamples/1/imageAlt",
-          "value": "Clean an Outdated Date Stamp from Your Clip — authorized source image before cleanup or illustrative mark."
+          "value": "Illustrative video frame with a visible date and text overlay."
         },
         {
           "path": "/heroSamples/1/afterImage",
@@ -2660,7 +2720,7 @@
         },
         {
           "path": "/heroSamples/1/afterImageAlt",
-          "value": "Clean an Outdated Date Stamp from Your Clip — actual verified output, or clearly labeled planned/illustrative comparison."
+          "value": "Illustrative video frame showing date-and-text cleanup, not a tested WatermarkGemini result."
         },
         {
           "path": "/heroSamples/2/image",
@@ -2668,7 +2728,7 @@
         },
         {
           "path": "/heroSamples/2/imageAlt",
-          "value": "Review Watermark Cleanup Over Moving Footage — authorized source image before cleanup or illustrative mark."
+          "value": "Illustrative video frame with a visible watermark over a detailed background."
         },
         {
           "path": "/heroSamples/2/afterImage",
@@ -2676,14 +2736,14 @@
         },
         {
           "path": "/heroSamples/2/afterImageAlt",
-          "value": "Review Watermark Cleanup Over Moving Footage — actual verified output, or clearly labeled planned/illustrative comparison."
+          "value": "Illustrative video frame showing cleanup over a detailed background, not a tested WatermarkGemini result."
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/151"
+      "contentOwnerApproval": "Explicit user authorization in Codex on 2026-12-05: site-wide Credits copy; remove obsolete availability labels and feature counts; no user-facing migration notes. Local-only changes."
     },
     {
       "file": "src/content/settings/site.json",
-      "semanticSha256": "6020d7283ca2d17d77f7a7fd47c210eb54e080528119ae97bc94f681cbd99388",
+      "semanticSha256": "441afaa057972730a7232a7053f182b9e4a74c7397503ae1cb6deb65766113a1",
       "images": [
         {
           "path": "/processVisuals/0/image",
@@ -2710,7 +2770,7 @@
           "value": "Before and after image ready for secure download"
         }
       ],
-      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/130"
+      "contentOwnerApproval": "Explicit user authorization in Codex on 2026-12-05: site-wide Credits copy; remove obsolete availability labels and feature counts; no user-facing migration notes. Local-only changes."
     }
   ]
 }

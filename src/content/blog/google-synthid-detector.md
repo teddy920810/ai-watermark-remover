@@ -149,7 +149,7 @@ WatermarkGemini is best considered after—rather than instead of—your Google 
 - AI-assisted visible text and logo cleanup: useful for approved campaign drafts, outdated date labels, or visual clutter that should be removed from a licensed source image.
 - Browser-based workflow: upload and review an image without installing a desktop editor.
 - Supported image inputs: one JPG/JPEG, PNG, or WebP file up to 10 MB in the homepage watermark-removal flow.
-- Clear usage review: the site shows processing cost before you start; eligible standard image operations can use available free image uses, while advanced operations may require credits.
+- Clear usage review: the site shows processing cost before you start; reward and purchased Credits work site-wide for image and video processing.
 - Result inspection: compare the original and processed image, check the corrected area, and download a separate result.
 
 ![WatermarkGemini image watermark remover: browser upload and preview.](/uploads/google-synthid-detector/image7.png)
@@ -162,7 +162,7 @@ WatermarkGemini is best considered after—rather than instead of—your Google 
 
 2\. Open WatermarkGemini and select a JPG, PNG, or WebP image no larger than 10 MB. The site opens the image workspace with a local preview.
 
-3\. Sign in with Google when you are ready to process the file, then review the displayed mode and processing cost or available free-use balance.
+3\. Sign in with Google when you are ready to process the file, then review the displayed mode and full Credits cost and available balance.
 
 4\. Start the permitted visible-watermark cleanup. Allow processing to finish, and compare the output against the original rather than assuming every texture was preserved.
 

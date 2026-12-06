@@ -48,10 +48,10 @@ Our tool, WatermarkGemini, offers a browser-based image cleanup workflow for vis
 
 - **Automatic detection:** For a school portrait, automatic detection can be a starting point for a small logo; check that the selection does not affect a name or nearby facial detail.
 - **AI-assisted reconstruction:** The tool is designed to rebuild the area around a mark using nearby image information. Inspect faces, hair and clothing patterns; complex details may still need a different source image. If the mark crosses a school uniform or studio backdrop, inspect the repaired pattern rather than assuming the fabric detail is identical to the original.
-- **Optional refinement:** The site lists brush refinement as an advanced mode, with processing credits. Check its availability and cost before using it.
+- **Optional refinement:** The site lists brush refinement as an advanced mode, with Credits. Check its availability and cost before using it.
 - **Compare before saving:** The advertised workflow includes reviewing the returned result against the original before download. This is useful for spotting marks that remain and details that have changed.
 
-For the current image workflow, the website lists JPG, PNG and WebP files up to 10 MB. Standard images can use available free image uses; advanced modes may require credits. Sign-in is required before upload and processing. See the [WatermarkGemini image tool](https://www.watermarkgemini.com/) for current conditions.
+The image workflow accepts JPG, PNG and WebP files up to 10 MB. Try with gifted Credits. Gifted and purchased Credits work across all Credits-based tools. Standard removal costs 100 Credits per image; eligible brush refinement costs 100 Credits per request. Sign in and review the full quote before processing.
 
 #### How to Use WatermarkGemini for Lifetouch Photos
 

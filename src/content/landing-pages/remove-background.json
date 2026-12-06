@@ -124,7 +124,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 4",
         "heading": "Remove Image Backgrounds Online in Three Steps",
-        "description": "Upload a supported image, review the cutout, adjust your background choice and download the resulting PNG in your browser. The current page describes JPG, PNG, WebP and JFIF inputs up to 10 MB, but its shared upload widget also shows generic MP4 information that should be removed from this page-specific presentation. Free image allowances are limited, so confirm the credit quote before processing.",
+        "description": "Upload a supported image, review the cutout, adjust your background choice and download the resulting PNG in your browser. The current page describes JPG, PNG, WebP and JFIF inputs up to 10 MB, but its shared upload widget also shows generic MP4 information that should be removed from this page-specific presentation. Reward and purchased Credits work site-wide; confirm the full cost before processing.",
         "imagePosition": "left",
         "image": "/uploads/landing-20261121/remove-background/Feature_04_Online_Three_Steps_Before_640x347.png",
         "afterImage": "/uploads/landing-20261121/remove-background/Feature_04_Online_Three_Steps_After_640x347.png",
@@ -146,7 +146,7 @@
       {
         "enabled": true,
         "question": "Can I remove background from an image for free?",
-        "answer": "Eligible accounts may have limited free image uses or credits, depending on processing type and balance. Check the allowance displayed in the workspace; the service does not guarantee unlimited free exports."
+        "answer": "You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a maximum reward balance of 300 Credits. Reward and purchased Credits share one balance across WatermarkGemini. Review the full cost before starting. See /pricing for rates and packages. Purchased Credits cannot be exchanged for cash."
       },
       {
         "enabled": true,

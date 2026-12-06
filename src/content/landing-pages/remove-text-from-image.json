@@ -182,7 +182,7 @@
         "enabled": true,
         "eyebrow": "FEATURE 4",
         "heading": "Edit Text Overlays Online with Clear Usage Costs",
-        "description": "Upload a supported JPG, PNG or WebP file, sign in with Google, check the processing quote and inspect the result before downloading. Eligible standard image tasks can use limited free uses; other operations may require credits. Temporary uploads are privately stored and scheduled to expire, as described in the privacy policy.",
+        "description": "Upload a supported JPG, PNG or WebP file, sign in with Google, check the processing quote and inspect the result before downloading. Reward and purchased Credits share one balance across WatermarkGemini. Temporary uploads are privately stored and scheduled to expire, as described in the privacy policy.",
         "image": "/uploads/landing-20261114/remove-text-from-image/Feature_1076x872/feature-04-before.webp",
         "imageAlt": "Real laptop browser workspace with text cleanup preview, no fictional buttons or prices; actual UI screenshot required.",
         "imagePosition": "right",
@@ -210,7 +210,7 @@
       {
         "enabled": true,
         "question": "Can I remove text from an image online for free?",
-        "answer": "Eligible standard image tasks can use limited free image uses. WatermarkGemini is not an unlimited, no-sign-in service: Google sign-in is required and some tasks may need credits. The workspace displays the charge or available free allowance before processing."
+        "answer": "You receive 100 Credits on first sign-in. Daily check-in adds up to 100 Credits, with a maximum reward balance of 300 Credits. Reward and purchased Credits share one balance across WatermarkGemini. Review the full cost before starting. See /pricing for rates and packages. Standard image watermark removal costs 100 Credits per operation. Google sign-in is required before cloud processing."
       },
       {
         "enabled": true,

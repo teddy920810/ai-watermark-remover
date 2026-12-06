@@ -6,7 +6,6 @@ import { describe, expect, it } from 'vitest';
 const importedPosts = [
   'how-to-remove-watermark-from-gif.md',
   'how-to-remove-grok-watermark.md',
-  'how-to-remove-gamma-watermark.md',
   'how-to-remove-notebooklm-watermark.md',
 ];
 

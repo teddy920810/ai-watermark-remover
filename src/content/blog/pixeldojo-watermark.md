@@ -124,9 +124,9 @@ For a product effect, remove unrelated packaging or a cup while keeping the feat
 1.  Review the processing quote and available shared image balance. A PixelDojo subscription and WatermarkGemini’s image allowance are separate.
 2.  Select **Remove object**. When the result appears, compare it with the original at normal size and close zoom. Check faces, clothing patterns, straight lines, and the repaired background.
 
-![Real one-free-image-use quote and Remove object start button](/uploads/blog-20261114/pixeldojo-watermark/figure-5.jpg)
+![WatermarkGemini object-removal selection and processing preview](/uploads/blog-20261114/pixeldojo-watermark/figure-5.jpg)
 
-*Actual one-free-use quote from our diagnostic test. The diagonal mask spill on the laptop should be undone before a production edit; this test was not a flawless selection. Photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized and edited. [Image source](https://www.watermarkgemini.com/remove-object)*
+*Diagnostic selection from our test. The diagonal mask spill on the laptop should be undone before a production edit; this test was not a flawless selection. Photo: Nenad Stojković / Shixart1985, CC BY 2.0; resized and edited. [Image source](https://www.watermarkgemini.com/remove-object)*
 
 1.  If there is smearing or altered detail, return to the original, narrow or correct the mask, and try an appropriate repair. Keep the unedited input if cleanup makes the scene less credible.
 2.  Download the accepted PNG to your browser’s configured download location. Open the saved file, upload it as the input to your chosen PixelDojo effect, and verify PixelDojo’s own watermark/export conditions separately.

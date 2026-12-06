@@ -107,7 +107,7 @@ What if your only copy is an MP4 you already exported, and the CapCut logo appea
 
 See also [fixing a CapCut export that looks different from the preview](https://www.watermarkgemini.com/blog/capcut-export-not-matching-preview).
 
-[WatermarkGemini Video Watermark Remover](https://www.watermarkgemini.com/video-watermark-remover) is a browser-based tool for cleaning visible marks from videos you own or have permission to modify. It is a **general video watermark tool**, not CapCut's built-in editor and not a dedicated CapCut-specific feature. Its separate CapCut-branded tool is currently listed as coming soon.
+[WatermarkGemini Video Watermark Remover](https://www.watermarkgemini.com/video-watermark-remover) is a browser-based tool for cleaning visible marks from videos you own or have permission to modify. It is a **general video watermark tool**, not CapCut's built-in editor and not a dedicated CapCut-specific feature. The CapCut page uses the existing video watermark workspace for supported MP4 files.
 
 ### Why Use WatermarkGemini for an Existing CapCut Export?
 
@@ -129,7 +129,7 @@ These are workflow advantages, not guarantees of invisible repairs. A fixed sele
 
 3\. **Upload and select the target.** Sign in with Google when prompted. Choose automatic detection or identify a fixed watermark area. For a corner logo that never changes location, a tight fixed region may be easier to inspect.
 
-4\. **Review processing credits.** Confirm the quoted credit cost before starting. Video processing requires administrator-allocated credits; do not assume that the site's free image allowance applies to video.
+4\. **Review Credits.** Confirm the quoted credit cost before starting. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Sign in and review the full cost before starting.
 
 5\. **Review the processed video.** Compare several moments when the logo appears, including frames with motion. Check for halos, background smearing, repeated textures and audio sync before downloading.
 
@@ -200,7 +200,7 @@ For any edited file, compare the beginning, middle and ending, play the audio, a
 
 ### Can You Remove a CapCut Watermark for Free?
 
-Yes, if the mark is a separate ending clip or an editable template element that you are allowed to remove, you can often delete it in CapCut and export again without paying. A Pro-restricted export or AI processing workflow may have a charge. WatermarkGemini video processing currently uses allocated credits rather than the free image allowance.
+Yes, if the mark is a separate ending clip or an editable template element that you are allowed to remove, you can often delete it in CapCut and export again without paying. A Pro-restricted export or AI processing workflow may have a charge. Video watermark removal costs 100 Credits per started 2 seconds. Reward and purchased Credits share one balance across WatermarkGemini. Review the full cost before starting.
 
 ### How Do I Remove the CapCut Watermark from a Template?
 
