@@ -6,7 +6,7 @@
   "description": "Remove visible watermarks from videos online. Upload an eligible MP4, review fixed-area or automatic selection, and preview the video result before downloading.",
   "eyebrow": "AI VIDEO WATERMARK REMOVER",
   "heading": "Video Watermark Remover – Remove Watermarks from Video Online",
-  "intro": "Remove visible logos, timestamps, or text from videos you own or are authorized to edit. Upload an MP4 at 24 fps, up to 9 minutes and 100 MB. Choose automatic detection or a fixed area that stays in place throughout the clip; moving marks and detailed backgrounds may leave artifacts. Sign in to review the full cost before starting: 100 Credits per started 2 seconds. Preview the result before downloading. Example comparisons are illustrative, not tested WatermarkGemini outputs.",
+  "intro": "Remove visible logos, timestamps, or text from videos you own or are authorized to edit. Upload an MP4 at 24 fps, up to 9 minutes and 100 MB. Choose automatic detection or a fixed area that stays in place throughout the clip; moving marks and detailed backgrounds may leave artifacts. Sign in to review the full cost before starting: 100 Credits per started 2 seconds. Preview before downloading. Comparisons are illustrative, not tested outputs.",
   "benefits": [
     "Automatic or Fixed-Area Selection",
     "Keep the Full Video Frame",

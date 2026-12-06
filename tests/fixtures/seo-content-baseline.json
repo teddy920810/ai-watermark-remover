@@ -2628,7 +2628,7 @@
     },
     {
       "file": "src/content/landing-pages/video-watermark-remover.json",
-      "semanticSha256": "4cc557edccfb9889c0f3849cda471397d8094746025beb988d65d71b02dde216",
+      "semanticSha256": "cbf7e2af66b82d9b65db64320cf3a1c0cad70fd50a9175b014bb8de0792c0731",
       "images": [
         {
           "path": "/process/steps/0/imageAlt",
@@ -2739,7 +2739,7 @@
           "value": "Illustrative video frame showing cleanup over a detailed background, not a tested WatermarkGemini result."
         }
       ],
-      "contentOwnerApproval": "Explicit user authorization in Codex on 2026-12-05: site-wide Credits copy; remove obsolete availability labels and feature counts; no user-facing migration notes. Local-only changes."
+      "contentOwnerApproval": "https://github.com/teddy920810/ai-watermark-remover/pull/203"
     },
     {
       "file": "src/content/settings/site.json",

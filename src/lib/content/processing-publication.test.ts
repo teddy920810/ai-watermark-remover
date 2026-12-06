@@ -26,7 +26,7 @@ describe('published processing scope', () => {
     expect(video.intro).toContain(`${creditPolicy.videoBlockCredits} Credits per started ${creditPolicy.videoBlockSeconds} seconds`);
     expect(video.intro).toMatch(/fixed area.*throughout the clip/i);
     expect(video.intro).toMatch(/moving marks.*artifacts/i);
-    expect(video.intro).toContain('not tested WatermarkGemini outputs');
+    expect(video.intro).toContain('Comparisons are illustrative, not tested outputs.');
     for (const sample of video.heroSamples) {
       expect(sample.label).toMatch(/illustration/i);
       expect(sample.imageAlt).toMatch(/^Illustrative video frame/i);

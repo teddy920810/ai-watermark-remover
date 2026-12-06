@@ -6,7 +6,7 @@
   "description": "Remove text from video online using AI-assisted cleanup. Test fixed captions, old prices and timestamps in authorized MP4s; review cost and quality before export.",
   "eyebrow": "AI VIDEO TEXT REMOVER",
   "heading": "Remove Text from Video Online with AI",
-  "intro": "A saved video can become hard to reuse when an old price, a burned-in caption, a timestamp, or a campaign message is baked into the frames. WatermarkGemini lets you test AI-assisted cleanup for visible text that stays in one fixed screen area. Keep your original framing, review the credit cost, and check the repaired video before downloading. If the text is still an editable layer or a separate subtitle track, remove that layer first instead of reconstructing pixels.\n\nComparisons are illustrative, not recorded product results. Cleanup is intended for text that stays in a fixed area. Results vary by source.",
+  "intro": "A saved video can become hard to reuse when an old price, a burned-in caption, a timestamp, or a campaign message is baked into the frames. WatermarkGemini lets you test AI-assisted cleanup for visible text that stays in one fixed screen area. Keep your original framing, review the credit cost, and check the repaired video before downloading. If the text is still an editable layer or a separate subtitle track, remove that layer first instead of reconstructing pixels.\n\nComparisons are illustrative, not recorded product results. Cleanup is intended for text that stays in a fixed area.",
   "benefits": [
     "Clean fixed text overlays without an obvious crop",
     "Refresh old promo text, lower thirds and timestamps",
