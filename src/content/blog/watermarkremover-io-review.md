@@ -10,7 +10,7 @@ readTime: 7 min read
 author: WatermarkGemini Editorial Team
 category: Guide
 featured: false
-draft: true
+draft: false
 contentMode: markdown
 bodyHtml: <p></p>
 ---
@@ -50,7 +50,7 @@ A watermark on a plain wall gives an automatic editor plenty of surrounding colo
 
 ## Part 2. WatermarkRemover.io Pricing and Free Limits
 
-The published free plan lists **three credits and three downloads per month**. One credit covers one image or two PDF pages under the pricing page's transformation schedule. The monthly download allowance matters separately from processing credits. If you're testing several crops of the same photo, decide which version to download before you use up the allowance. The pricing page expresses the public conversion for images and PDF pages. Use the video export screen to assess the cost of a clip. [WatermarkRemover.io — Pricing](https://www.watermarkremover.io/pricing)
+The published free plan lists **three credits and three downloads per month**. One credit covers one image or two PDF pages under the pricing page's transformation schedule. The monthly download allowance matters separately from credits used to process files. If you're testing several crops of the same photo, decide which version to download before you use up the allowance. The pricing page expresses the public conversion for images and PDF pages. Use the video export screen to assess the cost of a clip. [WatermarkRemover.io — Pricing](https://www.watermarkremover.io/pricing)
 
 ### When paid credits are worth it
 
@@ -97,7 +97,7 @@ Try [WatermarkGemini's image watermark remover](https://www.watermarkgemini.com/
 
 *WatermarkGemini image workspace with its Choose a file and upload controls. [WatermarkGemini](https://www.watermarkgemini.com/) · Historical interface screenshot.*
 
-1.  Review the available mode and cost in the workspace. Start with Standard for a clear, isolated mark. The current homepage says new Credits accounts start with 100 Credits, while some older accounts may show free Standard uses. Start processing only when the quote matches the allowance shown in your account.
+1.  Review the available mode and cost in the workspace. Start with Standard for a clear, isolated mark. Check the available Credits and the quoted cost in your workspace before you start. Start processing only when the quote matches the allowance shown in your account.
 2.  Compare the original and returned image before saving the JPG to your downloads. Look at the lettering and edges beside the repaired area. If small fragments remain, use brush refinement when offered, or reopen the clean source and edit it with manual selection. [WatermarkGemini — Online watermark removal workflow](https://www.watermarkgemini.com/)
 
 WatermarkGemini handles one file at a time. For a large archive, weigh the manual time of opening and inspecting each file against a commercial batch workflow. For a photo that will be printed, use the downloaded JPG to make that decision since the browser preview can hide small artifacts.
