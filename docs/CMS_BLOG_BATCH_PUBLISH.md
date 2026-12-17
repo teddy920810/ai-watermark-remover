@@ -10,6 +10,12 @@
 
 每次按钮只覆盖博客 Markdown 与 `public/uploads` 下的 PNG/JPG/WebP/GIF/AVIF。工具落地页、站点设置、代码、MDX、SVG、删除及重命名不进入批量自动发布；需要其他类型时沿原审核流程。临时下架使用草稿开关，保留原文和图片。原模板新建入口仍创建单独审核草稿；要与本批一起发布，请在固定编辑分支使用 New。
 
+## 定时文章与纯内容补发
+
+人工或定时任务创建博客发布分支时，沿用[现有 App 预览规则](../apps/DEPLOYMENT_TARGETS.md)的标准名 `codex/blog-batch<批次>-<YYYYMMDD>`，批次为数字，日期为八位数字。纯内容补发也使用此格式，补发原因、原批次及文章范围写在 PR 正文，不在分支名添加说明或后缀。例如 #211 使用的 `codex/blog-20261213-batch29-and-sora` 不匹配此入口；同类补发应使用 `codex/blog-batch29-20261213`。Pages CMS 按钮继续使用现有固定编辑分支与快照分支。
+
+标准命名只进入现有范围核验，不保证跳过 App：仍须证明相对当前 main 的完整差异仅含允许的博客 Markdown 及其引用配图。代码混改、Git 证据不足等情况继续构建 App；Site 照常按原入口构建并用于预览，PR 必需检查和正式发布验收不变。不要为补发放宽 `scripts/build-target.mjs` 的命名、差异或异常兜底检查。
+
 ## 一次性设置
 
 - 工作流：`.github/workflows/cms-publish-blog-batch.yml`，只从受保护 `main` 运行可信脚本。Pages CMS 按[官方 Actions 合同](https://pagescms.org/docs/configuration/actions/)传递编辑分支和工作流SHA；[官方实现](https://github.com/pages-cms/pages-cms/blob/main/app/api/%5Bowner%5D/%5Brepo%5D/%5Bbranch%5D/actions/route.ts)中的 `repository.sha` 属于 `workflowRef`，不能作为博客版本，脚本在任务启动时单次读取编辑分支SHA并固定本批，按钮固定 `ref: main`，不运行编辑分支内的程序。

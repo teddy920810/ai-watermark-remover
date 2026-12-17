@@ -12,7 +12,7 @@ describe('shared local and CI verification paths', () => {
     expect(steps).toContain('test -- src/lib/content');
     expect(steps).toContain('typecheck');
     expect(steps).toContain('build:site');
-    expect(steps).toContain('verify:responsive-images -- dist-target/site');
+    expect(steps).not.toContain('verify:responsive-images -- dist-target/site');
     expect(steps).not.toContain('build');
     expect(verificationCommands('content', true)).toEqual(['content:validate', 'test -- src/lib/content src/lib/build/content-ci.test.ts']);
   });
@@ -51,7 +51,8 @@ describe('shared local and CI verification paths', () => {
     const execute = vi.fn().mockReturnValue({ status: 0 });
     runVerification('content', { npmPath: '/fixture/npm-cli.js', execute, env: {} });
     expect(execute.mock.calls[1][1]).toEqual(['/fixture/npm-cli.js', 'run', 'test', '--', 'src/lib/content', '--maxWorkers=2']);
-    expect(execute.mock.calls[4][1]).toEqual(['/fixture/npm-cli.js', 'run', 'verify:responsive-images', '--', 'dist-target/site']);
+    expect(execute.mock.calls[3][1]).toEqual(['/fixture/npm-cli.js', 'run', 'build:site']);
+    expect(execute).toHaveBeenCalledTimes(4);
     execute.mockClear();
     runVerification('content', { ci: true, npmPath: '/fixture/npm-cli.js', execute, env: { CI: 'true' } });
     expect(execute.mock.calls[1][1]).toEqual(['/fixture/npm-cli.js', 'run', 'test', '--', 'src/lib/content', 'src/lib/build/content-ci.test.ts']);
