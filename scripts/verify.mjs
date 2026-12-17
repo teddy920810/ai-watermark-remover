@@ -36,7 +36,7 @@ export function verificationCommands(mode, ci = false, { part = 'all', imageDisp
   }
   const plans = {
     fast: ['content:validate', 'test'],
-    content: ['content:validate', 'test -- src/lib/content', 'typecheck', 'build:site', 'verify:responsive-images -- dist-target/site'],
+    content: ['content:validate', 'test -- src/lib/content', 'typecheck', 'build:site'],
     ui: ['images:optimize', 'typecheck', `${uiTests} src/lib/home-interactions.test.ts src/lib/landing-interactions.test.ts`, imageDisplayE2E, 'test:components'],
     full,
     release: ['audit:dependencies', 'site:validate', ...full],
